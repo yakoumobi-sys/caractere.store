@@ -4,6 +4,7 @@ import { Redis } from '@upstash/redis'
 // Rate limiter pour les endpoints publics (anti-spam)
 export const publicApiLimiter = new Ratelimit({
   redis: Redis.fromEnv(),
+  timeout: 1500,
   limiter: Ratelimit.slidingWindow(5, '1h'), // 5 requêtes par heure
 })
 
@@ -41,7 +42,12 @@ function localLimit(ip: string) {
 export async function allowPublicSubmission(req: Request) {
   const ip = (req.headers.get('x-vercel-forwarded-for') || getIP(req)).split(',')[0].trim()
   if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
-    return (await publicApiLimiter.limit(ip)).success
+    try {
+      const result = await publicApiLimiter.limit(ip)
+      if (result.reason !== 'timeout') return result.success
+    } catch {
+      console.error('Distributed submission limiter unavailable')
+    }
   }
   return localLimit(ip)
 }

@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Format invalide' }, { status: 415 })
     }
     const origin = req.headers.get('origin')
-    if (origin && origin !== req.nextUrl.origin && origin !== 'https://' + req.headers.get('host')) {
+    if (origin && origin !== req.nextUrl.origin && origin !== req.nextUrl.protocol + '//' + req.headers.get('host')) {
       return NextResponse.json({ error: 'Origine invalide' }, { status: 403 })
     }
     if (Number(req.headers.get('content-length')) > 64000) return NextResponse.json({ error: 'Demande trop volumineuse' }, { status: 413 })
