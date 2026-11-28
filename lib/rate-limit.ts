@@ -20,3 +20,28 @@ export function getIP(request: Request): string {
     '127.0.0.1'
   )
 }
+
+// Bounded, per-instance fallback when optional Upstash is not configured.
+const attempts = new Map<string, { count: number; expires: number }>();
+function localLimit(ip: string) {
+  const now = Date.now();
+  attempts.forEach((value, key) => {
+    if (value.expires < now) attempts.delete(key);
+  });
+  const value = attempts.get(ip);
+  if (value && value.count >= 5) return false;
+  if (!value && attempts.size >= 5000) return false;
+  attempts.set(ip, {
+    count: (value?.count ?? 0) + 1,
+    expires: value?.expires ?? now + 3600000,
+  });
+  return true;
+}
+
+export async function allowPublicSubmission(req: Request) {
+  const ip = (req.headers.get('x-vercel-forwarded-for') || getIP(req)).split(',')[0].trim()
+  if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+    return (await publicApiLimiter.limit(ip)).success
+  }
+  return localLimit(ip)
+}

@@ -1,8 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { displayOrderTotal } from '@/lib/characterised-order'
 import type { Commande } from '@/types'
 
-type CommandePayee = Commande & { paid_confirmed_at?: string | null; loyalty_points_credited?: number | null; loyalty_warning?: string | null }
+type CommandePayee = Commande & { acquisition?: string; campagne?: string; paid_confirmed_at?: string | null; loyalty_points_credited?: number | null; loyalty_warning?: string | null }
 import { adminFetch } from '@/lib/adminFetch'
 
 const STATUTS = ['nouveau', 'en_cours', 'termine', 'annule']
@@ -166,7 +167,7 @@ export default function CommandesAdmin() {
                   </div>
                   <div className="text-right">
                     <p className="text-[13px] font-bold" style={{ color: '#111827' }}>
-                      {(c.prix_total || 0).toLocaleString('fr-FR')} DA
+                      {displayOrderTotal(c.reference, c.prix_total)}
                     </p>
                     <p className="text-[11px]" style={{ color: '#9CA3AF' }}>
                       {c.produit} x{c.quantite} {c.urgent ? '⚡' : ''}
@@ -244,6 +245,7 @@ export default function CommandesAdmin() {
                 </div>
               )}
 
+              {selected.acquisition && <p className="px-6 py-3 text-sm">Origine de la commande · {selected.acquisition}{selected.campagne && ' / ' + selected.campagne}</p>}
               {/* Changer statut */}
               <div className="px-6 py-4 border-b" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
                 <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: '#9CA3AF' }}>
@@ -336,7 +338,7 @@ export default function CommandesAdmin() {
               </div>
 
               {/* Livraison (checkout en ligne — Back to School, etc.) */}
-              {(selected.wilaya || selected.mode_livraison) && (
+              {(selected.adresse || selected.wilaya || selected.mode_livraison) && (
                 <div className="px-6 py-4 border-b" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
                   <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: '#9CA3AF' }}>Livraison</p>
                   <div className="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -375,7 +377,7 @@ export default function CommandesAdmin() {
                 <div>
                   <p className="text-[11px]" style={{ color: '#9CA3AF' }}>Total commande</p>
                   <p className="text-[22px] font-bold" style={{ color: '#111827' }}>
-                    {(selected.prix_total || 0).toLocaleString('fr-FR')} DA
+                    {displayOrderTotal(selected.reference, selected.prix_total)}
                   </p>
                 </div>
                 <a

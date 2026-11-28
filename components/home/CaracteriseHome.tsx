@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { CARACTERISE_PRODUCTS, caracteriseSimulationHref } from '@/lib/caracterise'
+import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
+import OrderForm, { ProductLink } from './OrderForm'
 import styles from './CaracteriseHome.module.css'
 
 const poloExamples = [
@@ -32,7 +33,7 @@ const questions = [
 ]
 
 export default function CaracteriseHome() {
-  const simulation = caracteriseSimulationHref()
+  const simulation = "#commande"
 
   return (
     <div className={styles.site}>
@@ -48,7 +49,7 @@ export default function CaracteriseHome() {
             <a href="#comment">Comment ça marche</a>
             <Link href="/entreprises">Entreprises</Link>
           </nav>
-          <Link href={simulation} className={styles.headerCta}>Simulation gratuite</Link>
+          <Link href={simulation} className={styles.headerCta}>Commander</Link>
         </div>
       </header>
 
@@ -59,11 +60,11 @@ export default function CaracteriseHome() {
           </div>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={styles.kicker}>Atelier de personnalisation à Alger</p>
+              <p className={styles.kicker}>Atelier Caractère · Aïn Benian</p>
               <h1 id="titre">Le vêtement<br />devient le logo<span>.</span></h1>
-              <p className={styles.lead}>Des T-shirts, polos et gilets dont le design reprend les couleurs et les formes de votre logo.</p>
+              <p className={styles.lead}>Votre logo inspire les lignes et les couleurs de chaque pièce. Habillez votre équipe avec un polo, un T-shirt ou un gilet qui porte votre identité.</p>
               <div className={styles.heroActions}>
-                <Link href={simulation} className={styles.button}>Créer ma tenue</Link>
+                <Link href={simulation} className={styles.button}>Commander pour mon équipe</Link>
                 <a href="#modeles" className={styles.secondary}>Voir les modèles</a>
               </div>
               <p className={styles.heroNote}>Simulation gratuite · Sans engagement</p>
@@ -76,6 +77,8 @@ export default function CaracteriseHome() {
           <li>Design validé avant production</li>
           <li>Livraison dans les 58 wilayas</li>
         </ul>
+
+        <OrderForm />
 
         <section className={`${styles.wrap} ${styles.collection}`} id="modeles" aria-labelledby="titre-modeles">
           <div className={styles.sectionIntro}>
@@ -91,7 +94,7 @@ export default function CaracteriseHome() {
                 <div className={styles.cardContent}>
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
-                  <Link href={caracteriseSimulationHref(product.id)} className={styles.cardCta}>{product.action}</Link>
+                  <ProductLink product={product.id} className={styles.cardCta}>{product.action}</ProductLink>
                 </div>
               </article>
             ))}
@@ -114,7 +117,7 @@ export default function CaracteriseHome() {
                 </figure>
               ))}
             </div>
-            <Link href={caracteriseSimulationHref('polo')} className={`${styles.cardCta} ${styles.galleryCta}`}>Créer mon polo caractérisé</Link>
+            <ProductLink product="polo" className={`${styles.cardCta} ${styles.galleryCta}`}>Commander mon polo caractérisé</ProductLink>
           </div>
         </section>
 
@@ -123,10 +126,10 @@ export default function CaracteriseHome() {
             <h2 id="titre-processus">Du logo au vêtement.</h2>
             <ol className={styles.steps}>
               <li><h3>Choisissez votre modèle</h3><p>T-shirt, polo ou gilet. Indiquez la quantité et vos préférences.</p></li>
-              <li><h3>Envoyez votre logo</h3><p>Ajoutez votre fichier et transmettez la demande à l’atelier sur WhatsApp.</p></li>
+              <li><h3>Envoyez votre logo</h3><p>Votre commande est enregistrée sur le site. Transmettez ensuite votre logo à l’atelier avec la référence reçue.</p></li>
               <li><h3>Validez le résultat</h3><p>Recevez votre simulation et votre devis. Vous validez le design avant la production.</p></li>
             </ol>
-            <Link href={simulation} className={styles.button}>Demander ma simulation</Link>
+            <Link href={simulation} className={styles.button}>Préparer ma commande</Link>
           </div>
         </section>
 

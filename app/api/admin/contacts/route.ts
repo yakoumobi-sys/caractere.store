@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
  try {
    const [leadsRes, commandesRes] = await Promise.all([
      supabaseAdmin.from('leads').select('*').order('created_at', { ascending: false }),
-     supabaseAdmin.from('commandes').select('nom_client, telephone, email, entreprise, created_at').order('created_at', { ascending: false }),
+     supabaseAdmin.from('commandes').select('nom_client, telephone, email, entreprise, created_at').not('reference', 'like', 'CC-%').order('created_at', { ascending: false }),
    ])
 
    const leads = leadsRes.data ?? []

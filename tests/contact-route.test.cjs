@@ -15,9 +15,12 @@ function harness({configured=true, dbError=false, mailError=false}={}) {
     if(!duplicate)records.set(row.request_id,row)
     return {data:duplicate?[]:[{id:row.request_id}],error:null}
   }})})}
+  const rateModule={exports:{}}
+  const rateJs=ts.transpileModule(fs.readFileSync('lib/rate-limit.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+  vm.runInNewContext(rateJs,{exports:rateModule.exports,module:rateModule,process:{env},require:name=>name==='@upstash/redis'?{Redis:{fromEnv:()=>({})}}:{Ratelimit:class {static slidingWindow(){}}},Map,Date})
   const mocks={
     '@supabase/supabase-js':{createClient:()=>db},
-    '@/lib/rate-limit':{getIP:()=> 'test-client',publicApiLimiter:{limit:async()=>({success:true})}},
+    '@/lib/rate-limit':rateModule.exports,
     resend:{Resend:class {emails={send:async()=>{notifications++;return {error:mailError?{name:'TEST'}:null}}}}},
   }
   const js=ts.transpileModule(fs.readFileSync('app/api/contact/route.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText

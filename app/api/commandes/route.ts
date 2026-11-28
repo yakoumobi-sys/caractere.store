@@ -5,22 +5,41 @@ import { Resend } from 'resend'
 import { requireAdmin } from '@/lib/api-auth'
 import { applyB2BPricing } from '@/lib/b2b-catalogue'
 
+import { characterisedOrder } from '@/lib/characterised-order'
+import { allowPublicSubmission } from '@/lib/rate-limit'
+
 function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const input = await req.json()
+    if (!req.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+      return NextResponse.json({ error: 'Format invalide' }, { status: 415 })
+    }
+    const origin = req.headers.get('origin')
+    if (origin && origin !== req.nextUrl.origin && origin !== 'https://' + req.headers.get('host')) {
+      return NextResponse.json({ error: 'Origine invalide' }, { status: 403 })
+    }
+    if (Number(req.headers.get('content-length')) > 64000) return NextResponse.json({ error: 'Demande trop volumineuse' }, { status: 413 })
+    const raw = await req.text()
+    if (raw.length > 64000) return NextResponse.json({ error: 'Demande trop volumineuse' }, { status: 413 })
+    let input
+    try { input = JSON.parse(raw) } catch { return NextResponse.json({ error: 'Demande invalide' }, { status: 400 }) }
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
       return NextResponse.json({ error: 'Commande invalide' }, { status: 400 })
     }
-    // Un id client, un statut ou une validation de paiement venant du navigateur
-    // ne peuvent jamais être utilisés pour attribuer des points.
-    const { user_id: _ignored, statut: _status, paid_confirmed_at: _paid, ...orderInput } = input
-    let body: typeof orderInput
+    if (!await allowPublicSubmission(req)) return NextResponse.json({ error: 'Trop de demandes. Réessayez plus tard.' }, { status: 429 })
+    const characterised = input.catalogue === 'caracterise'
+    let body: Record<string, any>
     try {
-      body = applyB2BPricing(orderInput)
+      if (characterised) {
+        body = characterisedOrder(input)
+      } else {
+        if (typeof input.reference !== 'string' || input.reference.startsWith('CC-')) throw new Error('Référence invalide.')
+        const allowed = ['catalogue', 'reference', 'produit', 'quantite', 'couleur', 'tailles', 'position', 'technique', 'urgent', 'nom_client', 'entreprise', 'telephone', 'email', 'notes', 'logo_url', 'prix_unitaire', 'prix_total', 'mode_livraison', 'wilaya', 'commune', 'adresse']
+        body = applyB2BPricing(Object.fromEntries(allowed.filter(k => k in input).map(k => [k, input[k]])))
+      }
     } catch (error) {
       return NextResponse.json({ error: error instanceof Error ? error.message : 'Commande invalide' }, { status: 400 })
     }
@@ -54,7 +73,18 @@ export async function POST(req: NextRequest) {
       .select()
       .single()
 
-    if (error) throw error
+    if (characterised && error?.code === '23505') {
+      const { data: saved } = await supabaseAdmin.from('commandes')
+        .select('nom_famille,prenom,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+      if (saved && Object.entries(saved).every(([key, value]) => value === body[key])) {
+        return NextResponse.json({ success: true, reference: body.reference })
+      }
+      return NextResponse.json({ error: 'Cette référence correspond déjà à une autre demande.' }, { status: 409 })
+    }
+    if (error) {
+      console.error('Order storage failed', error.code)
+      return NextResponse.json({ error: 'Enregistrement indisponible. Vos informations restent dans le formulaire.' }, { status: 503 })
+    }
 
     // Fait entrer la commande dans la file de confirmation de l'ERP
     // (Caractère ERP, projet Supabase séparé). Ne doit jamais faire
@@ -80,42 +110,19 @@ export async function POST(req: NextRequest) {
           from: 'Caractere Store <onboarding@resend.dev>',
           to: process.env.ADMIN_EMAIL,
           subject: `Nouvelle commande ${body.reference} - ${body.produit}`,
-          html: `
-            <div style="font-family:Inter,sans-serif;max-width:600px;margin:0 auto;background:#fff;padding:32px">
-              <h2 style="font-size:24px;font-weight:700;margin-bottom:24px;color:#1d1d1f">Nouvelle commande recue</h2>
-              <div style="background:#f5f5f7;border-radius:12px;padding:24px;margin-bottom:24px">
-                <p style="font-size:22px;font-weight:700;margin:0;color:#1d1d1f">Ref. ${body.reference}</p>
-              </div>
-              <table style="width:100%;border-collapse:collapse">
-                ${[
-                  ['Produit', body.produit],
-                  ['Quantite', `${body.quantite} pieces`],
-                  ['Couleur', body.couleur],
-                  ['Tailles', (body.tailles || []).join(', ')],
-                  ['Emplacement', body.position],
-                  ['Technique', body.technique],
-                  ['Urgent', body.urgent ? 'Oui' : 'Non'],
-                  ['---','---'],
-                  ['Client', body.nom_client],
-                  ['Entreprise', body.entreprise || '-'],
-                  ['Telephone', body.telephone],
-                  ['Email', body.email || '-'],
-                  ['---','---'],
-                  ['Prix unitaire', `${body.prix_unitaire?.toLocaleString('fr-FR')} DA`],
-                  ['Total estime', `${body.prix_total?.toLocaleString('fr-FR')} DA`],
-                ].map(([k,v]) => v === '---' ? '<tr><td colspan="2" style="padding:6px 0;border-bottom:1px solid #e0e0e0"></td></tr>' : `
-                  <tr>
-                    <td style="padding:8px 0;color:#6e6e73;font-size:13px;border-bottom:1px solid #f0f0f0;width:40%">${k}</td>
-                    <td style="padding:8px 0;font-size:13px;font-weight:500;border-bottom:1px solid #f0f0f0">${v}</td>
-                  </tr>
-                `).join('')}
-              </table>
-              ${body.notes ? `<div style="margin-top:16px;background:#fff9c4;border-radius:8px;padding:12px"><strong>Notes :</strong> ${body.notes}</div>` : ''}
-              <div style="margin-top:32px;text-align:center">
-                <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://caractere-store-phi.vercel.app'}/admin/commandes" style="background:#1d1d1f;color:#fff;padding:12px 24px;border-radius:980px;text-decoration:none;font-size:14px;font-weight:500">Voir dans l'admin</a>
-              </div>
-            </div>
-          `,
+          text: [
+            'Commande enregistrée dans votre espace administrateur.',
+            'Référence : ' + body.reference,
+            'Produit : ' + body.produit + ' × ' + body.quantite,
+            'Montant : ' + (body.prix_total == null ? 'sur devis' : body.prix_total + ' DA'),
+            'Client : ' + body.nom_client, 'Entreprise : ' + (body.entreprise || '—'),
+            'Téléphone : ' + body.telephone, 'E-mail : ' + (body.email || '—'),
+            'Adresse : ' + (body.adresse || '—'), 'Couleur : ' + (body.couleur || '—'),
+            'Tailles : ' + (body.tailles || []).join(', '), 'Emplacement : ' + (body.position || '—'),
+            'Technique : ' + (body.technique || '—'), 'Urgent : ' + (body.urgent ? 'Oui' : 'Non'),
+            'Prix unitaire : ' + (body.prix_unitaire == null ? 'sur devis' : body.prix_unitaire + ' DA'),
+            body.notes || '', 'https://www.caracteredz.com/admin/commandes',
+          ].join('\n'),
         })
       } catch (emailError) {
         console.error('Email send error:', emailError)
@@ -124,7 +131,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, reference: body.reference })
   } catch (err) {
-    console.error('Commande error:', err)
+    console.error('Order service unavailable')
     return NextResponse.json({ error: 'Erreur serveur' }, { status: 500 })
   }
 }

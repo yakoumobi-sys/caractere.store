@@ -247,3 +247,5 @@ summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px;
   .privilege-loyalty-dot-checked { animation: none !important; }
   .privilege-loyalty-dot { transition: none !important; }
 }
+
+:root { --font-inter: 'Inter Variable'; --font-display: 'Oswald Variable'; }

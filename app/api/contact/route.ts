@@ -2,24 +2,8 @@ import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
-import { publicApiLimiter, getIP } from "@/lib/rate-limit";
+import { allowPublicSubmission } from "@/lib/rate-limit";
 
-// Bounded, per-instance fallback when optional Upstash is not configured.
-const attempts = new Map<string, { count: number; expires: number }>();
-function localLimit(ip: string) {
-  const now = Date.now();
-  attempts.forEach((value, key) => {
-    if (value.expires < now) attempts.delete(key);
-  });
-  const value = attempts.get(ip);
-  if (value && value.count >= 5) return false;
-  if (!value && attempts.size >= 5000) return false;
-  attempts.set(ip, {
-    count: (value?.count ?? 0) + 1,
-    expires: value?.expires ?? now + 3600000,
-  });
-  return true;
-}
 function escapeHtml(value: string) {
   return value.replace(
     /[&<>"']/g,
@@ -112,11 +96,7 @@ export async function POST(req: NextRequest) {
         );
       }
     }
-    const ip = getIP(req).split(",")[0].trim();
-    const allowed =
-      process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-        ? (await publicApiLimiter.limit(ip)).success
-        : localLimit(ip);
+    const allowed = await allowPublicSubmission(req);
     if (!allowed)
       return NextResponse.json(
         { error: "Trop de demandes. Réessayez plus tard." },

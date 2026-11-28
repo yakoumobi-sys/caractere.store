@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer'
 import CaracteriseHome from '@/components/home/CaracteriseHome'
 
 const title = 'T-shirts, polos et gilets caractérisés en Algérie | Caractère'
-const description = 'Un design créé à partir de votre logo, sur T-shirt, polo ou gilet. Simulation gratuite, devis sur WhatsApp et livraison dans les 58 wilayas.'
+const description = 'Un design créé à partir de votre logo, sur T-shirt, polo ou gilet. Commandez en ligne pour votre équipe. Simulation gratuite et devis à valider avant fabrication.'
 
 export const metadata: Metadata = {
   title: { absolute: title },

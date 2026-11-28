@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import { displayOrderTotal } from '@/lib/characterised-order'
 import type { Commande } from '@/types'
 
 const STATUT_LABELS: Record<Commande['statut'], { label: string; color: string }> = {
@@ -80,7 +81,7 @@ export default function SuiviPage() {
             <>
               <div className="text-center mb-10">
                 <p className="text-[13px] text-brand-gray mb-1">Référence commande</p>
-                <div className="text-[22px] font-bold font-mono bg-brand-light rounded-2xl px-6 py-3 inline-block tracking-widest">
+                <div className="text-[22px] font-bold font-mono bg-brand-light rounded-2xl px-6 py-3 inline-block break-all tracking-normal">
                   {commande.reference}
                 </div>
               </div>
@@ -139,13 +140,13 @@ export default function SuiviPage() {
                 <div className="flex justify-between text-[16px]">
                   <span className="font-semibold text-brand-dark">Total</span>
                   <span className="font-bold text-brand-dark">
-                    {commande.prix_total?.toLocaleString('fr-FR')} DA
+                    {displayOrderTotal(commande.reference, commande.prix_total)}
                   </span>
                 </div>
               </div>
 
               {/* Paiement — à compléter avec RIB / Chargily */}
-              {commande.statut !== 'annule' && commande.statut !== 'termine' && (
+              {!(commande.reference.startsWith('CC-') && !commande.prix_total) && commande.statut !== 'annule' && commande.statut !== 'termine' && (
                 <div className="border-2 border-dashed border-black/15 rounded-2xl p-6 text-center">
                   <p className="text-[14px] font-semibold text-brand-dark mb-1">
                     Paiement
