@@ -104,11 +104,11 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
+    if (process.env.RESEND_API_KEY) {
       try {
-        await getResend().emails.send({
-          from: 'Caractere Store <onboarding@resend.dev>',
-          to: process.env.ADMIN_EMAIL,
+        const notification = await getResend().emails.send({
+          from: 'Caractère <contact@caracteredz.com>',
+          to: 'caractere.pro@gmail.com',
           subject: `Nouvelle commande ${body.reference} - ${body.produit}`,
           text: [
             'Commande enregistrée dans votre espace administrateur.',
@@ -124,11 +124,32 @@ export async function POST(req: NextRequest) {
             body.notes || '', 'https://www.caracteredz.com/admin/commandes',
           ].join('\n'),
         })
+        if (notification.error) console.error('Admin email failed', notification.error.name)
       } catch (emailError) {
         console.error('Email send error:', emailError)
       }
     }
 
+    if (characterised && process.env.RESEND_API_KEY && body.email) {
+      try {
+        const confirmation = await getResend().emails.send({
+          from: 'Caractère <contact@caracteredz.com>',
+          to: body.email,
+          subject: 'Votre demande Caractère est enregistrée',
+          text: [
+            'Bonjour ' + body.prenom + ',',
+            'Votre demande est bien enregistrée. Merci pour votre confiance !',
+            'Produit : ' + body.produit + ' × ' + body.quantite,
+            'Référence : ' + body.reference,
+            'Notre équipe vous contactera sur WhatsApp pour préparer votre simulation gratuite avec votre logo.',
+            'Vous validez le design et le devis avant toute fabrication.',
+            'Envoyez votre logo : https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la commande ' + body.reference),
+            'À bientôt, l’équipe Caractère',
+          ].join('\n'),
+        })
+        if (confirmation.error) console.error('Customer email failed', confirmation.error.name)
+      } catch { console.error('Customer email unavailable') }
+    }
     return NextResponse.json({ success: true, reference: body.reference })
   } catch (err) {
     console.error('Order service unavailable')
