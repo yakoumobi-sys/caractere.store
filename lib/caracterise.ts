@@ -18,6 +18,15 @@ export const CARACTERISE_PRODUCTS = [
     cutout: '/home-cutouts/polo.png',
   },
   {
+    id: 'polo-ml',
+    label: 'Polo manches longues',
+    name: 'Polo manches longues caractérisé',
+    description: 'Une tenue professionnelle à votre identité, idéale toute l’année.',
+    action: 'Personnaliser mon polo manches longues',
+    image: '/images/caracterise/polos/unilever.webp',
+    cutout: '/home-cutouts/polo.png',
+  },
+  {
     id: 'gilet',
     label: 'Gilet',
     name: 'Gilet caractérisé',
