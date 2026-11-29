@@ -69,7 +69,7 @@ export default function OrderForm() {
   return <section className={styles.order} id="commande" aria-labelledby="order-title">
     <div className={styles.wrap + ' ' + styles.orderLayout}>
       <div className={styles.orderIntro}>
-        <p className={styles.eyebrow}>Commande en ligne</p>
+        <p className={styles.eyebrow}>Simulation gratuite · Sans engagement</p>
         <h2 id="order-title">La tenue de <br />votre équipe<span>.</span></h2>
         <p>Choisissez votre modèle et la quantité. Notre atelier à Aïn Benian prépare une simulation avec votre logo, puis vous envoie le devis.</p>
         <p className={styles.assurance}>Vous validez le visuel et le prix avant la fabrication.</p>
@@ -77,8 +77,8 @@ export default function OrderForm() {
       {reference ? <div className={styles.orderCard} ref={confirmation} tabIndex={-1} role="status">
         <h3>Votre demande de commande est enregistrée.</h3>
         <p>Référence <strong className={styles.reference}>{reference}</strong></p>
-        <p>L’atelier vous recontactera pour les tailles et les coloris. Vous pouvez déjà transmettre votre logo pour la simulation gratuite.</p>
-        <a className={styles.button} href={'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la commande ' + reference + '.')} target="_blank" rel="noopener noreferrer">Envoyer mon logo</a>
+        <p>Nous vous contacterons sur WhatsApp pour préparer votre simulation gratuite. Envoyez-nous votre logo dès maintenant pour avancer.</p>
+        <a className={styles.button} href={'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la commande ' + reference + '.')} target="_blank" rel="noopener noreferrer">Envoyer mon logo sur WhatsApp</a>
         <a className={styles.underlink} href={'/suivi/' + reference}>Suivre ma commande</a>
       </div> : <form className={styles.orderCard} onSubmit={submit} method="post" action="/api/commandes">
         <fieldset disabled={busy} className={styles.fields}>
@@ -104,7 +104,7 @@ export default function OrderForm() {
           </div>
         </fieldset>
         <p className={styles.privacy}>Caractère utilise ces informations pour traiter votre commande. <a href="/mentions-legales" target="_blank" rel="noopener noreferrer">Conditions et confidentialité</a></p>
-        <button className={styles.button} type="submit" disabled={busy}>{busy ? 'Enregistrement…' : 'Envoyer ma commande'}</button>
+        <button className={styles.button} type="submit" disabled={busy}>{busy ? 'Enregistrement…' : 'Valider ma simulation gratuite'}</button>
         {error && <p role="alert" className={styles.formError}>{error}</p>}
       </form>}
     </div>
