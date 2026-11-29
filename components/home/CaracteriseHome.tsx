@@ -4,13 +4,13 @@ import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import OrderForm, { ProductLink } from './OrderForm'
 import styles from './CaracteriseHome.module.css'
 
-const poloExamples = [
-  { name: 'La Vache qui rit', image: 'la-vache-qui-rit', alt: 'Polo rouge à manches longues avec la tête de La Vache qui rit agrandie sur le côté' },
-  { name: 'Twiza', image: 'twiza', alt: 'Polo noir à manches longues avec les pétales bleus et rouges de Twiza sur le flanc' },
-  { name: 'Unilever', image: 'unilever', alt: 'Polo noir à manches longues avec les motifs bleus du logo Unilever sur le flanc' },
-  { name: 'Force Xpress', image: 'force-xpress', alt: 'Polo bordeaux à manches longues avec le personnage et le X de Force Xpress' },
-  { name: 'Henkel', image: 'henkel', alt: 'Polo rouge à manches longues avec le lettrage Henkel et son ovale blanc sur le côté' },
-  { name: 'Swalis', image: 'swalis', alt: 'Polo bleu nuit à manches longues avec les vagues dorées de Swalis sur le flanc' },
+const examples = [
+  { name: 'Maison HAF · Gilet', image: 'maison-haf-gilet', alt: 'Gilet bordeaux Maison HAF avec monogramme doré sur la poitrine et au dos' },
+  { name: 'Maison HAF · Tablier', image: 'maison-haf-tablier', alt: 'Tablier de pâtisserie bordeaux avec grande poche et courbes dorées' },
+  { name: 'Saif Islam Parfums · T-shirt', image: 'saif-or', alt: 'T-shirt noir avec emblème rond et lignes dorées sur le flanc' },
+  { name: 'Hichem A51 · T-shirt', image: 'hichem-a51', alt: 'T-shirt de restauration noir avec illustration pizza et burger' },
+  { name: 'Coca-Cola · Gilet', image: 'gilet-coca-cola', alt: 'Gilet noir à poches et lettrage Coca-Cola rouge' },
+  { name: 'عنوان · Hoodie', image: 'hoodie-onwan', alt: 'Hoodie bleu nuit avec logo en arabe et motif géométrique multicolore' },
 ]
 
 const questions = [
@@ -56,7 +56,7 @@ export default function CaracteriseHome() {
       <main id="contenu" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="titre">
           <div className={styles.heroVisual}>
-            <Image src="/images/caracterise/campagne.webp" alt="T-shirt écru, polo noir et gilet de travail bleu nuit avec des motifs orange issus du même logo" fill priority sizes="(max-width: 760px) 100vw, 70vw" />
+            <Image src="/images/caracterise/atelier/saif-signature.webp" alt="T-shirt caractérisé Saif Islam Parfums, recto et verso noir et or" fill priority sizes="(max-width: 760px) 100vw, 70vw" />
           </div>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
@@ -89,7 +89,7 @@ export default function CaracteriseHome() {
             {CARACTERISE_PRODUCTS.map((product) => (
               <article className={styles.card} key={product.id}>
                 <div className={styles.productImage}>
-                  <Image src={product.image} alt={`Exemple de ${product.label.toLowerCase()}`} fill sizes="(max-width: 680px) 92vw, (max-width: 1250px) 31vw, 395px" />
+                  <Image src={product.image} alt={product.alt} fill sizes="(max-width: 680px) 92vw, (max-width: 1250px) 31vw, 395px" />
                 </div>
                 <div className={styles.cardContent}>
                   <h3>{product.name}</h3>
@@ -104,20 +104,20 @@ export default function CaracteriseHome() {
         <section className={styles.gallery} id="exemples" aria-labelledby="titre-exemples">
           <div className={styles.wrap}>
             <div className={styles.sectionIntro}>
-              <h2 id="titre-exemples">Polos caractérisés en images</h2>
-              <p>Six exemples de polos manches longues, chacun composé à partir des formes et des couleurs du logo.</p>
+              <h2 id="titre-exemples">Vos vêtements caractérisés en images</h2>
+              <p>Du gilet au tablier, découvrez comment les couleurs et les formes d’un logo habillent chaque pièce.</p>
             </div>
             <div className={styles.galleryGrid}>
-              {poloExamples.map(({ name, image, alt }) => (
+              {examples.map(({ name, image, alt }) => (
                 <figure className={styles.galleryItem} key={image}>
                   <div className={styles.galleryImage}>
-                    <Image src={`/images/caracterise/polos/${image}.webp`} alt={alt} fill sizes="(max-width: 680px) 46vw, (max-width: 1250px) 31vw, 400px" />
+                    <Image src={`/images/caracterise/atelier/${image}.webp`} alt={alt} fill sizes="(max-width: 680px) 46vw, (max-width: 1250px) 31vw, 400px" />
                   </div>
                   <figcaption>{name}</figcaption>
                 </figure>
               ))}
             </div>
-            <ProductLink product="polo-ml" className={`${styles.cardCta} ${styles.galleryCta}`}>Créer mon polo manches longues</ProductLink>
+            <a href="#commande" className={`${styles.cardCta} ${styles.galleryCta}`}>Choisir mon vêtement</a>
           </div>
         </section>
 

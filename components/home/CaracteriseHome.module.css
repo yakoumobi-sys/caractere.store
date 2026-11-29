@@ -259,3 +259,7 @@
 .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .productImage img { object-fit:contain; }
 @media(max-width:760px){.heroVisual::after{background:linear-gradient(180deg,#101827,transparent 28%)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:1.35rem}.cardCta{width:100%;padding:.65rem .4rem}.cardContent{padding:.8rem}.orderCard .button{min-height:64px}}
+
+.heroVisual img { object-fit: contain; object-position: right center; }
+.galleryImage { aspect-ratio: 3 / 2; background: #28282b; }
+@media (max-width: 680px) { .galleryGrid { grid-template-columns: 1fr; } }

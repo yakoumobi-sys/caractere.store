@@ -85,7 +85,7 @@ export default function OrderForm() {
           <legend>Votre vêtement</legend>
           <div className={styles.choices}>{CARACTERISE_PRODUCTS.map(p => <label key={p.id} className={styles.choice}>
             <input type="radio" name="produit" value={p.id} required checked={product === p.id} onChange={() => setProduct(p.id)} />
-            <Image src={p.image} width={112} height={82} sizes="100px" alt="" />
+            <Image src={p.thumbnail} width={112} height={82} sizes="100px" alt="" />
             <span>{p.label}</span>
           </label>)}</div>
           <label className={styles.field} htmlFor="quantite">Quantité de pièces

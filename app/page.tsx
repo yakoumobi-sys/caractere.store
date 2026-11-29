@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     url: '/',
     type: 'website',
     locale: 'fr_DZ',
-    images: ['/images/caracterise/campagne.webp'],
+    images: ['/images/caracterise/atelier/saif-signature.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/caracterise/campagne.webp'],
+    images: ['/images/caracterise/atelier/saif-signature.webp'],
   },
 }
 
