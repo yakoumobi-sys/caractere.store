@@ -49,7 +49,7 @@ export default function CaracteriseHome() {
             <a href="#comment">Comment ça marche</a>
             <Link href="/entreprises">Entreprises</Link>
           </nav>
-          <Link href={simulation} className={styles.headerCta}>Commander</Link>
+          <Link href={simulation} className={styles.headerCta}>Simulation gratuite</Link>
         </div>
       </header>
 
@@ -64,7 +64,7 @@ export default function CaracteriseHome() {
               <h1 id="titre">Le vêtement<br />devient le logo<span>.</span></h1>
               <p className={styles.lead}>Votre logo inspire les lignes et les couleurs de chaque pièce. Habillez votre équipe avec un polo, un T-shirt ou un gilet qui porte votre identité.</p>
               <div className={styles.heroActions}>
-                <Link href={simulation} className={styles.button}>Commander pour mon équipe</Link>
+                <Link href={simulation} className={styles.button}>Obtenir ma simulation gratuite</Link>
                 <a href="#modeles" className={styles.secondary}>Voir les modèles</a>
               </div>
               <p className={styles.heroNote}>Simulation gratuite · Sans engagement</p>
@@ -89,7 +89,7 @@ export default function CaracteriseHome() {
             {CARACTERISE_PRODUCTS.map((product) => (
               <article className={styles.card} key={product.id}>
                 <div className={styles.productImage}>
-                  <Image src={product.image} alt={`Exemple de ${product.label.toLowerCase()} avec un marquage graphique orange`} fill sizes="(max-width: 680px) 92vw, (max-width: 1250px) 31vw, 395px" />
+                  <Image src={product.image} alt={`Exemple de ${product.label.toLowerCase()}`} fill sizes="(max-width: 680px) 92vw, (max-width: 1250px) 31vw, 395px" />
                 </div>
                 <div className={styles.cardContent}>
                   <h3>{product.name}</h3>
@@ -117,7 +117,7 @@ export default function CaracteriseHome() {
                 </figure>
               ))}
             </div>
-            <ProductLink product="polo" className={`${styles.cardCta} ${styles.galleryCta}`}>Commander mon polo caractérisé</ProductLink>
+            <ProductLink product="polo-ml" className={`${styles.cardCta} ${styles.galleryCta}`}>Créer mon polo manches longues</ProductLink>
           </div>
         </section>
 
@@ -129,7 +129,7 @@ export default function CaracteriseHome() {
               <li><h3>Envoyez votre logo</h3><p>Votre commande est enregistrée sur le site. Transmettez ensuite votre logo à l’atelier avec la référence reçue.</p></li>
               <li><h3>Validez le résultat</h3><p>Recevez votre simulation et votre devis. Vous validez le design avant la production.</p></li>
             </ol>
-            <Link href={simulation} className={styles.button}>Préparer ma commande</Link>
+            <Link href={simulation} className={styles.button}>Obtenir ma simulation gratuite</Link>
           </div>
         </section>
 
