@@ -239,3 +239,23 @@
 .formError { color: #a12515; }
 @media(max-width:760px) { .orderLayout { grid-template-columns: minmax(0,1fr); gap: 1.2rem; } .orderIntro h2 br { display: none; } }
 @media(max-width:500px) { .fieldGrid { grid-template-columns:minmax(0,1fr); } }
+
+/* Palette premium et formulaire mobile */
+.site { --paper:#f8fafc; --ink:#101827; --muted:#475569; --orange:#2563eb; --rule:#dbe3ee; }
+.header,.hero,.process { background:#101827; color:#fff; }
+.heroVisual::after { background:linear-gradient(90deg,#101827,#101827aa 18%,transparent 65%); }
+.kicker,.brand span,.hero h1 span { color:#93c5fd; }
+.button { color:white; border-radius:12px; background:#1d4ed8; }
+.button:hover { background:#1e40af; }
+.headerCta,.secondary,.cardCta { border-radius:10px; }
+.benefits,.gallery,.order { background:#eef2f7; }
+.card,.galleryItem,.orderCard { background:white; border-radius:16px; overflow:hidden; }
+.eyebrow,.orderIntro h2 span { color:#1d4ed8; }
+.assurance { border-color:#2563eb; }
+.choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.choice { border-radius:10px; background:#f8fafc; }
+.choice img { height:110px; }
+.field input,.fullField input { border-radius:8px; border-color:#94a3b8; }
+.cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.productImage img { object-fit:contain; }
+@media(max-width:760px){.heroVisual::after{background:linear-gradient(180deg,#101827,transparent 28%)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:1.35rem}.cardCta{width:100%;padding:.65rem .4rem}.cardContent{padding:.8rem}.orderCard .button{min-height:64px}}
