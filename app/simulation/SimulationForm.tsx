@@ -9,9 +9,7 @@ const NUMBER = '213557440522'
 const MAX_BYTES = 4 * 1024 * 1024
 const TYPES = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf']
 const PRODUCTS = [
-  CARACTERISE_PRODUCTS[1],
-  CARACTERISE_PRODUCTS[0],
-  CARACTERISE_PRODUCTS[2],
+  ...CARACTERISE_PRODUCTS,
   { id: 'casquette', label: 'Casquette', cutout: '/home-cutouts/casquette.png' },
   { id: 'hoodie', label: 'Hoodie', cutout: '/home-cutouts/hoodie.png' },
   { id: 'tablier', label: 'Tablier', cutout: '/designer-mockups/tablier_new.png' },

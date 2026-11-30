@@ -85,3 +85,13 @@ test('a storage failure or rate limit cannot produce a success receipt', async (
   assert.equal((await route({ unavailable:true }).post(valid)).status, 503)
   assert.equal((await route({ limited:true }).post(valid)).status, 429)
 })
+
+test('full names are preserved without guessing components and retries compare the name', async () => {
+  const h = route()
+  const body = { ...valid, nom: undefined, prenom: undefined, nom_complet: 'Amel Ben Ali' }
+  const first = await h.post(body)
+  assert.equal(first.status, 200)
+  assert.equal([...h.rows.values()][0].nom_client, 'Amel Ben Ali')
+  assert.equal((await h.post(body)).status, 200)
+  assert.equal((await h.post({ ...body, nom_complet: 'Autre Nom' })).status, 409)
+})

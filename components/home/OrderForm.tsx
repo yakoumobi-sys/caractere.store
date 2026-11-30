@@ -15,6 +15,10 @@ export function ProductLink({ product, children, className }: { product: string;
   }}>{children}</a>
 }
 
+function logoWhatsAppUrl(reference: string) {
+  return 'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la simulation gratuite. Référence : ' + reference)
+}
+
 export default function OrderForm() {
   const [product, setProduct] = useState('')
   const [reference, setReference] = useState('')
@@ -58,6 +62,7 @@ export default function OrderForm() {
       }
       setReference(result.reference)
       key.current = ''
+      window.location.assign(logoWhatsAppUrl(result.reference))
     } catch (problem) {
       setError(problem instanceof TypeError ? 'Connexion interrompue. Vos informations sont conservées sur cette page. Réessayez.' : problem instanceof Error ? problem.message : 'Enregistrement indisponible. Réessayez.')
     } finally {
@@ -78,7 +83,7 @@ export default function OrderForm() {
         <h3>Votre demande de commande est enregistrée.</h3>
         <p>Référence <strong className={styles.reference}>{reference}</strong></p>
         <p>Nous vous contacterons sur WhatsApp pour préparer votre simulation gratuite. Envoyez-nous votre logo dès maintenant pour avancer.</p>
-        <a className={styles.button} href={'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la commande ' + reference + '.')} target="_blank" rel="noopener noreferrer">Envoyer mon logo sur WhatsApp</a>
+        <a className={styles.button + ' ' + styles.whatsappCta} href={logoWhatsAppUrl(reference)} target="_blank" rel="noopener noreferrer">Envoyer mon logo sur WhatsApp</a>
         <a className={styles.underlink} href={'/suivi/' + reference}>Suivre ma commande</a>
       </div> : <form className={styles.orderCard} onSubmit={submit} method="post" action="/api/commandes">
         <fieldset disabled={busy} className={styles.fields}>
@@ -95,16 +100,15 @@ export default function OrderForm() {
         <fieldset disabled={busy} className={styles.fields}>
           <legend>Vos coordonnées</legend>
           <div className={styles.fieldGrid}>
-            <label className={styles.field}>Prénom<input name="prenom" autoComplete="given-name" maxLength={80} required /></label>
-            <label className={styles.field}>Nom<input name="nom" autoComplete="family-name" maxLength={80} required /></label>
+            <label className={styles.fullField}>Nom complet<input name="nom_complet" autoComplete="name" maxLength={161} required /></label>
             <label className={styles.fullField}>Nom de l’entreprise<input name="entreprise" autoComplete="organization" maxLength={150} required /></label>
             <label className={styles.field}>Téléphone<input name="telephone" type="tel" autoComplete="tel" placeholder="05 55 00 00 00" maxLength={24} required /></label>
-            <label className={styles.field}>Adresse e-mail<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
             <label className={styles.fullField}>Adresse<input name="adresse" autoComplete="street-address" placeholder="Rue, commune et wilaya" minLength={4} maxLength={250} required /></label>
+            <label className={styles.field}>Adresse mail<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
           </div>
         </fieldset>
         <p className={styles.privacy}>Caractère utilise ces informations pour traiter votre commande. <a href="/mentions-legales" target="_blank" rel="noopener noreferrer">Conditions et confidentialité</a></p>
-        <button className={styles.button} type="submit" disabled={busy}>{busy ? 'Enregistrement…' : 'Valider ma simulation gratuite'}</button>
+        <button className={styles.button + ' ' + styles.whatsappCta} type="submit" disabled={busy}>{busy ? 'Enregistrement…' : 'Valider et envoyer mon logo sur WhatsApp'}</button>
         {error && <p role="alert" className={styles.formError}>{error}</p>}
       </form>}
     </div>

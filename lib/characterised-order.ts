@@ -22,8 +22,9 @@ export function characterisedOrder(input: Record<string, unknown>) {
   }
   const id = field(input.request_id, 'référence', 36, 36)
   if (!/^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(id)) throw new Error('Référence invalide.')
-  const family = field(input.nom, 'nom', 1, 80)
-  const first = field(input.prenom, 'prénom', 1, 80)
+  const fullName = input.nom_complet === undefined ? null : field(input.nom_complet, 'nom complet', 1, 161)
+  const family = fullName ? null : field(input.nom, 'nom', 1, 80)
+  const first = fullName ? null : field(input.prenom, 'prénom', 1, 80)
   const company = field(input.entreprise, 'entreprise', 1, 150)
   const address = field(input.adresse, 'adresse', 4, 250)
   const email = field(input.email, 'e-mail', 3, 254)
@@ -32,7 +33,7 @@ export function characterisedOrder(input: Record<string, unknown>) {
   const phone = number.replace(/^00/, '+').replace(/^0(?=\d{8,9}$)/, '+213')
   if (!/^\+[1-9]\d{7,14}$/.test(phone)) throw new Error('Vérifiez le téléphone et son indicatif.')
   return {
-    reference: 'CC-' + id.toLowerCase(), nom_client: first + ' ' + family,
+    reference: 'CC-' + id.toLowerCase(), nom_client: fullName ?? (first + ' ' + family),
     nom_famille: family, prenom: first, entreprise: company, adresse: address,
     email, telephone: phone, produit: product.name, quantite: qty,
     acquisition: tag(input.utm_source) ?? 'direct', campagne: tag(input.utm_campaign),

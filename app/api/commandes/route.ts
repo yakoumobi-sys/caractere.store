@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
 
     if (characterised && error?.code === '23505') {
       const { data: saved } = await supabaseAdmin.from('commandes')
-        .select('nom_famille,prenom,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+        .select('nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
       if (saved && Object.entries(saved).every(([key, value]) => value === body[key])) {
         return NextResponse.json({ success: true, reference: body.reference })
       }
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
           to: body.email,
           subject: 'Votre demande Caractère est enregistrée',
           text: [
-            'Bonjour ' + body.prenom + ',',
+            'Bonjour ' + (body.prenom || body.nom_client) + ',',
             'Votre demande est bien enregistrée. Merci pour votre confiance !',
             'Produit : ' + body.produit + ' × ' + body.quantite,
             'Référence : ' + body.reference,
