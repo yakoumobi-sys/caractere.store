@@ -139,7 +139,7 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
     <main className={`${styles.page} ${caracterise ? styles.caracterise : ''}`}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="Caractère, accueil">Caractère<span>®</span></Link>
-        <Link href={caracterise ? "/#modeles" : "/produits"} className={styles.catalogue}>Voir les vêtements</Link>
+        <Link href="/produits" className={styles.catalogue}>Voir les vêtements</Link>
       </header>
       <div className={styles.layout}>
         <section className={styles.intro}>

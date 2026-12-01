@@ -5,16 +5,6 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import styles from './CaracteriseHome.module.css'
 
-export function ProductLink({ product, children, className }: { product: string; children: React.ReactNode; className: string }) {
-  return <a className={className} href={'?produit=' + product + '#commande'} onClick={event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    window.dispatchEvent(new CustomEvent('choose-garment', { detail: product }))
-    document.getElementById('commande')?.scrollIntoView({ block: 'start' })
-    document.getElementById('quantite')?.focus({ preventScroll: true })
-  }}>{children}</a>
-}
-
 function logoWhatsAppUrl(reference: string) {
   return 'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la simulation gratuite. Référence : ' + reference)
 }
@@ -28,16 +18,8 @@ export default function OrderForm() {
   const key = useRef('')
   const confirmation = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    function choose(id: unknown) {
-      if (!pending.current && CARACTERISE_PRODUCTS.some(p => p.id === id)) {
-        setProduct(String(id))
-        setReference('')
-      }
-    }
-    choose(new URLSearchParams(location.search).get('produit'))
-    const listener = (event: Event) => choose((event as CustomEvent).detail)
-    window.addEventListener('choose-garment', listener)
-    return () => window.removeEventListener('choose-garment', listener)
+    const id = new URLSearchParams(location.search).get('produit')
+    if (id && CARACTERISE_PRODUCTS.some(p => p.id === id)) setProduct(id)
   }, [])
   useEffect(() => { if (reference) confirmation.current?.focus() }, [reference])
 
