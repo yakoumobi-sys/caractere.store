@@ -17,16 +17,20 @@ export default function ShirtComparison({ simulation }: { simulation: string }) 
   const concept = concepts[index]
   const image = <img src={'/images/caracterise/comparatifs/' + concept.file + '.webp'} loading="lazy" decoding="async" alt={'Comparatif ' + concept.name + ' : T-shirt classique et Signature Caractère.'} />
   return <section className={styles.compare} id="comparatif" aria-labelledby="compare-title">
-    <h2 id="compare-title">Du logo au T-shirt caractérisé</h2>
-    <div className={styles.brands} role="group" aria-label="Choisir une marque à comparer">
-      {concepts.map((item, i) => <button type="button" key={item.file} aria-pressed={i === index} onClick={() => setIndex(i)}>{item.name}</button>)}
-    </div>
-    <figure aria-live="polite">
-      <div className={styles.comparisonImage}>
-        {concept.file === 'hamoud' ? <Link href={simulation} aria-label="Demander ma simulation gratuite">{image}</Link> : image}
+    <div className={styles.inner}>
+      <p className={styles.eyebrow}>Comparatif</p>
+      <h2 id="compare-title">Du logo au T-shirt caractérisé</h2>
+      <p className={styles.compareLead}>Le même logo, deux façons de le porter : à gauche le modèle classique, à droite le T-shirt caractérisé.</p>
+      <div className={styles.brands} role="group" aria-label="Choisir une marque à comparer">
+        {concepts.map((item, i) => <button type="button" key={item.file} aria-pressed={i === index} onClick={() => setIndex(i)}>{item.name}</button>)}
       </div>
-      <figcaption>{concept.detail}</figcaption>
-    </figure>
-    <small>Concepts créatifs · Collaborations non officielles.</small>
+      <figure aria-live="polite">
+        <div className={styles.comparisonImage}>
+          {concept.file === 'hamoud' ? <Link href={simulation} aria-label="Demander ma simulation gratuite">{image}</Link> : image}
+        </div>
+        <figcaption>{concept.detail}</figcaption>
+      </figure>
+      <small>Concepts créatifs · Collaborations non officielles.</small>
+    </div>
   </section>
 }
