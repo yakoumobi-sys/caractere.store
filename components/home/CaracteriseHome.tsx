@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Footer from '@/components/layout/Footer'
+import ShirtComparison from './ShirtComparison'
 import ShirtExamples from './ShirtExamples'
 import styles from './Entree.module.css'
 
@@ -9,7 +10,8 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
       <Link href="/" aria-label="Caractère, accueil">CARACTÈRE.</Link>
       <span>Atelier textile · Aïn Benian</span>
     </header>
-    <main className={styles.hero}>
+    <main>
+    <div className={styles.hero}>
       <div className={styles.heading}>
         <p className={styles.eyebrow}>Le T-shirt caractérisé</p>
         <h1>Votre équipe. <br />Aux couleurs <br />de votre marque.</h1>
@@ -20,6 +22,8 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
         <Link id="commande" className={styles.cta} href={simulation}>Obtenir ma simulation gratuite <span aria-hidden="true">→</span></Link>
         <small>Envoyez votre logo. Validez le visuel avant de commander.</small>
       </div>
+    </div>
+    <ShirtComparison simulation={simulation} />
     </main>
     <details className={styles.links}><summary>Contact et liens utiles</summary><Link className={styles.orderLink} href="/simulation?parcours=equipe">Commander en ligne</Link><Footer compact /></details>
   </div>

@@ -33,3 +33,14 @@
   .action p { font-size:1rem; }
   .cta { width:100%; margin-top:.9rem; }
 }
+
+.compare { margin:0 auto; max-width:64rem; padding:clamp(1.4rem,4vw,3rem) clamp(1.25rem,4vw,4rem); border-top:1px solid #d5d1c7; }
+.compare h2 { font-family:var(--font-display),sans-serif; font-weight:700; font-size:clamp(1.8rem,4vw,3rem); line-height:1.1; }
+.brands { display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0; }
+.brands button { padding:.45rem .85rem; min-height:44px; border:1px solid #a49d90; border-radius:2rem; font-size:.88rem; }
+.brands button[aria-pressed=true] { background:#201e1c; border-color:#201e1c; color:white; }
+.comparisonImage { background:#e8e2d8; overflow:hidden; border-radius:.75rem; }
+.comparisonImage img { display:block; width:100%; height:auto; max-height:72svh; object-fit:contain; }
+.comparisonImage a { display:block; }
+.compare figcaption { margin:.7rem 0 .25rem; line-height:1.5; }
+.compare small { color:#56524d; }
