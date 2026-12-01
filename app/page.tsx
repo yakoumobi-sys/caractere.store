@@ -3,8 +3,8 @@ import { redirect } from 'next/navigation'
 import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import CaracteriseHome from '@/components/home/CaracteriseHome'
 
-const title = 'T-shirts, polos et gilets caractérisés en Algérie | Caractère'
-const description = 'Un design créé à partir de votre logo, sur T-shirt, polo ou gilet. Commandez en ligne pour votre équipe. Simulation gratuite et devis à valider avant fabrication.'
+const title = 'T-shirt caractérisé pour entreprise en Algérie | Caractère'
+const description = 'Découvrez comment les formes et les couleurs de votre logo deviennent le design de votre T-shirt d’équipe. Demandez votre simulation gratuite.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     url: '/',
     type: 'website',
     locale: 'fr_DZ',
-    images: ['/images/caracterise/atelier/polo-maison-kesra.webp'],
+    images: ['/images/caracterise/atelier/tshirt-yalidine.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/caracterise/atelier/polo-maison-kesra.webp'],
+    images: ['/images/caracterise/atelier/tshirt-yalidine.webp'],
   },
 }
 
@@ -38,5 +38,7 @@ export default function Home({ searchParams }: { searchParams: Record<string, st
     params.set('produit', product)
     redirect('/simulation?' + params.toString())
   }
-  return <CaracteriseHome simulation={params.size ? '/simulation?' + params.toString() : '/simulation'} />
+  params.set('gamme', 'caracterise')
+  params.set('product', 'tshirt')
+  return <CaracteriseHome simulation={'/simulation?' + params.toString()} />
 }
