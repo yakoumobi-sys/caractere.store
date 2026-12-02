@@ -142,7 +142,8 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
           <p className={styles.badge}><span aria-hidden="true" />Simulation gratuite</p>
           <h1>{caracterise ? "Votre logo mérite du caractère." : <>Votre logo mérite<br />du caractère.</>}</h1>
           <p className={styles.lead}>{caracterise ? "Ne posez pas simplement votre logo sur un vêtement. Faites de votre vêtement une signature reconnaissable. Découvrez votre design avant de commander." : <>Voyez votre logo sur nos vêtements<br className={styles.desktopBreak} /> avant de commander.</>}</p>
-          {selectedProduct?.cutout && <div className={styles.productStage}>
+          {caracterise && <figure style={{margin:"16px 0", maxWidth:480}}><img src="/images/caracterise/comparatifs/ifri.webp" alt="Ifri : T-shirt classique comparé au T-shirt caractérisé" style={{width:"100%",height:"auto",borderRadius:16,display:"block"}} fetchPriority="high" /><figcaption style={{fontSize:12,marginTop:6}}>Concept créatif · Collaboration non officielle.</figcaption><a href="#form-title" style={{display:"block",background:"#16803d",color:"#fff",padding:"14px",borderRadius:12,textAlign:"center",fontWeight:700,marginTop:12}}>Je veux voir mon logo caractérisé</a></figure>}
+          {!caracterise && selectedProduct?.cutout && <div className={styles.productStage}>
             <img src={selectedProduct.cutout} alt={`${selectedProduct.label} à personnaliser`} className={styles.polo} />
             <div className={styles.logoCard}>
               {preview ? <img src={preview} alt="Votre logo sélectionné" /> : <span>{file ? 'Votre logo PDF' : 'Votre logo ici'}</span>}
