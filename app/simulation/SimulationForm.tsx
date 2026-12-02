@@ -35,8 +35,6 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
   const initialProduct = products.find(item => item.id === productId || item.id === PRODUCT_ALIASES[productId ?? ''])
   const [product, setProduct] = useState<string>(initialProduct?.label ?? (caracterise ? '' : 'Polo'))
   const selectedProduct = products.find(item => item.label === product)
-  const [color, setColor] = useState('')
-  const [details, setDetails] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [quantity, setQuantity] = useState('')
@@ -84,8 +82,6 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
       request,
       product && `Article : ${product}`,
       quantity && `Quantité : ${quantity}`,
-      color.trim() && `Couleur souhaitée : ${color.trim()}`,
-      details.trim() && `Précisions : ${details.trim()}`,
       url ? `Mon logo : ${url}` : 'Je vais joindre mon logo ici.',
     ].filter(Boolean).join('\n')
   }
@@ -144,8 +140,8 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
       <div className={styles.layout}>
         <section className={styles.intro}>
           <p className={styles.badge}><span aria-hidden="true" />Simulation gratuite</p>
-          <h1>{caracterise ? "Créez votre vêtement caractérisé." : <>Votre logo mérite<br />du caractère.</>}</h1>
-          <p className={styles.lead}>{caracterise ? "L’atelier compose le design à partir des formes et des couleurs de votre logo. Vous validez la simulation avant de commander." : <>Voyez votre logo sur nos vêtements<br className={styles.desktopBreak} /> avant de commander.</>}</p>
+          <h1>{caracterise ? "Votre logo mérite du caractère." : <>Votre logo mérite<br />du caractère.</>}</h1>
+          <p className={styles.lead}>{caracterise ? "Ne posez pas simplement votre logo sur un vêtement. Faites de votre vêtement une signature reconnaissable. Découvrez votre design avant de commander." : <>Voyez votre logo sur nos vêtements<br className={styles.desktopBreak} /> avant de commander.</>}</p>
           {selectedProduct?.cutout && <div className={styles.productStage}>
             <img src={selectedProduct.cutout} alt={`${selectedProduct.label} à personnaliser`} className={styles.polo} />
             <div className={styles.logoCard}>
@@ -156,8 +152,8 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
           </div>}
         </section>
         <section className={styles.formPanel} aria-labelledby="form-title">
-          <h2 id="form-title">{caracterise ? "Décrivez votre projet." : "On commence par votre logo."}</h2>
-          <p className={styles.formIntro}>Ajoutez-le ici. Notre équipe vous accompagne sur WhatsApp.</p>
+          <h2 id="form-title">{caracterise ? "Recevez votre simulation gratuite." : "On commence par votre logo."}</h2>
+          <p className={styles.formIntro}>Ajoutez votre logo, choisissez votre article et découvrez ce que votre marque peut devenir.</p>
           <form onSubmit={send}>
             <fieldset disabled={busy} className={styles.fields}>
               <label className={styles.upload} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); chooseFile(event.dataTransfer.files[0]) }}>
@@ -175,16 +171,8 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
                 </label>
                 <label>Quantité <span>(facultatif)</span><input type="number" min="1" max="100000" step="1" inputMode="numeric" placeholder="Ex. 20" value={quantity} onChange={event => { setQuantity(event.target.value); setPrepared(false) }} /></label>
               </div>
-              {caracterise && <div className={styles.preferences}>
-                <label>Couleur du vêtement <span>(facultatif)</span>
-                  <input type="text" maxLength={60} placeholder="Ex. bleu nuit" value={color} onChange={event => { setColor(event.target.value); setPrepared(false) }} />
-                </label>
-                <label>Précisions <span>(facultatif)</span>
-                  <textarea rows={2} maxLength={350} placeholder="Ex. polo manches longues, grand visuel au dos" value={details} onChange={event => { setDetails(event.target.value); setPrepared(false) }} />
-                </label>
-              </div>}
               <p className={styles.privacy}>En continuant, votre logo sera chargé pour que notre équipe puisse l’ouvrir depuis votre message WhatsApp.</p>
-              <button type="submit" className={styles.submit} aria-busy={busy}>{busy ? 'Préparation de votre logo…' : 'Envoyer sur WhatsApp'}</button>
+              <button type="submit" className={styles.submit} style={{background: "#16803d", color: "#fff"}} aria-busy={busy}>{busy ? 'Préparation de votre logo…' : 'Obtenir ma simulation gratuite sur WhatsApp'}</button>
             </fieldset>
             <p className={styles.hint}>Le message inclut le lien de votre logo. Confirmez l’envoi dans WhatsApp.</p>
             {error && <div className={styles.error} role="alert">{error}<a href={whatsapp()}>Contacter Caractère directement</a></div>}
