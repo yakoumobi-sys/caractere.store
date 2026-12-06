@@ -9,7 +9,7 @@ const money = (n:number) => n.toLocaleString('fr-DZ') + ' DA'
 
 export default function KitOrder() {
   const [motifs,setMotifs] = useState<string[]>(['alphabet'])
-  const [delivery,setDelivery] = useState<'domicile'|'bureau'>('domicile')
+  const [delivery,setDelivery] = useState<'alger'|'domicile'|'bureau'>('alger')
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [reference,setReference] = useState('')
@@ -29,7 +29,7 @@ export default function KitOrder() {
     pending.current=true;setBusy(true);setError('')
     try {
       if(!key.current) key.current=crypto.randomUUID()
-      const res=await fetch('/api/commandes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,catalogue:'kit-creatif',request_id:key.current,motifs,mode_livraison:delivery})})
+      const res=await fetch('/api/commandes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,catalogue:'kit-creatif',request_id:key.current,motifs,mode_livraison:delivery==='bureau'?'bureau':'domicile',zone_livraison:delivery==='alger'?'alger':'hors-alger'})})
       const result=await res.json()
       if(!res.ok||result.success!==true||typeof result.reference!=='string') throw new Error(result.error||'Impossible de confirmer la commande. Réessaie.')
       setReference(result.reference)
@@ -65,7 +65,8 @@ export default function KitOrder() {
         </fieldset>
         <fieldset disabled={busy} className="grid gap-3 border-t border-[#d9cfc4] pt-4">
           <legend className="pr-2 text-xl font-black">4. Livraison</legend>
-          <label className={choiceClass}><input type="radio" name="mode_livraison" checked={delivery==='domicile'} onChange={()=>setDelivery('domicile')} className="h-5 w-5 accent-[#b93723]"/><span className="flex-1 font-semibold">À domicile</span><strong>900 DA</strong></label>
+          <label className={choiceClass}><input type="radio" name="mode_livraison" checked={delivery==='alger'} onChange={()=>setDelivery('alger')} className="h-5 w-5 accent-[#b93723]"/><span className="flex-1 font-semibold">Alger — à domicile</span><strong>400 DA</strong></label>
+          <label className={choiceClass}><input type="radio" name="mode_livraison" checked={delivery==='domicile'} onChange={()=>setDelivery('domicile')} className="h-5 w-5 accent-[#b93723]"/><span className="flex-1 font-semibold">À domicile (hors Alger)</span><strong>900 DA</strong></label>
           <label className={choiceClass}><input type="radio" name="mode_livraison" checked={delivery==='bureau'} onChange={()=>setDelivery('bureau')} className="h-5 w-5 accent-[#b93723]"/><span className="flex-1 font-semibold">Au bureau de livraison</span><strong>400 DA</strong></label>
         </fieldset>
         <div className="rounded-2xl bg-[#252321] p-5 text-[#fff8ed]" aria-live="polite">
