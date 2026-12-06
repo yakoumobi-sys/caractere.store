@@ -12,6 +12,35 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
+function kitOrder(input: Record<string, unknown>) {
+  function field(value: unknown, label: string, min: number, max: number) {
+    if (typeof value !== 'string') throw new Error('Vérifiez : ' + label)
+    const s = value.trim().replace(/\s+/g, ' ')
+    if (s.length < min || s.length > max || /[\u0000-\u001f\u007f]/.test(s)) throw new Error('Vérifiez : ' + label)
+    return s
+  }
+  const id = field(input.request_id, 'référence', 36, 36)
+  if (!/^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(id)) throw new Error('Référence invalide.')
+  const motifs = input.motifs
+  if (!Array.isArray(motifs) || motifs.length < 1 || motifs.length > 2 || new Set(motifs).size !== motifs.length || motifs.some(m => m !== 'alphabet' && m !== 'chat')) throw new Error('Choisissez au moins un motif valide.')
+  const taille = field(input.taille, 'taille', 1, 4)
+  if (!['S','M','L','XL','XXL'].includes(taille)) throw new Error('Taille invalide.')
+  const couleur = field(input.couleur, 'couleur', 4, 5)
+  if (!['Noir','Blanc'].includes(couleur)) throw new Error('Couleur invalide.')
+  const mode = input.mode_livraison
+  if (mode !== 'domicile' && mode !== 'bureau') throw new Error('Mode de livraison invalide.')
+  const frais = mode === 'domicile' ? 900 : 400
+  const telephone = field(input.telephone, 'téléphone', 9, 24).replace(/[ ().-]/g, '').replace(/^00/, '+').replace(/^0(?=\d{9}$)/, '+213')
+  if (!/^\+[1-9]\d{7,14}$/.test(telephone)) throw new Error('Vérifiez le numéro de téléphone.')
+  const choix = ['alphabet','chat'].filter(m => motifs.includes(m)).map(m => m === 'alphabet' ? 'Alphabet' : 'Chats').join(' + ')
+  return { reference: 'DIY-' + id.toLowerCase(), produit: 'Kit créatif — ' + choix, quantite: 1,
+    nom_client: field(input.nom_client, 'nom complet', 1, 161), telephone,
+    adresse: field(input.adresse, 'adresse', 4, 250), entreprise: '', email: '',
+    couleur, tailles: [taille], technique: 'DTF', position: 'À personnaliser', urgent: false,
+    mode_livraison: mode, prix_unitaire: 2500, prix_total: 2500 + frais,
+    notes: 'Kit créatif : ' + choix + ' | Taille : ' + taille + ' | Livraison : ' + mode + ' (' + frais + ' DA).' }
+}
+
 export async function POST(req: NextRequest) {
   try {
     if (!req.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
@@ -31,12 +60,15 @@ export async function POST(req: NextRequest) {
     }
     if (!await allowPublicSubmission(req)) return NextResponse.json({ error: 'Trop de demandes. Réessayez plus tard.' }, { status: 429 })
     const characterised = input.catalogue === 'caracterise'
+    const kit = input.catalogue === 'kit-creatif'
     let body: Record<string, any>
     try {
-      if (characterised) {
+      if (kit) {
+        body = kitOrder(input)
+      } else if (characterised) {
         body = characterisedOrder(input)
       } else {
-        if (typeof input.reference !== 'string' || input.reference.startsWith('CC-')) throw new Error('Référence invalide.')
+        if (typeof input.reference !== 'string' || /^(CC|DIY)-/.test(input.reference)) throw new Error('Référence invalide.')
         const allowed = ['catalogue', 'reference', 'produit', 'quantite', 'couleur', 'tailles', 'position', 'technique', 'urgent', 'nom_client', 'entreprise', 'telephone', 'email', 'notes', 'logo_url', 'prix_unitaire', 'prix_total', 'mode_livraison', 'wilaya', 'commune', 'adresse']
         body = applyB2BPricing(Object.fromEntries(allowed.filter(k => k in input).map(k => [k, input[k]])))
       }
@@ -73,10 +105,10 @@ export async function POST(req: NextRequest) {
       .select()
       .single()
 
-    if (characterised && error?.code === '23505') {
+    if ((characterised || kit) && error?.code === '23505') {
       const { data: saved } = await supabaseAdmin.from('commandes')
-        .select('nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
-      if (saved && Object.entries(saved).every(([key, value]) => value === body[key])) {
+        .select(kit ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+      if (saved && Object.entries(saved).every(([key, value]) => JSON.stringify(value) === JSON.stringify(body[key]))) {
         return NextResponse.json({ success: true, reference: body.reference })
       }
       return NextResponse.json({ error: 'Cette référence correspond déjà à une autre demande.' }, { status: 409 })
