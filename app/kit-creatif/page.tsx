@@ -50,21 +50,20 @@ function CTA({label='Je veux mon kit créatif'}:{label?:string}) {
 }
 export default function KitCreatif() {
   return <div className="min-h-screen bg-[#faf7ef] text-[#211e1b]">
-    <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
+    <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8 sm:py-4">
       <Link href="/" className="text-2xl font-black tracking-tighter">Caractère<span className="text-[#b93723]">.</span></Link>
       <a href="#kit" className="text-sm font-semibold underline underline-offset-4">Découvrir le kit</a>
     </header>
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 pt-5 sm:px-8 md:grid-cols-2 md:pb-24 md:pt-10">
-        <div>
-          <p className="mb-5 inline-block rounded-full border border-[#cdbdb1] px-4 py-2 text-xs font-bold uppercase tracking-[.16em]">Le kit créatif Caractère</p>
-          <h1 className="text-[clamp(3rem,6.8vw,6.2rem)] font-black leading-[.94] tracking-[-.065em]">Le plus beau cadeau.<br/><span className="text-[#b93723]">C’est celui que tu crées.</span></h1>
-          <p className="my-6 max-w-lg text-lg leading-relaxed text-[#514941]">Un T-shirt, des lettres ou des petits chats thermocollants, et ton imagination. Crée un vêtement unique, pour toi ou pour quelqu’un que tu aimes, avec un simple fer à repasser.</p>
-          <CTA/><p className="mt-3 text-sm text-[#625951]">2 500 DA le kit · Livraison dès 400 DA</p>
-        </div>
-        <div className="relative overflow-hidden rounded-[28px] bg-[#e3ded5]">
-          <Photo name="hero" alt="Kit Caractère avec T-shirt noir et planches de lettres thermocollantes" priority>
-            <div className="relative min-h-[390px] p-5 sm:p-7">
+      <section className="mx-auto grid max-w-6xl items-start gap-5 px-4 pb-10 pt-2 sm:px-8 md:gap-8 md:pb-16 md:pt-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="px-1 lg:pt-4">
+          <p className="mb-2 text-xs font-black uppercase tracking-[.16em] text-[#b93723]">Le kit créatif Caractère</p>
+          <h1 className="max-w-xl text-[clamp(2rem,4.5vw,4.4rem)] font-black leading-[.98] tracking-[-.055em]">Crée un T-shirt <span className="text-[#b93723]">que personne d’autre n’a.</span></h1>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#514941] sm:text-base">Un T-shirt et tes motifs à poser chez toi avec un fer. Pour toi ou pour offrir.</p>
+          <p className="mt-2 text-sm text-[#625951]"><strong className="text-lg text-[#211e1b]">2 500 DA</strong> le kit · Livraison dès 400 DA</p>
+        <div className="relative mt-6 hidden overflow-hidden rounded-[28px] bg-[#e3ded5] lg:block">
+          <Photo name="hero" alt="Kit Caractère avec T-shirt noir et planches de lettres thermocollantes" >
+            <div className="relative min-h-[325px] p-5 sm:p-7">
               <span className="relative z-10 inline-block -rotate-3 rounded-full bg-[#b93723] px-4 py-3 text-sm font-black text-white">100% PERSONNEL</span>
               <div className="relative w-[82%] -rotate-6 pt-3"><Shirt text="MON STYLE"/></div>
               <div className="absolute bottom-6 right-5 w-[36%] rotate-6"><Sheet/></div>
@@ -72,6 +71,8 @@ export default function KitCreatif() {
             </div>
           </Photo>
         </div>
+        </div>
+        <KitOrder />
       </section>
       <div className="bg-[#252321] px-5 py-4 text-center text-sm font-bold uppercase tracking-[.16em] text-[#fff8ed]">Découpe · Compose · Presse · Porte</div>
       <section id="kit" className="mx-auto grid max-w-6xl scroll-mt-8 items-center gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
@@ -102,7 +103,6 @@ export default function KitCreatif() {
         <h2 className="mx-auto max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">Ne lui offre pas juste un T-shirt.<br/>Offre-lui une histoire.</h2>
         <p className="mx-auto mb-7 mt-5 max-w-lg text-lg text-[#ded2c6]">À créer seul, à deux, ou pour surprendre une personne qui compte.</p><CTA label="Commander mon kit"/>
       </section>
-      <KitOrder />
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
         <h2 className="mb-6 text-3xl font-black tracking-tight">Questions fréquentes</h2>
         {[['Faut-il une machine spéciale ?','Le kit est conçu pour une application au fer à repasser compatible. Suis la notice et utilise une surface stable, sans vapeur.'],['Comment laver mon T-shirt ?','Respecte les instructions d’entretien fournies avec les transferts. Lave sur l’envers et évite de repasser directement sur les motifs.'],['Quelles tailles et couleurs sont disponibles ?','Choisis une taille de S à XXL et un T-shirt noir ou blanc dans le formulaire.'],['Peut-on ajouter des lettres plus tard ?','Oui, sur une zone libre du vêtement, en respectant les instructions d’application et en protégeant les motifs déjà posés.']].map(([q,a])=><details key={q} className="border-t border-[#d9cfc4] py-4"><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-3 leading-relaxed text-[#514941]">{a}</p></details>)}
