@@ -29,7 +29,9 @@ function kitOrder(input: Record<string, unknown>) {
   if (!['Noir','Blanc'].includes(couleur)) throw new Error('Couleur invalide.')
   const mode = input.mode_livraison
   if (mode !== 'domicile' && mode !== 'bureau') throw new Error('Mode de livraison invalide.')
-  const frais = mode === 'domicile' ? 900 : 400
+  const zone = input.zone_livraison ?? 'hors-alger'
+  if (zone !== 'alger' && zone !== 'hors-alger') throw new Error('Zone de livraison invalide.')
+  const frais = mode === 'domicile' && zone !== 'alger' ? 900 : 400
   const telephone = field(input.telephone, 'téléphone', 9, 24).replace(/[ ().-]/g, '').replace(/^00/, '+').replace(/^0(?=\d{9}$)/, '+213')
   if (!/^\+[1-9]\d{7,14}$/.test(telephone)) throw new Error('Vérifiez le numéro de téléphone.')
   const choix = ['alphabet','chat'].filter(m => motifs.includes(m)).map(m => m === 'alphabet' ? 'Alphabet' : 'Chats').join(' + ')
@@ -37,8 +39,8 @@ function kitOrder(input: Record<string, unknown>) {
     nom_client: field(input.nom_client, 'nom complet', 1, 161), telephone,
     adresse: field(input.adresse, 'adresse', 4, 250), entreprise: '', email: '',
     couleur, tailles: [taille], technique: 'DTF', position: 'À personnaliser', urgent: false,
-    mode_livraison: mode, prix_unitaire: 2500, prix_total: 2500 + frais,
-    notes: 'Kit créatif : ' + choix + ' | Taille : ' + taille + ' | Livraison : ' + mode + ' (' + frais + ' DA).' }
+    mode_livraison: mode, wilaya: zone === 'alger' ? 'Alger' : null, prix_unitaire: 2500, prix_total: 2500 + frais,
+    notes: 'Kit créatif : ' + choix + ' | Taille : ' + taille + ' | Livraison : ' + mode + (zone === 'alger' ? ' à Alger' : '') + ' (' + frais + ' DA).' }
 }
 
 export async function POST(req: NextRequest) {
@@ -107,7 +109,7 @@ export async function POST(req: NextRequest) {
 
     if ((characterised || kit) && error?.code === '23505') {
       const { data: saved } = await supabaseAdmin.from('commandes')
-        .select(kit ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+        .select(kit ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,wilaya,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
       if (saved && Object.entries(saved).every(([key, value]) => JSON.stringify(value) === JSON.stringify(body[key]))) {
         return NextResponse.json({ success: true, reference: body.reference })
       }
