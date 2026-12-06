@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import KitOrder from './KitOrder'
 import Image from 'next/image'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const title = 'Kit créatif — Crée ton T-shirt unique'
-const description = 'Offre un cadeau fait de tes propres mains : un T-shirt à personnaliser avec des lettres thermocollantes et un fer à repasser.'
+const description = 'Crée un T-shirt unique avec des lettres et des motifs de chats thermocollants. Kit à 2 500 DA, livraison à domicile ou au bureau.'
 export const metadata: Metadata = {
   title, description, alternates: { canonical: 'https://www.caracteredz.com/kit-creatif' },
   openGraph: { title, description, url: 'https://www.caracteredz.com/kit-creatif', locale: 'fr_DZ', type: 'website' },
 }
-const wa = 'https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère ! Je souhaite commander le kit créatif T-shirt + lettres thermocollantes. Quelles sont les tailles, couleurs et les prix disponibles ?')
+
 const colors = ['#f6efe1','#292523','#c7796e','#e6c8aa','#f4ded8','#82695c','#a84635']
 const steps = [
-  { n:'01', title:'Découpe', desc:'Choisis les lettres de ton message et découpe-les avec des ciseaux.', photo:'decoupe', symbol:'✂' },
-  { n:'02', title:'Compose', desc:'Place tes lettres sur le T-shirt, jusqu’à obtenir le design qui te ressemble.', photo:'placement', symbol:'Aa' },
+  { n:'01', title:'Découpe', desc:'Choisis tes lettres ou tes motifs de chats et découpe-les avec des ciseaux.', photo:'decoupe', symbol:'✂' },
+  { n:'02', title:'Compose', desc:'Place tes motifs sur le T-shirt, jusqu’à obtenir le design qui te ressemble.', photo:'placement', symbol:'Aa' },
   { n:'03', title:'Presse', desc:'Utilise un fer sans vapeur et le papier de protection adapté, selon la notice du kit.', photo:'repassage', symbol:'♨' },
   { n:'04', title:'Révèle', desc:'Retire le film au moment indiqué dans la notice. Ton vêtement est prêt !', photo:'film', symbol:'✦' },
 ]
@@ -45,7 +46,7 @@ function Photo({name,alt,children,priority=false}:{name:string;alt:string;childr
   return <>{children}</>
 }
 function CTA({label='Je veux mon kit créatif'}:{label?:string}) {
-  return <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center justify-center gap-4 rounded-full bg-[#b93723] px-7 py-4 text-base font-extrabold text-white hover:bg-[#922b1b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b93723]">{label}<span aria-hidden="true">↗</span></a>
+  return <a href="#commande" className="inline-flex min-h-[56px] items-center justify-center gap-4 rounded-full bg-[#b93723] px-7 py-4 text-base font-extrabold text-white hover:bg-[#922b1b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b93723]">{label}<span aria-hidden="true">↗</span></a>
 }
 export default function KitCreatif() {
   return <div className="min-h-screen bg-[#faf7ef] text-[#211e1b]">
@@ -58,8 +59,8 @@ export default function KitCreatif() {
         <div>
           <p className="mb-5 inline-block rounded-full border border-[#cdbdb1] px-4 py-2 text-xs font-bold uppercase tracking-[.16em]">Le kit créatif Caractère</p>
           <h1 className="text-[clamp(3rem,6.8vw,6.2rem)] font-black leading-[.94] tracking-[-.065em]">Le plus beau cadeau.<br/><span className="text-[#b93723]">C’est celui que tu crées.</span></h1>
-          <p className="my-6 max-w-lg text-lg leading-relaxed text-[#514941]">Un T-shirt, des lettres thermocollantes et ton imagination. Crée un vêtement unique, pour toi ou pour quelqu’un que tu aimes, avec un simple fer à repasser.</p>
-          <CTA/><p className="mt-3 text-sm text-[#625951]">Demande le prix et la disponibilité sur WhatsApp.</p>
+          <p className="my-6 max-w-lg text-lg leading-relaxed text-[#514941]">Un T-shirt, des lettres ou des petits chats thermocollants, et ton imagination. Crée un vêtement unique, pour toi ou pour quelqu’un que tu aimes, avec un simple fer à repasser.</p>
+          <CTA/><p className="mt-3 text-sm text-[#625951]">2 500 DA le kit · Livraison dès 400 DA</p>
         </div>
         <div className="relative overflow-hidden rounded-[28px] bg-[#e3ded5]">
           <Photo name="hero" alt="Kit Caractère avec T-shirt noir et planches de lettres thermocollantes" priority>
@@ -79,9 +80,9 @@ export default function KitCreatif() {
         </div>
         <div><p className="text-xs font-black uppercase tracking-[.18em] text-[#b93723]">Un cadeau qui a du sens</p>
           <h2 className="mb-5 mt-3 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Tout commence par une idée.</h2>
-          <p className="mb-6 text-lg leading-relaxed text-[#514941]">Un prénom, une date avec des lettres, un mot doux ou une blague que vous seuls comprenez. Compose ton message et transforme un T-shirt ordinaire en quelque chose qui te ressemble.</p>
+          <p className="mb-6 text-lg leading-relaxed text-[#514941]">Un prénom, un mot doux, des petits chats ou une blague que vous seuls comprenez. Compose ton message et transforme un T-shirt ordinaire en quelque chose qui te ressemble.</p>
           <div className="divide-y divide-[#d9cfc4] border-y border-[#d9cfc4]">
-            {['Un T-shirt à personnaliser','Des planches de lettres de styles et couleurs variés','Des créations à réaliser chez toi'].map(t=><div key={t} className="flex items-center gap-3 py-4 font-semibold"><span className="text-[#b93723]">✓</span>{t}</div>)}
+            {['Un T-shirt à personnaliser','Des lettres, des motifs de chats, ou les deux','Des créations à réaliser chez toi'].map(t=><div key={t} className="flex items-center gap-3 py-4 font-semibold"><span className="text-[#b93723]">✓</span>{t}</div>)}
           </div>
         </div>
       </section>
@@ -99,11 +100,12 @@ export default function KitCreatif() {
       </section>
       <section className="bg-[#252321] px-5 py-16 text-center text-[#fff8ed] md:py-24">
         <h2 className="mx-auto max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">Ne lui offre pas juste un T-shirt.<br/>Offre-lui une histoire.</h2>
-        <p className="mx-auto mb-7 mt-5 max-w-lg text-lg text-[#ded2c6]">À créer seul, à deux, ou pour surprendre une personne qui compte.</p><CTA label="Commander sur WhatsApp"/>
+        <p className="mx-auto mb-7 mt-5 max-w-lg text-lg text-[#ded2c6]">À créer seul, à deux, ou pour surprendre une personne qui compte.</p><CTA label="Commander mon kit"/>
       </section>
+      <KitOrder />
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
         <h2 className="mb-6 text-3xl font-black tracking-tight">Questions fréquentes</h2>
-        {[['Faut-il une machine spéciale ?','Le kit est conçu pour une application au fer à repasser compatible. Suis la notice et utilise une surface stable, sans vapeur.'],['Comment laver mon T-shirt ?','Respecte les instructions d’entretien fournies avec les transferts. Lave sur l’envers et évite de repasser directement sur les motifs.'],['Quelles tailles et couleurs sont disponibles ?','Contacte-nous sur WhatsApp pour connaître les options disponibles et le prix du kit.'],['Peut-on ajouter des lettres plus tard ?','Oui, sur une zone libre du vêtement, en respectant les instructions d’application et en protégeant les motifs déjà posés.']].map(([q,a])=><details key={q} className="border-t border-[#d9cfc4] py-4"><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-3 leading-relaxed text-[#514941]">{a}</p></details>)}
+        {[['Faut-il une machine spéciale ?','Le kit est conçu pour une application au fer à repasser compatible. Suis la notice et utilise une surface stable, sans vapeur.'],['Comment laver mon T-shirt ?','Respecte les instructions d’entretien fournies avec les transferts. Lave sur l’envers et évite de repasser directement sur les motifs.'],['Quelles tailles et couleurs sont disponibles ?','Choisis une taille de S à XXL et un T-shirt noir ou blanc dans le formulaire.'],['Peut-on ajouter des lettres plus tard ?','Oui, sur une zone libre du vêtement, en respectant les instructions d’application et en protégeant les motifs déjà posés.']].map(([q,a])=><details key={q} className="border-t border-[#d9cfc4] py-4"><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-3 leading-relaxed text-[#514941]">{a}</p></details>)}
       </section>
     </main>
     <footer className="border-t border-[#d9cfc4] px-5 pb-28 pt-6 text-center text-sm text-[#514941]"><Link href="/" className="font-black">Caractère.</Link> · Atelier textile · Aïn Benian</footer>
