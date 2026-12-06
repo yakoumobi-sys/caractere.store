@@ -8,7 +8,7 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
   return <div className={styles.page}>
     <header className={styles.bar}>
       <Link href="/" aria-label="Caractère, accueil">CARACTÈRE.</Link>
-      <span>Atelier textile · Aïn Benian</span>
+      <Link href="/kit-creatif" style={{fontSize:"0.8rem",fontWeight:700,textDecoration:"underline",textUnderlineOffset:4}}>Kit créatif ↗</Link>
     </header>
     <main>
     <div className={styles.hero}>
