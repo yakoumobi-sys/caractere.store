@@ -7,6 +7,7 @@ import { applyB2BPricing } from '@/lib/b2b-catalogue'
 
 import { characterisedOrder } from '@/lib/characterised-order'
 import { allowPublicSubmission } from '@/lib/rate-limit'
+import { onePieceOrder } from '@/lib/one-piece'
 
 function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
@@ -63,14 +64,17 @@ export async function POST(req: NextRequest) {
     if (!await allowPublicSubmission(req)) return NextResponse.json({ error: 'Trop de demandes. Réessayez plus tard.' }, { status: 429 })
     const characterised = input.catalogue === 'caracterise'
     const kit = input.catalogue === 'kit-creatif'
+    const onePiece = input.catalogue === 'one-piece'
     let body: Record<string, any>
     try {
-      if (kit) {
+      if (onePiece) {
+        body = onePieceOrder(input)
+      } else if (kit) {
         body = kitOrder(input)
       } else if (characterised) {
         body = characterisedOrder(input)
       } else {
-        if (typeof input.reference !== 'string' || /^(CC|DIY)-/.test(input.reference)) throw new Error('Référence invalide.')
+        if (typeof input.reference !== 'string' || /^(CC|DIY|OP)-/.test(input.reference)) throw new Error('Référence invalide.')
         const allowed = ['catalogue', 'reference', 'produit', 'quantite', 'couleur', 'tailles', 'position', 'technique', 'urgent', 'nom_client', 'entreprise', 'telephone', 'email', 'notes', 'logo_url', 'prix_unitaire', 'prix_total', 'mode_livraison', 'wilaya', 'commune', 'adresse']
         body = applyB2BPricing(Object.fromEntries(allowed.filter(k => k in input).map(k => [k, input[k]])))
       }
@@ -107,9 +111,9 @@ export async function POST(req: NextRequest) {
       .select()
       .single()
 
-    if ((characterised || kit) && error?.code === '23505') {
+    if ((characterised || kit || onePiece) && error?.code === '23505') {
       const { data: saved } = await supabaseAdmin.from('commandes')
-        .select(kit ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,wilaya,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+        .select(kit || onePiece ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,wilaya,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
       if (saved && Object.entries(saved).every(([key, value]) => JSON.stringify(value) === JSON.stringify(body[key]))) {
         return NextResponse.json({ success: true, reference: body.reference })
       }
@@ -179,6 +183,26 @@ export async function POST(req: NextRequest) {
             'Vous validez le design et le devis avant toute fabrication.',
             'Envoyez votre logo : https://wa.me/213557440522?text=' + encodeURIComponent('Bonjour Caractère, voici mon logo pour la commande ' + body.reference),
             'À bientôt, l’équipe Caractère',
+          ].join('\n'),
+        })
+        if (confirmation.error) console.error('Customer email failed', confirmation.error.name)
+      } catch { console.error('Customer email unavailable') }
+    }
+    if (onePiece && process.env.RESEND_API_KEY && body.email) {
+      try {
+        const confirmation = await getResend().emails.send({
+          from: 'Caractère <contact@caracteredz.com>',
+          to: body.email,
+          subject: 'Ta commande Caractère est enregistrée',
+          text: [
+            'Salut ' + body.prenom + ',',
+            'Ta commande est bien enregistrée. Merci !',
+            'Produit : ' + body.produit + ' — taille ' + body.tailles[0],
+            'Total : ' + body.prix_total + ' DA (livraison comprise)',
+            'Livraison à domicile : ' + body.adresse,
+            'Référence : ' + body.reference,
+            'Notre équipe t’appelle pour confirmer avant l’envoi.',
+            'L’équipe Caractère',
           ].join('\n'),
         })
         if (confirmation.error) console.error('Customer email failed', confirmation.error.name)
