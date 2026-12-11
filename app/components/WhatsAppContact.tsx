@@ -11,7 +11,8 @@ const contacts = [
 
 export default function WhatsAppContact() {
   const [open, setOpen] = useState(false)
-  if (usePathname() === '/') return null
+  const path = usePathname()
+  if (path === '/' || path === '/one-piece') return null
   return (
     <div className="fixed bottom-5 right-5 z-[90] flex flex-col items-end gap-3">
       {open && (
