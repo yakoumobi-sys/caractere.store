@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import styles from './collection.module.css'
+import DragonOrder from './DragonOrder'
 
 const root = '/caractere-collection'
 const origin = 'https://www.caracteredz.com'
@@ -46,7 +47,10 @@ export default function CaractereCollectionPage() {
           <p className={styles.eyebrow}>Caractère Collection / Lookbook</p>
           <h1 id="oni-title">ONI<br />DROP<span>.</span></h1>
           <p className={styles.intro}>Hoodie zippé, pantalon baggy à bas droit. Le motif prend une manche et une jambe, le reste reste noir.</p>
-          <a className={styles.button} href="#editions">Voir les éditions <span aria-hidden="true">↓</span></a>
+          <div className={styles.heroActions}>
+            <a className={styles.button} href="#commande-dragon">Demander l’ensemble Dragon <span aria-hidden="true">↓</span></a>
+            <a href="#editions">Voir les éditions</a>
+          </div>
         </div>
         <figure className={styles.cover}>
           <Image src={img('oni-drop')} alt="Deux silhouettes ONI face à un mur en béton : fleurs blanches à gauche, fleurs rouges à droite" width={2048} height={2048} sizes="(max-width: 720px) 100vw, 62vw" priority />
@@ -72,8 +76,10 @@ export default function CaractereCollectionPage() {
         ))}
       </section>
 
+      <DragonOrder />
+
       <section className={styles.editions} aria-labelledby="details-title">
-        <p className={styles.eyebrow}>02 / Le motif</p>
+        <p className={styles.eyebrow}>03 / Le motif</p>
         <h2 id="details-title">Regarde les détails.</h2>
         <div className={styles.details}>{details.map(detail => (
           <figure key={detail.file}>

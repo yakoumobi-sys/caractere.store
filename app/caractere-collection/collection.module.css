@@ -28,3 +28,21 @@
 .red {background:#f17765;}.white {background:#efece1;}
 .footer {border-bottom:0;border-top:1px solid var(--line);color:#d1cdc1;}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.heroCopy{padding:2.8rem 1.15rem 2rem}.hero h1{font-size:clamp(4.4rem,18vw,8rem)}.details{grid-template-columns:1fr}.brand span{display:block}.header{min-height:56px}}
+
+.orderInfo{max-width:38rem;line-height:1.6;margin:-.65rem 0 1.25rem;color:#d2cfc5}
+.orderInfo strong{color:var(--paper);font-size:1.25rem;margin-right:.1rem}
+.orderPanel{max-width:46rem;border:1px solid var(--line);padding:clamp(1rem,4vw,2rem);background:#1d1c19}
+.orderFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;border:0;padding:0;margin:0}
+.orderFields legend{margin-bottom:1.1rem;font-weight:700}
+.orderFields label{display:grid;gap:.4rem;font-size:.88rem}
+.orderFields input,.orderFields select{width:100%;min-height:46px;border:1px solid #5a5750;background:#131312;color:var(--paper);padding:.65rem;font-size:1rem;border-radius:.15rem}
+.orderFields input:focus-visible,.orderFields select:focus-visible,.orderPanel button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.orderPrivacy{font-size:.8rem;margin:1rem 0;color:#c7c2b7}
+.orderPrivacy a{text-decoration:underline}
+.orderReference{overflow-wrap:anywhere;margin:.6rem 0}
+.orderError{color:#ffa894;margin:.6rem 0}
+.orderPanel button:disabled{opacity:.65}
+@media(max-width:480px){.orderFields{grid-template-columns:minmax(0,1fr)}}
+
+.heroActions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.15rem}
+.heroActions>a:not(.button){font-size:.85rem;text-decoration:underline;text-underline-offset:.35em}
