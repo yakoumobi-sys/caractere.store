@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { ONI_HOME_PHOTO, ONI_ROOT } from '@/lib/oni-dragon'
+import Image from 'next/image'
 import Footer from '@/components/layout/Footer'
 import ShirtComparison from './ShirtComparison'
 import ShirtExamples from './ShirtExamples'
@@ -32,6 +34,16 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
         <small>Envoyez votre logo. Validez le visuel avant de commander.</small>
       </div>
     </div>
+    <Link className={styles.collectionFeature} href={ONI_ROOT}>
+      <div className={styles.collectionPhoto}>
+        <Image src={ONI_HOME_PHOTO} alt="" fill sizes="(max-width: 680px) 90vw, 45vw" />
+      </div>
+      <div className={styles.collectionFeatureCopy}>
+        <p>ONI DROP</p>
+        <h2>Caractère Collection</h2>
+        <span>Voir les ensembles <span aria-hidden="true">→</span></span>
+      </div>
+    </Link>
     <ShirtComparison simulation={simulation} />
     <Link href="/one-piece" aria-label="Collection One Piece : hoodies Luffy, Zoro, Barbe Blanche, Law et Ace à 3 740 DA" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 38%",alignItems:"center",gap:16,margin:"40px auto",maxWidth:1080,width:"calc(100% - 32px)",background:"#0c0a09",color:"#f5efe6",borderRadius:24,overflow:"hidden",textDecoration:"none"}}>
       <span style={{padding:"24px 0 24px 24px"}}>

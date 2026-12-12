@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
 
     if ((characterised || kit || dragon || onePiece) && error?.code === '23505') {
       const { data: saved } = await supabaseAdmin.from('commandes')
-        .select(dragon ? 'nom_client,telephone,wilaya,produit,quantite,tailles,prix_total' : kit || onePiece ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,wilaya,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
+        .select(dragon ? 'nom_client,telephone,wilaya,commune,adresse,produit,quantite,tailles,prix_total' : kit || onePiece ? 'nom_client,entreprise,telephone,adresse,email,produit,quantite,couleur,tailles,mode_livraison,wilaya,prix_total' : 'nom_client,entreprise,telephone,adresse,email,produit,quantite').eq('reference', body.reference).maybeSingle()
       if (saved && Object.entries(saved).every(([key, value]) => JSON.stringify(value) === JSON.stringify(body[key]))) {
         return NextResponse.json({ success: true, reference: body.reference })
       }
@@ -131,18 +131,20 @@ export async function POST(req: NextRequest) {
     // Fait entrer la commande dans la file de confirmation de l'ERP
     // (Caractère ERP, projet Supabase séparé). Ne doit jamais faire
     // échouer la commande côté client si l'ERP est indisponible.
-    if (process.env.ERP_WEBHOOK_URL && process.env.SITE_ORDERS_WEBHOOK_SECRET) {
+    if ((!dragon || body.prix_total !== null) && process.env.ERP_WEBHOOK_URL && process.env.SITE_ORDERS_WEBHOOK_SECRET) {
       try {
-        await fetch(`${process.env.ERP_WEBHOOK_URL}/api/webhooks/site-orders`, {
+        const handoff = await fetch(`${process.env.ERP_WEBHOOK_URL}/api/webhooks/site-orders`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'x-webhook-secret': process.env.SITE_ORDERS_WEBHOOK_SECRET,
           },
           body: JSON.stringify(data),
+          ...(dragon ? { signal: AbortSignal.timeout(4500) } : {}),
         })
+        if (!handoff.ok) console.error('ERP webhook rejected order', body.reference, handoff.status)
       } catch (webhookError) {
-        console.error('ERP webhook error:', webhookError)
+        console.error('ERP webhook unreachable', body.reference)
       }
     }
 
@@ -151,7 +153,7 @@ export async function POST(req: NextRequest) {
         const notification = await getResend().emails.send({
           from: 'Caractère <contact@caracteredz.com>',
           to: 'caractere.pro@gmail.com',
-          subject: `Nouvelle commande ${body.reference} - ${body.produit}`,
+          subject: `${dragon && body.prix_total === null ? 'Demande de prix' : 'Nouvelle commande'} ${body.reference} - ${body.produit}`,
           text: [
             'Commande enregistrée dans votre espace administrateur.',
             'Référence : ' + body.reference,
@@ -159,7 +161,8 @@ export async function POST(req: NextRequest) {
             'Montant : ' + (body.prix_total == null ? 'sur devis' : body.prix_total + ' DA'),
             'Client : ' + body.nom_client, 'Entreprise : ' + (body.entreprise || '—'),
             'Téléphone : ' + body.telephone, 'E-mail : ' + (body.email || '—'),
-            'Adresse : ' + (body.adresse || '—'), 'Couleur : ' + (body.couleur || '—'),
+            'Adresse : ' + (body.adresse || '—'),
+            ...(dragon ? ['Localité : ' + body.commune + ', ' + body.wilaya] : []), 'Couleur : ' + (body.couleur || '—'),
             'Tailles : ' + (body.tailles || []).join(', '), 'Emplacement : ' + (body.position || '—'),
             'Technique : ' + (body.technique || '—'), 'Urgent : ' + (body.urgent ? 'Oui' : 'Non'),
             'Prix unitaire : ' + (body.prix_unitaire == null ? 'sur devis' : body.prix_unitaire + ' DA'),

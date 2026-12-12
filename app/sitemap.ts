@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { ONI_PRODUCTS, ONI_ROOT } from '@/lib/oni-dragon'
 import { SECTEURS } from '@/lib/entreprises-data'
 
 const SITE_URL = 'https://www.caracteredz.com'
@@ -23,7 +24,8 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/devis-express', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/produits', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/collection', priority: 0.7, changeFrequency: 'weekly' },
-  { path: '/caractere-collection', priority: 0.7, changeFrequency: 'weekly' },
+  { path: ONI_ROOT, priority: 0.7, changeFrequency: 'weekly' },
+  ...ONI_PRODUCTS.map(p => ({ path: ONI_ROOT + '/' + p.id, priority: 0.6, changeFrequency: 'weekly' as const })),
   { path: '/comment-ca-marche', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privilege', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/configurateur', priority: 0.6, changeFrequency: 'monthly' },

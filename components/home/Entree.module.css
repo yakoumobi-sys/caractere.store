@@ -50,3 +50,14 @@
 .comparisonImage a { display:block; }
 .compare figcaption { margin:.7rem 0 .25rem; line-height:1.5; }
 .compare small { color:#56524d; }
+
+.bar .collectionButton{font-size:.95rem;padding:.6rem 1rem}
+.collectionFeature{display:grid;grid-template-columns:1fr 1fr;min-height:18rem;max-width:83rem;margin:0 auto clamp(2rem,6vw,5rem);width:calc(100% - clamp(2rem,8vw,9rem));overflow:hidden;border-radius:.85rem;background:#201e1c;color:#fff}
+.collectionPhoto{position:relative;min-height:18rem;background:#181719}
+.collectionPhoto img{object-fit:cover;object-position:center 43%}
+.collectionFeatureCopy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.72rem;padding:clamp(1.2rem,5vw,4rem)}
+.collectionFeatureCopy p{font-size:.77rem;letter-spacing:.15em;color:#f39784;font-weight:700}
+.collectionFeatureCopy h2{font-family:var(--font-display),sans-serif;font-size:clamp(2rem,4.8vw,4.2rem);line-height:1.03}
+.collectionFeatureCopy>span{display:inline-flex;gap:.65rem;border:1px solid #8c8783;border-radius:.45rem;padding:.75rem 1rem;font-weight:700;margin-top:.4rem}
+.collectionFeature:hover .collectionFeatureCopy>span{background:#fff;color:#201e1c}
+@media(max-width:680px){.collectionFeature{grid-template-columns:1fr}.collectionPhoto{min-height:0;aspect-ratio:5/4}}
