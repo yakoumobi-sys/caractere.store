@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { collectionProducts, themes } from '@/lib/collection-products'
@@ -245,6 +246,18 @@ export default function CollectionClient() {
           <nav className={styles.sommaire} aria-label="Univers de la collection">
             {themes.map(t => <a key={t.key} href={`#${t.key}`}>{t.label}</a>)}
           </nav>
+        </section>
+
+        <section className="c-wrap" aria-labelledby="oni-drop-link">
+          <Link href="/caractere-collection" className={styles.oniTile}>
+            <Image src="/images/oni-drop/oni-drop.jpg" alt="" width={160} height={120} className={styles.oniThumb} unoptimized />
+            <div className={styles.oniCopy}>
+              <p className="c-eyebrow">Caractère Collection</p>
+              <h2 id="oni-drop-link">ONI DROP</h2>
+              <p>Ensembles streetwear · Dragon à 7 400 DA</p>
+              <span>Découvrir le drop <span aria-hidden="true">→</span></span>
+            </div>
+          </Link>
         </section>
 
         {themes.map(theme => {

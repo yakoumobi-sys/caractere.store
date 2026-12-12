@@ -381,3 +381,22 @@
 .page :global(.c-btn-accent:hover) {
   background: #0077ed;
 }
+
+.oniTile {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 4vw, 28px);
+  margin-top: 28px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--c-line);
+  border-radius: var(--c-radius);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+}
+.oniTile:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+.oniTile:hover { border-color: var(--c-line-strong); }
+.oniThumb { width: clamp(68px, 24vw, 160px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.oniCopy { min-width: 0; }
+.oniCopy h2 { margin: 4px 0; font-size: clamp(1.25rem, 4vw, 2rem); }
+.oniCopy > span { display: block; margin-top: 6px; color: #005dbb; font-weight: 600; }

@@ -73,7 +73,7 @@ export default function CommandesAdmin() {
           { label: 'Total commandes', value: commandes.length, sub: 'toutes periodes' },
           { label: 'Nouvelles', value: nbNouveau, sub: 'en attente', alert: nbNouveau > 0 },
           { label: 'En production', value: nbEnCours, sub: 'en cours' },
-          { label: 'Chiffre d\'affaires', value: totalCA.toLocaleString('fr-FR') + ' DA', sub: 'cumule' },
+          { label: 'Montant des demandes', value: totalCA.toLocaleString('fr-FR') + ' DA', sub: 'Toutes demandes, pas les encaissements' },
         ].map(stat => (
           <div
             key={stat.label}

@@ -23,6 +23,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/devis-express', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/produits', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/collection', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/caractere-collection', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/comment-ca-marche', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privilege', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/configurateur', priority: 0.6, changeFrequency: 'monthly' },
