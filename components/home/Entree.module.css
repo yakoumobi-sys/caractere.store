@@ -3,7 +3,13 @@
 .bar { display:flex; justify-content:space-between; align-items:center; padding-block:1rem; border-bottom:1px solid #d5d1c7; }
 .bar a, .heading h1, .eyebrow { font-family:var(--font-display),sans-serif; }
 .bar a { font-size:1.7rem; font-weight:700; letter-spacing:-.04em; }
-.bar span { font-size:.82rem; color:#58544e; }
+.bar { flex-wrap:wrap; gap:.5rem 1rem; }
+.quickLinks { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem .85rem; }
+.bar .collectionButton, .bar .kitLink { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; font-size:.82rem; font-weight:700; letter-spacing:0; }
+.bar .collectionButton { padding:.55rem .8rem; border-radius:.5rem; background:#201e1c; color:#fff; }
+.bar .collectionButton:hover { background:#48413c; }
+.bar .kitLink { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:520px) { .quickLinks { flex-basis:100%; } }
 .hero { display:grid; grid-template-columns:minmax(0, .84fr) minmax(0, 1.16fr); grid-template-areas:"heading examples" "action examples"; align-content:center; gap:1.3rem clamp(2rem,4vw,4.5rem); padding-block:clamp(2rem,6vw,6rem); }
 .heading { grid-area:heading; align-self:end; }
 .eyebrow { font-size:1rem; text-transform:uppercase; letter-spacing:.12em; color:#774437; margin-bottom:.8rem; }
