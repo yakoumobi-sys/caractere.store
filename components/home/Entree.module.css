@@ -51,7 +51,7 @@
 .compare figcaption { margin:.7rem 0 .25rem; line-height:1.5; }
 .compare small { color:#56524d; }
 
-.bar .collectionButton{font-size:.95rem;padding:.6rem 1rem}
+.bar .oniButton{font-size:.95rem;padding:.6rem 1rem}
 .collectionFeature{display:grid;grid-template-columns:1fr 1fr;min-height:18rem;max-width:83rem;margin:0 auto clamp(2rem,6vw,5rem);width:calc(100% - clamp(2rem,8vw,9rem));overflow:hidden;border-radius:.85rem;background:#201e1c;color:#fff}
 .collectionPhoto{position:relative;min-height:18rem;background:#181719}
 .collectionPhoto img{object-fit:cover;object-position:center 43%}

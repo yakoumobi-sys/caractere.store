@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ONI_HOME_PHOTO, ONI_ROOT } from '@/lib/oni-dragon'
-import Image from 'next/image'
 import Footer from '@/components/layout/Footer'
 import ShirtComparison from './ShirtComparison'
 import ShirtExamples from './ShirtExamples'
@@ -15,7 +14,7 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
         <Link className={styles.collectionButton} href="/one-piece" style={{background:"#e0301e"}}>
           Hoodies One Piece <span aria-hidden="true">→</span>
         </Link>
-        <Link className={styles.collectionButton} href="/caractere-collection">
+        <Link className={`${styles.collectionButton} ${styles.oniButton}`} href={ONI_ROOT}>
           Caractère Collection <span aria-hidden="true">→</span>
         </Link>
         <Link className={styles.kitLink} href="/kit-creatif">Kit créatif <span aria-hidden="true">↗</span></Link>
