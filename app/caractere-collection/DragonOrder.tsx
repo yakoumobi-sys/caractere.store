@@ -5,8 +5,8 @@ import wilayas from '@/lib/data/wilayas.json'
 import { ONI_SIZES, oniPrice, type OniProduct } from '@/lib/oni-dragon'
 import styles from './collection.module.css'
 
-export default function DragonOrder({ productId, productName, price }: {
-  productId: OniProduct['id']; productName: string; price: number | null
+export default function DragonOrder({ productId, productName, price, variants }: {
+  productId: OniProduct['id']; productName: string; price: number | null; variants?: readonly { id: string; name: string }[]
 }) {
   const pending = useRef(false)
   const id = useRef('')
@@ -26,6 +26,7 @@ export default function DragonOrder({ productId, productName, price }: {
       const form = new FormData(e.currentTarget)
       const payload = {
         catalogue: 'oni-dragon', edition: productId,
+        ...(variants ? { variant: form.get('variant') } : {}),
         taille: form.get('taille'), nom_client: form.get('nom_client'),
         telephone: form.get('telephone'), wilaya: form.get('wilaya'),
         commune: form.get('commune'), adresse: form.get('adresse'),
@@ -55,7 +56,7 @@ export default function DragonOrder({ productId, productName, price }: {
 
   return <section className={styles.editions} id="commande" aria-labelledby="order-title">
     <p className={styles.eyebrow}>{productName}</p>
-    <h2 id="order-title">{quote ? 'Demander le prix et la disponibilité' : 'Commander cet ensemble'}</h2>
+    <h2 id="order-title">{quote ? 'Demander le prix et la disponibilité' : variants ? 'Commander ce hoodie' : 'Commander cet ensemble'}</h2>
     <p className={styles.orderInfo}>{quote ? 'Caractère te rappellera avec le prix et la disponibilité de ta taille.' : <><strong>{oniPrice(price)}</strong> hors livraison. Caractère te contactera pour confirmer la taille et les frais de livraison.</>} Aucun paiement sur le site.</p>
     <div className={styles.orderPanel}>
       {reference ? <div role="status">
@@ -64,7 +65,11 @@ export default function DragonOrder({ productId, productName, price }: {
         <p>Notre équipe te recontactera au numéro indiqué.</p>
       </div> : <form method="post" action="/api/commandes" onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy} className={styles.orderFields}>
-          <legend>Taille et coordonnées</legend>
+          <legend>{variants ? 'Version, taille et coordonnées' : 'Taille et coordonnées'}</legend>
+          {variants && <label>Version souhaitée<select name="variant" defaultValue="" required>
+            <option value="" disabled>Choisir la version</option>
+            {variants.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
+          </select></label>}
           <label>Taille souhaitée<select name="taille" autoComplete="off" defaultValue="" required>
             <option value="" disabled>Choisir la taille</option>
             {ONI_SIZES.map(t => <option key={t} value={t}>{t}</option>)}
