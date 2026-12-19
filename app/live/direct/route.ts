@@ -110,6 +110,7 @@ p{margin:0}
   .feature.swap .hero-logo,.feature.swap .info,.position .imagebox,.track.play{animation:none}
 }
 .imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}.mini:has(.schweppes-brand){background:#fff}
+.position.schweppes-look.unagi-look::after{inset:auto;left:50%;top:50%;width:auto;height:103%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("/unagi-sushi-live.jpg") 49% 53%/cover no-repeat;clip-path:ellipse(46% 45% at 49% 53%);}.imagebox.unagi-brand{background:#fff url("/unagi-sushi-live.jpg") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -119,11 +120,11 @@ p{margin:0}
     <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps restant" hidden></time></div>
   </header>
   <div class="display">
-    <figure class="model" aria-label="Mannequin et marques à l’écran, fond animé Schweppes">
+    <figure class="model" aria-label="Mannequin et marques du live, fond animé Schweppes">
       <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
       ${sponsorArt}
       ${marks}
-      <p id="schweppes-look-label" hidden>Habillage Schweppes</p>
+      <p id="schweppes-look-label" hidden>Habillage du live</p>
     </figure>
   </div>
   <section class="deck" aria-label="Marques à l’écran">
@@ -193,7 +194,7 @@ p{margin:0}
 
   function picture(entry, parent, mode) {
     const box = document.createElement('span');
-    box.className = entry.sponsor ? 'imagebox schweppes-brand' : 'imagebox';
+    box.className = entry.unagi ? 'imagebox unagi-brand' : entry.sponsor ? 'imagebox schweppes-brand' : 'imagebox';
     const plate = mode === 'mark' ? box : parent;
     plate.classList.remove('light','dark');
     function fallback() {
@@ -252,6 +253,7 @@ p{margin:0}
     schedule();
   }
 
+  const unagiZones = new Set([1,5,6]);
   const baselineMarks = ["9dc5c848-f20d-432c-bb17-e525f008eeab","c7adcfa0-7440-4c25-b0e6-539e67bdacfe","7d9f4f98-3824-4c58-b097-d36f48a7b33d","5ebb0f33-2e15-42ff-bb99-7f85d7d0f6ca","b18bbfc8-2140-4062-a453-bd474e6e632b","fcb4c767-539a-40bc-8cf4-26df611ac5eb","240d9be1-dfb0-44bd-a454-e48236c7f0bd","9baf2185-380b-4f91-ba27-4f623fb7463b","0453a42e-5e13-425d-8fd7-3dc09806b047"];
   const isSchweppesLook = (i, live, visual) => {
     const now = Number(live?.now);
@@ -265,11 +267,12 @@ p{margin:0}
     positions.forEach((button,i) => {
       const takeover = isSchweppesLook(i,data,raw?.[i]);
       button.classList.toggle("schweppes-look",takeover);
+      button.classList.toggle("unagi-look",takeover && unagiZones.has(i));
       if (takeover) takeoverCount++;
     });
     q("#schweppes-look-label").hidden = takeoverCount === 0;
     const items = labels.map((label,i) => isSchweppesLook(i,data,raw?.[i])
-      ? {index:i,label,text:'Schweppes',src:'',sponsor:true,tag:'Case '+String(i+1).padStart(2,'0'),key:'schweppes-look'}
+      ? {index:i,label,text:unagiZones.has(i)?'Unagi Sushi':'Schweppes',src:'',sponsor:true,unagi:unagiZones.has(i),tag:'Case '+String(i+1).padStart(2,'0'),key:unagiZones.has(i)?'unagi-look':'schweppes-look'}
       : readEntry(raw?.[i],i));
     const key = JSON.stringify(items);
     if (version === key) return;
