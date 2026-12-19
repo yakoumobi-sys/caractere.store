@@ -106,8 +106,35 @@ export async function GET(request: Request) {
   .brand-slot{color:#49515b;font-size:.67rem;font-weight:800;font-variant-numeric:tabular-nums}.brand-logo{width:1.8rem;height:1.8rem;background:#191919;color:#fff;display:grid;place-items:center;overflow:hidden;border-radius:.2rem}.brand-logo img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}.brand-text-icon{font-size:.7rem;font-weight:800}.brand-name{font-size:.74rem;font-weight:750;line-height:1.15;overflow-wrap:anywhere}
   @media(max-width:365px){.brand-roster ul{grid-template-columns:1fr}}
   @media(min-width:701px){.stage:has(#live-brands:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(14rem,.53fr);grid-template-rows:auto 1fr;grid-template-areas:"mannequin booking" "mannequin brands"}.stage:has(#booking[hidden]):has(#live-brands:not([hidden])){grid-template-areas:"mannequin brands";grid-template-rows:auto}.stage:has(#booking:not([hidden])):has(#live-brands[hidden]){grid-template-columns:minmax(0,1fr) minmax(14rem,.67fr);grid-template-areas:"mannequin booking"}.brand-roster ul{grid-template-columns:1fr}.brand-name{font-size:.84rem}}
+  :root{color-scheme:dark;--ink:#101010;--paper:#f5f5f1;--line:#34343a;--display:"Arial Black","Helvetica Neue",Arial,sans-serif}
+  html{scroll-behavior:smooth;scroll-padding-top:12px}
+  body{background:#0b0b0d;color:#f6f6f4}
+  header,main{width:min(calc(100% - 28px),1000px)}
+  header{padding:.68rem 0;align-items:center;border-color:var(--line);letter-spacing:.06em}
+  header span{color:#eee;border:1px solid #57575e;padding:.24rem .48rem;font:750 .7rem/1.15 ui-monospace,monospace;white-space:nowrap}
+  .arena{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end;padding:clamp(1rem,3vw,2rem);color:#0b0b0d;background:var(--paper);border-radius:0}
+  .arena:after{content:"";position:absolute;z-index:-1;inset:0 0 0 51%;background:repeating-linear-gradient(135deg,transparent 0 9px,#15151712 9px 10px);pointer-events:none}
+  .arena .eyebrow{font:750 clamp(.65rem,2vw,.82rem)/1.3 ui-monospace,monospace;letter-spacing:.13em}
+  .arena h1{font:950 clamp(2.45rem,10vw,6.9rem)/.84 var(--display);letter-spacing:-.084em;max-width:none;margin:.44rem 0 .62rem;text-wrap:unset}
+  .arena h1 span{display:block}.arena p:last-child{color:#212124;font-size:clamp(.84rem,2.8vw,1.06rem);margin:0}
+  .arena-jump{align-self:end;display:inline-flex;justify-content:center;align-items:center;gap:.55rem;background:#111;color:#fff;text-decoration:none;font-weight:850;min-height:44px;padding:.55rem .8rem;white-space:nowrap;border:1px solid #111}
+  .arena-jump:hover{background:#333}.arena-jump:focus-visible{outline:2px solid #111;outline-offset:3px}
+  .stagebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .8rem;margin:1rem 0 0;padding:.56rem .72rem;border:1px solid var(--line);border-bottom:0;background:#17171b}
+  .stagebar h2{margin:0;font:850 .78rem/1.25 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+  .stagebar .status{color:#e0e0e1;font-size:.8rem;font-weight:600;margin:0}
+  .countdown{color:#fff}.stage{border:1px solid var(--line);padding:clamp(.45rem,1.6vw,1.1rem);border-radius:0;background:#19191d}
+  .stage:before{background:repeating-linear-gradient(135deg,transparent 0 13px,#fff0 13px 14px,#fff1 14px 15px),radial-gradient(ellipse at 32% 35%,#83838c 0,transparent 67%);background-size:150% 150%}
+  #mannequin,#mannequin>img{border-radius:0}#mannequin{color:#111;box-shadow:0 0 0 1px #fff7}
+  .visual img{animation:logo-reveal .38s ease-out both}@keyframes logo-reveal{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .brand-roster,#booking{color:#111;background:var(--paper);color-scheme:light;border-radius:0;border:0;padding:clamp(.65rem,2vw,1rem)}
+  .brand-roster h2{font:850 .77rem/1.25 ui-monospace,monospace;letter-spacing:.08em;margin:0 0 .6rem}.brand-roster h2:before{width:.36rem;height:.36rem;border-radius:0;transform:rotate(45deg)}
+  .brand{background:#e7e7e5;border-radius:0;min-height:2.6rem}.brand-slot{color:#323237}.brand-logo{border-radius:0}.brand-name{font-size:.79rem}
+  .endline{margin:.8rem 0 0;background:none;color:#eee;border:1px solid var(--line);border-radius:0;padding:.9rem .7rem;font:850 clamp(.88rem,3vw,1.3rem)/1.16 var(--display);letter-spacing:-.022em;text-transform:uppercase}
+  @media(min-width:701px){.stagebar .status{text-align:right}.brand-name{font-size:.88rem}}
+  @media(max-width:560px){header,main{width:min(calc(100% - 18px),1000px)}main{padding-top:.55rem}.arena{grid-template-columns:1fr;gap:.65rem}.arena h1{font-size:clamp(2.65rem,12vw,4.15rem)}.arena-jump{justify-self:start;min-height:44px}.stagebar{margin-top:.65rem}.stagebar h2{font-size:.68rem}.stagebar .status{font-size:.72rem}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.visual img{animation:none}}
 </style></head><body><header><strong>CARACTÈRE AGENCY</strong><span>LIVE TIKTOK</span></header><main>
-<section class="arena" aria-labelledby="arena-title"><p class="eyebrow">9 CASES · 24 H · LIVE TIKTOK</p><h1 id="arena-title">QUI SERA ENCORE DEBOUT À LA FIN ?</h1><p>Prends ta case dès 1 DA. Défends-la.</p></section>
+<section class="arena" aria-labelledby="arena-title"><div><p class="eyebrow">9 EMPLACEMENTS · LE LIVE CARACTÈRE</p><h1 id="arena-title"><span>PRENDS</span><span>LA PLACE.</span></h1><p>Ton logo sur le mannequin. Dès 1 DA.</p></div><a class="arena-jump" href="#arene">Choisir ma case <span aria-hidden="true">↓</span></a></section>
 <p class="countdown" id="live-countdown">Début prévu à <time datetime="${startsAt}">19 h 09 (Alger)</time> · <output aria-label="Temps avant le live" aria-live="off"></output></p>
 <script>
 (() => {
@@ -130,11 +157,11 @@ export async function GET(request: Request) {
 })();
 </script>
 
-<p class="status" id="booking-status" role="status">Réservations pas encore ouvertes.</p>
+<div class="stagebar" id="arene"><h2>Le mannequin</h2><p class="status" id="booking-status" role="status">Chargement des enchères…</p></div>
 <div class="stage"><figure id="mannequin" aria-label="Les neuf cases du mannequin">
 <img src="${mannequinImage}" width="1025" height="1534" alt="Mannequin blanc en tenue noire sur fond blanc">
 ${marks}
-</figure><section id="booking" aria-labelledby="booking-title" hidden><h2 id="booking-title" tabindex="-1"></h2><div id="booking-body"></div><p id="booking-notice" role="status"></p></section><section id="live-brands" class="brand-roster" aria-labelledby="live-brands-heading" hidden><h2 id="live-brands-heading">Marques sur le mannequin</h2><ul id="live-brand-list"></ul></section></div>
+</figure><section id="booking" aria-labelledby="booking-title" hidden><h2 id="booking-title" tabindex="-1"></h2><div id="booking-body"></div><p id="booking-notice" role="status"></p></section><section id="live-brands" class="brand-roster" aria-labelledby="live-brands-heading" hidden><h2 id="live-brands-heading">À l’écran maintenant</h2><ul id="live-brand-list"></ul></section></div>
 <p class="endline">Les marques qui resteront debout à la fin gagneront.</p>
 <script>${bookingScript}</script></main></body></html>`, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
