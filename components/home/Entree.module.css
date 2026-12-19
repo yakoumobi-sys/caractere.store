@@ -83,3 +83,4 @@
 }
 @media(max-width:420px){.heading h1{font-size:clamp(3.9rem,14vw,5.5rem)}.heroActions .cta{width:100%}.note{font-size:.79rem}}
 @media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important;animation:none!important}}
+@media(min-width:761px){.examples{align-self:center}.photo{flex:none;aspect-ratio:1.5}}

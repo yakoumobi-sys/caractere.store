@@ -79,3 +79,13 @@
 .cardCopy{padding:1rem}
 .cardCopy h2{font-size:1.2rem}
 .orderPanel{background:#24372b}
+
+.catalogue[aria-labelledby="closer-title"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:1rem clamp(2rem,6vw,7rem);min-height:620px;padding-block:clamp(2rem,5vw,5rem)}
+.catalogue[aria-labelledby="closer-title"]>.eyebrow{grid-column:1;align-self:end;margin:0}
+.catalogue[aria-labelledby="closer-title"]>h1{grid-column:1;font-size:clamp(4rem,9vw,9rem);align-self:center}
+.catalogue[aria-labelledby="closer-title"]>.intro{grid-column:1;align-self:start;margin:0;font-size:1.12rem}
+.catalogue[aria-labelledby="closer-title"]>.productGrid{grid-column:2;grid-row:1 / 4;grid-template-columns:1fr;max-width:520px;width:100%;justify-self:end}
+.catalogue[aria-labelledby="closer-title"] .productCard img{aspect-ratio:4/4.25;object-fit:cover}
+.catalogue[aria-labelledby="closer-title"] .cardCopy{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem}
+.catalogue[aria-labelledby="closer-title"] .cardCopy span{grid-column:1/-1;color:#dce9d8}
+@media(max-width:760px){.catalogue[aria-labelledby="closer-title"]{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:2rem}.catalogue[aria-labelledby="closer-title"]>h1{font-size:clamp(3.3rem,13vw,6rem)}.catalogue[aria-labelledby="closer-title"]>.productGrid{max-width:none}.catalogue[aria-labelledby="closer-title"]>.intro{font-size:1rem}}
