@@ -63,8 +63,8 @@ async function forward(request: Request) {
 }
 export async function POST(request: Request) { return forward(request) }
 
-export async function GET(request?: Request) {
-  if(request && (new URL(request.url).searchParams.has('etat') || new URL(request.url).searchParams.has('image'))) return forward(request)
+export async function GET(request: Request) {
+  if(new URL(request.url).searchParams.has('etat') || new URL(request.url).searchParams.has('image')) return forward(request)
 
   const marks = positions.map(([id, name, x, y, widthCm, heightCm]) => `<button type="button" class="spot" disabled style="left:${x}%;top:${y}%;width:${widthCm * frameWidthPercentPerCm}%;aspect-ratio:${widthCm}/${heightCm}" aria-label="Case ${id}, ${name}, ${widthCm} par ${heightCm} centimètres, dès 1 DA" aria-pressed="false"><img width="1" height="1" alt="" hidden><span class="spot-text"></span><span class="case-price">${id}</span><small>${widthCm}×${heightCm} cm</small></button>`).join('')
   return new Response(`<!doctype html>
