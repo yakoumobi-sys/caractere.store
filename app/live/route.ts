@@ -11,14 +11,68 @@ const mannequinImage = 'data:image/webp;base64,UklGRqSwAABXRUJQVlA4IJiwAADwdQSdA
 
 const startsAt = '2026-12-19T14:24:40Z'
 
-export function GET() {
-  const marks = positions.map(([id, name, x, y, widthCm, heightCm]) => `<span class="spot" style="left:${x}%;top:${y}%;width:${widthCm * frameWidthPercentPerCm}%;aspect-ratio:${widthCm}/${heightCm}" aria-label="Case ${id}, ${name}, ${widthCm} par ${heightCm} centimètres, dès 1 DA" role="img"><span>${id}</span><small>${widthCm}×${heightCm} cm</small></span>`).join('')
+const bookingUpstream = 'https://moka-a-louer.mokka266.chatgpt.site'
+const json = (data: unknown, status: number) => Response.json(data, { status, headers: { 'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff' } })
+const customerCookie = /(?:^|;\s*)__Host-moka-live=([a-f0-9-]{36})(?:;|$)/
+async function forward(request: Request) {
+  const url = new URL(request.url), method = request.method
+  const upstream = new URL('/api/poses',bookingUpstream)
+  const headers = new Headers()
+  const cookie = request.headers.get('cookie')?.match(customerCookie)?.[1]
+  if (cookie) headers.set('Cookie','__Host-moka-live='+cookie)
+  const image = url.searchParams.get('image'), zone = url.searchParams.get('zone'), id = url.searchParams.get('id')
+  if (image) {
+    if (method !== 'GET' || image !== 'display' || !zone || !/^[0-8]$/.test(zone) || !id || !/^[a-f0-9-]{36}$/.test(id)) return json({error:'Visuel indisponible.'},404)
+    upstream.search = new URLSearchParams({image,zone,id}).toString()
+  }
+  let body: ArrayBuffer | undefined
+  if (method === 'POST') {
+    if(url.searchParams.get('reserve')!=='1' || request.headers.get('origin')!==url.origin || request.headers.get('sec-fetch-site')==='cross-site') return json({error:'Origine non autorisée.'},403)
+    const length = Number(request.headers.get('content-length'))
+    if(!Number.isSafeInteger(length)||length<=0||length>2100000) return json({error:'Fichier trop lourd (2 Mo maximum).'},413)
+    if(!request.headers.get('content-type')?.startsWith('multipart/form-data;')) return json({error:'Formulaire non reconnu.'},415)
+    let form
+    try { form = await request.formData() } catch { return json({error:'Formulaire illisible.'},400) }
+    const action=form.get('action')
+    if(action!=='reserve'&&action!=='proof') return json({error:'Action indisponible.'},403)
+    const safe = new FormData()
+    safe.set('action',action)
+    for(const k of (action==='reserve'?['zone','price','minutes','name','email','phone','logo','text']:['zone','id','proof'])) {
+      const v=form.get(k); if(v!==null) safe.set(k,v)
+    }
+    const encoded = new Response(safe)
+    body = await encoded.arrayBuffer()
+    if(body.byteLength>2100000) return json({error:'Fichier trop lourd (2 Mo maximum).'},413)
+    headers.set('Content-Type',encoded.headers.get('content-type')!)
+    headers.set('Content-Length',String(body.byteLength))
+    headers.set('Origin',bookingUpstream)
+  }
+  try {
+    const r=await fetch(upstream,{method,headers,body,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(6000)})
+    const type=r.headers.get('content-type') || ''
+    const out=new Headers({'cache-control':'private, no-store','vary':'Cookie','x-content-type-options':'nosniff'})
+    if(image && r.ok && /^image\/(png|jpeg|webp)$/.test(type)) {
+      out.set('Content-Type',type); out.set('Content-Security-Policy',"default-src 'none'; sandbox")
+      return new Response(r.body,{status:r.status,headers:out})
+    }
+    if(!type.startsWith('application/json')||r.status>=500) return json({open:false,error:'Les réservations ne sont pas encore ouvertes.'},503)
+    out.set('Content-Type','application/json; charset=utf-8')
+    for(const value of r.headers.getSetCookie()) if(/^__Host-moka-live=[a-f0-9-]{36}; Path=\/; Secure; HttpOnly; SameSite=Strict; Max-Age=604800$/.test(value)) out.append('Set-Cookie',value)
+    return new Response(r.body,{status:r.status,headers:out})
+  }catch{return json({open:false,error:'Connexion aux réservations indisponible.'},503)}
+}
+export async function POST(request: Request) { return forward(request) }
+
+export async function GET(request?: Request) {
+  if(request && (new URL(request.url).searchParams.has('etat') || new URL(request.url).searchParams.has('image'))) return forward(request)
+
+  const marks = positions.map(([id, name, x, y, widthCm, heightCm]) => `<button type="button" class="spot" disabled style="left:${x}%;top:${y}%;width:${widthCm * frameWidthPercentPerCm}%;aspect-ratio:${widthCm}/${heightCm}" aria-label="Case ${id}, ${name}, ${widthCm} par ${heightCm} centimètres, dès 1 DA" aria-pressed="false"><img width="1" height="1" alt="" hidden><span class="spot-text"></span><span class="case-price">${id}</span><small>${widthCm}×${heightCm} cm</small></button>`).join('')
   return new Response(`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Le lancement de Caractère Agency en live sur TikTok.">
 <title>Ton logo sur moi · Caractère Agency</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font:16px/1.45 system-ui,sans-serif}header,main{width:min(92%,960px);margin:auto}header{padding:1rem 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:.75rem;font-weight:800;font-size:.86rem}header span,.eyebrow{color:#7e2c00}main{padding:1.4rem 0 2rem}.eyebrow{margin:0;font-size:.86rem;font-weight:700}h1{font-size:clamp(2.1rem,8vw,4.3rem);line-height:1.02;margin:.25rem 0;letter-spacing:-.05em}p{margin:.45rem 0 1rem}figure{position:relative;container-type:inline-size;width:min(100%,450px);margin:0 auto;border-radius:.75rem;overflow:hidden;background:#1438a5}figure img{display:block;width:100%;height:auto}.spot{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.06em;transform:translate(-50%,-50%);border:1px solid #fff;background:#171717bd;color:#fff;border-radius:3px;font-size:clamp(6px,2.3cqw,11px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.spot small{font-size:.83em}.countdown{min-height:2.25rem;margin:.25rem 0 1.1rem;font-weight:800;color:#7e2c00}.countdown output{font-variant-numeric:tabular-nums;font-size:1.4rem}.status{font-weight:700;text-align:center;margin:.7rem 0}@media(max-width:640px){main{padding-top:1rem}header{font-size:.74rem}}
-</style></head><body><header><strong>CARACTÈRE AGENCY</strong><span>LIVE TIKTOK</span></header><main>
+[hidden]{display:none!important}.spot{padding:0;cursor:pointer}.spot[disabled]{cursor:default}.spot[aria-pressed=true]{outline:2px solid white;outline-offset:1px}.spot.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.spot-text{max-width:100%;overflow-wrap:anywhere;white-space:normal}.spot.art .case-price,.spot.art small{position:absolute;top:100%;background:#171717;color:white;padding:2px}.spot.art small{top:auto;bottom:100%}.spot::after{content:"";position:absolute;top:50%;left:50%;height:max(100%,44px);width:max(100%,44px);transform:translate(-50%,-50%)}#booking{width:min(100%,450px);margin:1rem auto;padding:1rem;border:1px solid #ddd;border-radius:.75rem}#booking label{display:block;margin:.55rem 0}#booking input{display:block;font:inherit;width:100%;padding:.35rem}#booking fieldset{border:0;padding:0}.hold{display:flex;gap:.75rem;align-items:center}#booking button{font:inherit;padding:.6rem;cursor:pointer}#booking button[type=submit]{background:#111;color:#fff;border:0;border-radius:5px;font-weight:700}#booking button:disabled{opacity:.45}</style></head><body><header><strong>CARACTÈRE AGENCY</strong><span>LIVE TIKTOK</span></header><main>
 <p class="eyebrow">Lancement de notre agence de pub</p><h1>Ton logo sur moi.</h1><p>9 cases · 24 h · Dès 1 DA</p>
 <p class="countdown" id="live-countdown">Live TikTok prévu à <time datetime="${startsAt}">15 h 24 (heure d’Alger)</time>. <output aria-label="Temps avant le live" aria-live="off"></output></p>
 <script>
@@ -41,10 +95,86 @@ export function GET() {
   }
 })();
 </script>
-<p class="status">Réservations pas encore ouvertes.</p><figure aria-label="Les neuf cases du mannequin">
+<p class="status" id="reservation-state">Réservations pas encore ouvertes.</p><figure aria-label="Les neuf cases du mannequin">
 <img src="${mannequinImage}" width="1030" height="1527" alt="Mannequin blanc en tenue noire sur fond bleu">
 ${marks}
 </figure>
+<section id="booking" hidden>
+<h2 id="case-title"></h2>
+<p id="owned"></p>
+<form id="reserve" hidden>
+<div class="hold"><button type="button" id="minus" aria-label="Retirer une minute">−</button><b id="minutes">1 min</b><button type="button" id="plus" aria-label="Ajouter une minute">+</button></div>
+<p id="amount"></p>
+<label>Logo (PNG, JPEG ou WebP, 2 Mo max.)<input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label>Ou ton texte<input id="words" name="text" maxlength="40"></label>
+<fieldset id="contact" hidden><label>Nom<input name="name" minlength="2" maxlength="80" autocomplete="name"></label><label>E-mail<input name="email" type="email" maxlength="160" autocomplete="email"></label><label>Téléphone<input name="phone" type="tel" maxlength="15" autocomplete="tel"></label></fieldset>
+<button type="submit" id="submit">Réserver</button>
+</form>
+<form id="proof" hidden><p id="instructions"></p><label>Capture du virement<input type="file" name="proof" accept="image/png,image/jpeg,image/webp" required></label><button type="submit">Envoyer la capture</button></form>
+<p id="notice" role="status"></p></section>
+<script>
+(() => {
+  const $=id=>document.getElementById(id), select=[...document.querySelectorAll('button.spot')];
+  const ladder=[1,5,10,20,50,100,210,500,1000,2000];
+  let data=null, zone=-1, mins=1, draft='', busy=false, version=0;
+  const format=n=>Number(n).toLocaleString('fr-DZ')+' DA';
+  const labels=['Casquette','Torse','Ventre','Bras droit','Bras gauche','Cuisse droite','Cuisse gauche','Tibia droit','Tibia gauche'];
+  function render(){
+    const open=Boolean(data&&data.open);
+    $('reservation-state').textContent=open?'Réservations ouvertes. Choisis ta case.':'Réservations pas encore ouvertes.';
+    let own=data?.orders?.find(o=>o.zone===zone);
+    for(let i=0;i<select.length;i++){
+      const b=select[i],f=data?.spots?.[i],v=data?.visuals?.[i]; b.disabled=!open; b.setAttribute('aria-pressed',i===zone?'true':'false');
+      b.querySelector('.case-price').textContent=f ? format(f.price):String(i+1).padStart(2,'0');
+      const picture=b.querySelector('img'), caption=b.querySelector('.spot-text');
+      const src=i===zone&&draft ? draft : v?.src?.startsWith('/api/poses?image=display&')?'/live?'+v.src.split('?')[1]:'';
+      if(src){if(picture.getAttribute('src')!==src)picture.src=src;picture.hidden=false}else{picture.hidden=true;picture.removeAttribute('src')}
+      const t=i===zone&&$('words').value ? $('words').value : v?.text||'';caption.textContent=src?'':t; b.classList.toggle('art',Boolean(src||t));
+    }
+    if(zone<0)return;
+    const q=data?.spots?.[zone], known=data?.account;
+    $('booking').hidden=false;
+    $('case-title').textContent=labels[zone]+' · '+select[zone].querySelector('small').textContent;
+    $('reserve').hidden=!open||!q||q.blocked||Boolean(own);
+    $('proof').hidden=!(own?.state==='transfer'&&own.rip);
+    $('owned').textContent=own?.state==='review'?'Capture reçue. Aucun autre virement à faire.':own?.state==='printing'?'Ton visuel part à l’impression.':own?.state==='ready'?'Case réservée. '+own.minutes+' min protégée(s) à partir de la pose.':q?.blocked&&!own?'Cette case est occupée.':own?.state==='transfer'&&!own.rip?'Virements temporairement indisponibles. N’envoie rien.':'';
+    $('instructions').textContent=own?.rip?'À virer par BaridiMob : '+format(own.amount)+' · '+own.beneficiary+' · RIP : '+own.rip:'';
+    if($('reserve').hidden)return;
+    const j=ladder.indexOf(q.price), max=j>=0&&j<8?(data.transfers?9:8)-j:1;
+    mins=Math.max(1,Math.min(mins,max)); const tiers=j<0?[q.price]:ladder.slice(j,j+mins);
+    const charge=tiers.filter(p=>p>=210).reduce((a,b)=>a+b,0), transfer=tiers.at(-1)>=1000;
+    $('minutes').textContent=mins+' min protégée(s)'; $('minus').disabled=mins<=1; $('plus').disabled=mins>=max;
+    $('amount').textContent=transfer&&!data.transfers?'Virements pas encore ouverts.':transfer?'Montant à virer : '+format(charge+(data.balance||0)):charge?format(charge)+' ajouté à ton solde. Aucun virement maintenant.':'Offert · aucun paiement.';
+    $('contact').hidden=!charge||known||Boolean(transfer&&!data.transfers);
+    for(const field of $('contact').querySelectorAll('input')){field.required=!$('contact').hidden;field.disabled=$('contact').hidden;}
+    $('submit').disabled=busy||Boolean(transfer&&!data.transfers);
+  }
+  async function refresh(){
+    const id=++version;
+    try{const r=await fetch('/live?etat=1',{cache:'no-store'});const next=await r.json(); if(id!==version)return;data=r.ok?next:null;}
+    catch{if(id!==version)return;data=null}
+    render();
+  }
+  function choose(i){zone=i;mins=1;$('notice').textContent='';$('reserve').reset();if(draft)URL.revokeObjectURL(draft);draft='';render();$('booking').scrollIntoView({block:'nearest'});}
+  for(const [i,b] of select.entries())b.addEventListener('click',()=>choose(i));
+  $('plus').onclick=()=>{mins++;render()}; $('minus').onclick=()=>{mins--;render()};
+  $('logo').onchange=()=>{if(draft)URL.revokeObjectURL(draft);const f=$('logo').files[0];draft=f&&f.size<=2000000&&['image/png','image/jpeg','image/webp'].includes(f.type)?URL.createObjectURL(f):'';render()};
+  $('words').oninput=render;
+  async function send(e,action){
+    e.preventDefault();if(busy)return;const f=new FormData(e.currentTarget),q=data?.spots?.[zone],own=data?.orders?.find(o=>o.zone===zone);
+    f.set('action',action);f.set('zone',String(zone));
+    if(action==='reserve'){if(!q)return;f.set('minutes',String(mins));f.set('price',String(q.price));}
+    else if(own)f.set('id',own.id);else return;
+    busy=true;render();$('notice').textContent='';
+    try{const r=await fetch('/live?reserve=1',{method:'POST',body:f});const result=await r.json();if(!r.ok)throw Error(result.error||'Réservation non enregistrée.');
+    $('notice').textContent=action==='proof'?'Capture reçue.':'Réservation enregistrée.';}
+    catch(err){$('notice').textContent=err.message||'Connexion indisponible.';}
+    finally{busy=false;await refresh();}
+  }
+  $('reserve').onsubmit=e=>send(e,'reserve'); $('proof').onsubmit=e=>send(e,'proof');
+  void refresh(); setInterval(()=>{if(!busy&&!document.hidden)void refresh()},5000);
+})();
+</script>
 </main></body></html>`, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
   })
