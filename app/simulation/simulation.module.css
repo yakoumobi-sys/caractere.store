@@ -33,3 +33,14 @@
 .preferences input { min-height: 46px; }
 .preferences textarea { resize: vertical; }
 .preferences textarea:focus-visible { outline: 3px solid #789d49; outline-offset: 4px; }
+
+.page,.caracterise{--c-bg:#17231e;--c-text:#f6f5ef;--c-text-dim:#c3d2c5;--c-accent:#dce9d8}
+.brand{font-family:var(--font-display),Impact,sans-serif;letter-spacing:-.04em;font-weight:700;text-transform:uppercase}
+.intro h1{font-family:var(--font-display),Impact,sans-serif;font-weight:650;letter-spacing:-.035em;line-height:1}
+.formPanel,.caracterise .formPanel{background:#f6f5ef;color:#17231e;border-radius:4px;padding:clamp(20px,3vw,36px)}
+.formPanel h2{font-weight:650;letter-spacing:-.03em}
+.upload,.caracterise .upload{background:#edf1e8;border-color:#9bb39f;border-radius:3px}
+.caracterise .upload:hover{background:#dce9d8;border-color:#124e3d}
+.submit,.caracterise .submit{background:#124e3d;color:white;border-radius:3px}
+.submit:hover,.caracterise .submit:hover{background:#0b362a}
+.options input,.options select,.preferences input,.preferences textarea{border-radius:3px}

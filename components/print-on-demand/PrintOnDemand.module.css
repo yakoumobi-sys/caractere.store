@@ -1,8 +1,8 @@
 .page {
-  --ink: #1d1d1f;
-  --muted: #6e6e73;
+  --ink: #17231e;
+  --muted: #536059;
   --line: #dde1da;
-  --lime: #dcecff;
+  --lime: #dce9d8;
   background: #fff;
   color: var(--ink);
   min-height: 100vh;
@@ -17,7 +17,7 @@
 }
 .page :global(a:focus-visible),
 .page :global(button:focus-visible) {
-  outline: 3px solid #0071e3;
+  outline: 3px solid #124e3d;
   outline-offset: 5px;
 }
 .page :global(section[id]) {
@@ -102,11 +102,11 @@
   font-size: 0.875rem;
 }
 .page :global(.btn-dark) {
-  background: #0071e3;
+  background: #124e3d;
   color: white;
 }
 .page :global(.btn-dark:hover) {
-  background: #0077ed;
+  background: #0b362a;
 }
 .page :global(.btn-light) {
   background: white;
@@ -299,7 +299,7 @@
   max-width: 350px;
 }
 .page :global(#produits) {
-  background: #f5f5f7;
+  background: #f0f2eb;
 }
 .page :global(.products) {
   display: grid;
@@ -641,19 +641,19 @@
 
 .page :global(.hero h1 > span) {
   background: none;
-  color: #0071e3;
+  color: #124e3d;
   padding: 0;
   margin: 0;
 }
 .page :global(.visual-tag) {
-  background: #dcecff;
+  background: #dce9d8;
   color: #004d99;
   border-radius: 999px;
 }
 .page :global(.btn-invert) {
-  background: #0071e3;
+  background: #124e3d;
   color: white;
 }
 .page :global(.btn-invert:hover) {
-  background: #0077ed;
+  background: #0b362a;
 }

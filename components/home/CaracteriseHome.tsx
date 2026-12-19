@@ -1,59 +1,92 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ONI_HOME_PHOTO, ONI_ROOT } from '@/lib/oni-dragon'
+import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
+import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ShirtComparison from './ShirtComparison'
 import ShirtExamples from './ShirtExamples'
 import styles from './Entree.module.css'
 
 export default function CaracteriseHome({ simulation }: { simulation: string }) {
+  const simulationFor = (id: string) => {
+    const params = new URLSearchParams(simulation.split('?')[1] || '')
+    params.set('product', id)
+    return '/simulation?' + params.toString()
+  }
   return <div className={styles.page}>
-    <header className={styles.bar}>
-      <Link href="/" aria-label="Caractère, accueil">CARACTÈRE.</Link>
-      <nav className={styles.quickLinks} aria-label="Découvrir Caractère">
-        <Link className={styles.collectionButton} href="/one-piece" style={{background:"#e0301e"}}>
-          Hoodies One Piece <span aria-hidden="true">→</span>
-        </Link>
-        <Link className={`${styles.collectionButton} ${styles.oniButton}`} href={ONI_ROOT}>
-          Caractère Collection <span aria-hidden="true">→</span>
-        </Link>
-        <Link className={styles.kitLink} href="/kit-creatif">Kit créatif <span aria-hidden="true">↗</span></Link>
-      </nav>
-    </header>
-    <main>
-    <div className={styles.hero}>
-      <div className={styles.heading}>
-        <p className={styles.eyebrow}>Le T-shirt caractérisé</p>
-        <h1>Votre équipe. <br />Aux couleurs <br />de votre marque.</h1>
+    <a href="#contenu" className={styles.skip}>Aller au contenu</a>
+    <Navbar />
+    <main id="contenu">
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heading}>
+          <p className={styles.eyebrow}>Vêtements personnalisés · Atelier à Alger</p>
+          <h1 id="home-title">Le vêtement<br/>devient<br/>le logo.</h1>
+          <p className={styles.lead}>Votre identité ne mérite pas seulement d'être imprimée. Elle mérite d'être portée.</p>
+          <div className={styles.heroActions}>
+            <Link id="commande" className={styles.cta} href={simulation}>Obtenir ma simulation gratuite</Link>
+            <a className={styles.textLink} href="#comparatif">Voir la différence</a>
+          </div>
+          <p className={styles.note}>Simulation gratuite, sans engagement. Validez le visuel avant de commander.</p>
+        </div>
+        <ShirtExamples />
+      </section>
+
+      <div className={styles.trust} aria-label="Le service Caractère">
+        <span>Design sur mesure</span><span>DTF &amp; broderie</span><span>De la pièce unique à la série</span><span>Livraison en Algérie</span>
       </div>
-      <ShirtExamples />
-      <div className={styles.action}>
-        <p>Une flèche sur l’épaule, une courbe sur le côté… On reprend les détails de votre logo pour dessiner un T-shirt qu’on reconnaît de loin.</p>
-        <Link id="commande" className={styles.cta} href={simulation}>Obtenir ma simulation gratuite <span aria-hidden="true">→</span></Link>
-        <small>Envoyez votre logo. Validez le visuel avant de commander.</small>
-      </div>
-    </div>
-    <Link className={styles.collectionFeature} href={ONI_ROOT}>
-      <div className={styles.collectionPhoto}>
-        <Image src={ONI_HOME_PHOTO} alt="" fill sizes="(max-width: 680px) 90vw, 45vw" />
-      </div>
-      <div className={styles.collectionFeatureCopy}>
-        <p>ONI DROP</p>
-        <h2>Caractère Collection</h2>
-        <span>Voir les ensembles <span aria-hidden="true">→</span></span>
-      </div>
-    </Link>
-    <ShirtComparison simulation={simulation} />
-    <Link href="/one-piece" aria-label="Collection One Piece : hoodies Luffy, Zoro, Barbe Blanche, Law et Ace à 3 740 DA" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 38%",alignItems:"center",gap:16,margin:"40px auto",maxWidth:1080,width:"calc(100% - 32px)",background:"#0c0a09",color:"#f5efe6",borderRadius:24,overflow:"hidden",textDecoration:"none"}}>
-      <span style={{padding:"24px 0 24px 24px"}}>
-        <span style={{display:"block",fontSize:"0.7rem",fontWeight:800,letterSpacing:".18em",textTransform:"uppercase",color:"#e8b54a"}}>Nouveau · Collection One Piece</span>
-        <span style={{display:"block",marginTop:8,fontSize:"clamp(1.4rem,4.5vw,2.4rem)",fontWeight:900,lineHeight:1,textTransform:"uppercase"}}>Tu deviens ton perso préféré.</span>
-        <span style={{display:"block",marginTop:10,fontSize:"0.9rem",color:"#cfc5ba"}}>Luffy, Zoro, Barbe Blanche, Law, Ace · 3 740 DA</span>
-        <span style={{display:"inline-block",marginTop:14,padding:"10px 18px",borderRadius:999,background:"#e0301e",color:"#fff",fontWeight:800,fontSize:"0.9rem",whiteSpace:"nowrap"}}>Choisir mon perso →</span>
-      </span>
-      <Image src="/images/one-piece/look-luffy-lantern.webp" alt="" width={418} height={618} sizes="(max-width:768px) 38vw, 400px" style={{width:"100%",height:"100%",objectFit:"cover",minHeight:220}} />
-    </Link>
+
+      <section className={styles.section} aria-labelledby="pieces">
+        <div className={styles.sectionHeading}>
+          <h2 id="pieces">Habillez votre identité.</h2>
+          <Link href="/produits" className={styles.textLink}>Tout le catalogue</Link>
+        </div>
+        <div className={styles.products}>
+          {CARACTERISE_PRODUCTS.map(p => <Link href={simulationFor(p.id)} key={p.id} className={styles.product}>
+            <div className={styles.productImage}>
+              <Image src={p.image} alt={p.alt} fill sizes="(max-width: 600px) 46vw, (max-width: 1000px) 45vw, 24vw" />
+            </div>
+            <div className={styles.productCopy}><h3>{p.label}</h3><span>Personnaliser</span></div>
+          </Link>)}
+        </div>
+      </section>
+
+      <ShirtComparison simulation={simulation} />
+
+      <section className={styles.process} aria-labelledby="process-title">
+        <div>
+          <h2 id="process-title">De votre logo<br/>à votre tenue.</h2>
+          <p>Vous nous confiez votre identité. Notre atelier lui donne forme.</p>
+          <Link href={simulation} className={styles.cta}>Demander ma simulation</Link>
+        </div>
+        <ol>
+          <li><span>01</span><div><h3>Envoyez votre logo</h3><p>Choisissez votre vêtement et indiquez vos préférences.</p></div></li>
+          <li><span>02</span><div><h3>Découvrez votre design</h3><p>Notre équipe prépare la simulation de votre tenue.</p></div></li>
+          <li><span>03</span><div><h3>Validez et commandez</h3><p>Confirmez le visuel avec l'équipe Caractère avant fabrication.</p></div></li>
+        </ol>
+      </section>
+
+      <section className={styles.section} aria-labelledby="univers-title">
+        <div className={styles.sectionHeading}><h2 id="univers-title">Un Caractère pour chacun.</h2></div>
+        <div className={styles.worlds}>
+          <Link href="/entreprises" className={styles.world}>
+            <div className={styles.worldPhoto}><Image src="/images/campaign/entreprise-uniformes.webp" fill alt="Tenues professionnelles Caractère" sizes="(max-width: 700px) 94vw, 48vw" /></div>
+            <div className={styles.worldCopy}><h3>Entreprises</h3><p>Habillez vos équipes à votre image.</p><span>Découvrir l'offre</span></div>
+          </Link>
+          <Link href={ONI_ROOT} className={styles.world}>
+            <div className={styles.worldPhoto}><Image src={ONI_HOME_PHOTO} fill alt="Ensemble Caractère Collection avec motif dragon" sizes="(max-width: 700px) 94vw, 48vw" /></div>
+            <div className={styles.worldCopy}><h3>Caractère Collection</h3><p>Des pièces pensées pour votre style.</p><span>Voir la collection</span></div>
+          </Link>
+          <Link href="/kit-creatif" className={styles.miniWorld}><h3>Caractère DIY</h3><p>Créez votre propre T-shirt chez vous.</p><span>Découvrir le kit</span></Link>
+          <Link href="/print-on-demand" className={styles.miniWorld}><h3>Créer sa marque</h3><p>Donnez vie à vos designs, pièce par pièce.</p><span>Print on Demand</span></Link>
+        </div>
+        <div className={styles.secondaryLinks}><Link href="/one-piece">Hoodies One Piece</Link><Link href="/privilege">Caractère Privilège</Link><Link href="/devis-express">Devis express</Link></div>
+      </section>
+      <section className={styles.finalCta}>
+        <h2>Votre marque.<br/>Votre tenue.</h2>
+        <div><p>Commencez par votre logo. On s'occupe du reste.</p><Link href={simulation} className={styles.cta}>Obtenir ma simulation gratuite</Link></div>
+      </section>
     </main>
-    <details className={styles.links}><summary>Contact et liens utiles</summary><Link className={styles.orderLink} href="/simulation?parcours=equipe">Commander en ligne</Link><Footer compact /></details>
+    <Footer compact />
   </div>
 }

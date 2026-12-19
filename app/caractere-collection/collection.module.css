@@ -67,3 +67,15 @@
 @media(max-width:620px){.productPhotos{grid-template-columns:1fr}}
 
 .productPhotos figure{margin:0}
+
+/* Même grammaire typographique que la maison, dédiée au vestiaire casual. */
+.page{--paper:#f6f5ef;--ink:#17231e;--line:#45584c;--accent:#dce9d8}
+.brand{font-family:var(--font-display),Impact,sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.035em}
+.brand span{font-family:var(--font-inter),sans-serif;font-size:.85rem;letter-spacing:0}
+.header,.footer{font-size:.9rem}
+.catalogue{max-width:96rem}
+.productCard{background:#20352a}
+.productCard:hover{border-color:#dce9d8}
+.cardCopy{padding:1rem}
+.cardCopy h2{font-size:1.2rem}
+.orderPanel{background:#24372b}

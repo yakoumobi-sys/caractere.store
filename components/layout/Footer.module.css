@@ -5,9 +5,9 @@
 .root {
   --c-bg: #f1efe9;
   --c-text: #242620;
-  --c-text-dim: #6e6e73;
-  --c-line: #d2d2d7;
-  --c-accent: #0071e3;
+  --c-text-dim: #536059;
+  --c-line: #d4d9d0;
+  --c-accent: #124e3d;
   background: var(--c-bg);
   color: var(--c-text);
   border-top: 1px solid var(--c-line);
@@ -126,3 +126,10 @@
   .contacts a + a { border-top: 1px solid var(--c-line); padding-top: 24px; }
   .navigation a { min-height: 66px; }
 }
+
+.root{--c-bg:#17231e;--c-text:#f6f5ef;--c-text-dim:#b9c8bc;--c-line:#475b4e;--c-accent:#dce9d8;padding-block:3rem 5rem}
+.marque{font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.04em}
+.navigation a{min-height:55px;font-size:clamp(1rem,2vw,1.25rem);padding:12px 0}
+.actions a{border-radius:3px}.actions a.primary{color:#17231e;background:#dce9d8;border-color:#dce9d8}
+.titre{font-size:.84rem;letter-spacing:0;text-transform:none;color:#f6f5ef}
+.contacts{margin-top:1.5rem}

@@ -11,9 +11,9 @@
    ─────────────────────────────────────────────────────────────── */
 :root {
   /* Base sombre */
-  --c-bg: #151813;
-  --c-surface: #1e221c;
-  --c-surface-2: #282e24;
+  --c-bg: #17231e;
+  --c-surface: #24372b;
+  --c-surface-2: #354a3a;
 
   /* Plateau clair gris froid : casse la succession de cartes sombres */
   --c-plateau: #f0f0e9;
@@ -22,19 +22,19 @@
 
   /* Texte — contrastes mesurés sur --c-bg :
      texte 18,1:1 · texte atténué 9,4:1 · accent 5,6:1 (AA atteint) */
-  --c-text: #f3f4ed;
+  --c-text: #f6f5ef;
   --c-text-dim: #adb3a5;
 
   /* Accent violet électrique, employé avec parcimonie */
-  --c-accent: #d3ee97;
-  --c-accent-deep: #8aa755;
+  --c-accent: #dce9d8;
+  --c-accent-deep: #9cbc9d;
 
   --c-line: rgba(245, 245, 247, 0.10);
   --c-line-strong: rgba(245, 245, 247, 0.22);
 
-  --c-radius: 14px;
-  --c-radius-sm: 8px;
-  --c-radius-lg: 22px;
+  --c-radius: 4px;
+  --c-radius-sm: 3px;
+  --c-radius-lg: 6px;
 
   /* Gouttière et largeur de grille partagées par toutes les pages refondues */
   --c-maxw: 1320px;

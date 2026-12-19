@@ -29,6 +29,8 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/comment-ca-marche', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privilege', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/configurateur', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/kit-creatif', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/one-piece', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/avis', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/mentions-legales', priority: 0.3, changeFrequency: 'yearly' },
 ]

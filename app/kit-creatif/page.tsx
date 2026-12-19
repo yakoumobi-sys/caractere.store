@@ -46,25 +46,25 @@ function Photo({name,alt,children,priority=false}:{name:string;alt:string;childr
   return <>{children}</>
 }
 function CTA({label='Je veux mon kit créatif'}:{label?:string}) {
-  return <a href="#commande" className="inline-flex min-h-[56px] items-center justify-center gap-4 rounded-full bg-[#b93723] px-7 py-4 text-base font-extrabold text-white hover:bg-[#922b1b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b93723]">{label}<span aria-hidden="true">↗</span></a>
+  return <a href="#commande" className="inline-flex min-h-[56px] items-center justify-center gap-4 rounded-[3px] bg-[#124e3d] px-7 py-4 text-base font-extrabold text-white hover:bg-[#0b362a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#124e3d]">{label}<span aria-hidden="true">↗</span></a>
 }
 export default function KitCreatif() {
-  return <div className="min-h-screen bg-[#faf7ef] text-[#211e1b]">
+  return <div className="min-h-screen bg-[#f6f5ef] text-[#17231e]">
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8 sm:py-4">
-      <Link href="/" className="text-2xl font-black tracking-tighter">Caractère<span className="text-[#b93723]">.</span></Link>
+      <Link href="/" className="c-display text-2xl tracking-tighter">Caractère<span className="text-[#124e3d]">.</span></Link>
       <a href="#kit" className="text-sm font-semibold underline underline-offset-4">Découvrir le kit</a>
     </header>
     <main>
       <section className="mx-auto grid max-w-6xl items-start gap-5 px-4 pb-10 pt-2 sm:px-8 md:gap-8 md:pb-16 md:pt-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="px-1 lg:pt-4">
-          <p className="mb-2 text-xs font-black uppercase tracking-[.16em] text-[#b93723]">Le kit créatif Caractère</p>
-          <h1 className="max-w-xl text-[clamp(2rem,4.5vw,4.4rem)] font-black leading-[.98] tracking-[-.055em]">Crée un T-shirt <span className="text-[#b93723]">que personne d’autre n’a.</span></h1>
+          <p className="mb-2 text-xs font-black uppercase tracking-[.16em] text-[#124e3d]">Le kit créatif Caractère</p>
+          <h1 className="max-w-xl text-[clamp(2rem,4.5vw,4.4rem)] font-black leading-[.98] tracking-[-.055em]">Crée un T-shirt <span className="text-[#124e3d]">que personne d’autre n’a.</span></h1>
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#514941] sm:text-base">Un T-shirt et tes motifs à poser chez toi avec un fer. Pour toi ou pour offrir.</p>
-          <p className="mt-2 text-sm text-[#625951]"><strong className="text-lg text-[#211e1b]">2 500 DA</strong> le kit · Livraison dès 400 DA</p>
+          <p className="mt-2 text-sm text-[#625951]"><strong className="text-lg text-[#17231e]">2 500 DA</strong> le kit · Livraison dès 400 DA</p>
         <div className="relative mt-6 hidden overflow-hidden rounded-[28px] bg-[#e3ded5] lg:block">
           <Photo name="hero" alt="Kit Caractère avec T-shirt noir et planches de lettres thermocollantes" >
             <div className="relative min-h-[325px] p-5 sm:p-7">
-              <span className="relative z-10 inline-block -rotate-3 rounded-full bg-[#b93723] px-4 py-3 text-sm font-black text-white">100% PERSONNEL</span>
+              <span className="relative z-10 inline-block -rotate-3 rounded-[3px] bg-[#124e3d] px-4 py-3 text-sm font-black text-white">100% PERSONNEL</span>
               <div className="relative w-[82%] -rotate-6 pt-3"><Shirt text="MON STYLE"/></div>
               <div className="absolute bottom-6 right-5 w-[36%] rotate-6"><Sheet/></div>
               <div className="absolute bottom-5 left-5 text-xs font-bold uppercase tracking-widest">Illustration du kit</div>
@@ -79,23 +79,23 @@ export default function KitCreatif() {
         <div className="overflow-hidden rounded-[28px] bg-[#e7ded1]">
           <Photo name="pack" alt="Planches de lettres thermocollantes Caractère"><div className="flex min-h-[350px] items-center justify-center p-10"><div className="w-[43%] -rotate-12"><Sheet/></div><div className="-ml-8 w-[49%] rotate-6"><Sheet/></div></div></Photo>
         </div>
-        <div><p className="text-xs font-black uppercase tracking-[.18em] text-[#b93723]">Un cadeau qui a du sens</p>
+        <div><p className="text-xs font-black uppercase tracking-[.18em] text-[#124e3d]">Un cadeau qui a du sens</p>
           <h2 className="mb-5 mt-3 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Tout commence par une idée.</h2>
           <p className="mb-6 text-lg leading-relaxed text-[#514941]">Un prénom, un mot doux, des petits chats ou une blague que vous seuls comprenez. Compose ton message et transforme un T-shirt ordinaire en quelque chose qui te ressemble.</p>
           <div className="divide-y divide-[#d9cfc4] border-y border-[#d9cfc4]">
-            {['Un T-shirt à personnaliser','Des lettres, des motifs de chats, ou les deux','Des créations à réaliser chez toi'].map(t=><div key={t} className="flex items-center gap-3 py-4 font-semibold"><span className="text-[#b93723]">✓</span>{t}</div>)}
+            {['Un T-shirt à personnaliser','Des lettres, des motifs de chats, ou les deux','Des créations à réaliser chez toi'].map(t=><div key={t} className="flex items-center gap-3 py-4 font-semibold"><span className="text-[#124e3d]">✓</span>{t}</div>)}
           </div>
         </div>
       </section>
       <section className="bg-[#eee7db] px-5 py-16 sm:px-8 md:py-24">
-        <div className="mx-auto max-w-6xl"><p className="text-xs font-black uppercase tracking-[.18em] text-[#b93723]">À faire soi-même</p><h2 className="mb-8 mt-3 text-4xl font-black tracking-tight sm:text-5xl">4 étapes. À toi de jouer.</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{steps.map(s=><article key={s.n} className="overflow-hidden rounded-[24px] bg-[#faf7ef]">
-          <div className="aspect-[4/5] overflow-hidden bg-[#ded5c8]"><Photo name={s.photo} alt={s.title+' — personnalisation du T-shirt'}><div className="grid h-full place-items-center"><span className="font-serif text-8xl text-[#b93723]" aria-hidden="true">{s.symbol}</span></div></Photo></div>
-          <div className="p-5"><span className="text-xs font-black text-[#b93723]">{s.n}</span><h3 className="my-2 text-2xl font-black tracking-tight">{s.title}</h3><p className="text-sm leading-relaxed text-[#514941]">{s.desc}</p></div>
+        <div className="mx-auto max-w-6xl"><p className="text-xs font-black uppercase tracking-[.18em] text-[#124e3d]">À faire soi-même</p><h2 className="mb-8 mt-3 text-4xl font-black tracking-tight sm:text-5xl">4 étapes. À toi de jouer.</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{steps.map(s=><article key={s.n} className="overflow-hidden rounded-[24px] bg-[#f6f5ef]">
+          <div className="aspect-[4/5] overflow-hidden bg-[#ded5c8]"><Photo name={s.photo} alt={s.title+' — personnalisation du T-shirt'}><div className="grid h-full place-items-center"><span className="font-serif text-8xl text-[#124e3d]" aria-hidden="true">{s.symbol}</span></div></Photo></div>
+          <div className="p-5"><span className="text-xs font-black text-[#124e3d]">{s.n}</span><h3 className="my-2 text-2xl font-black tracking-tight">{s.title}</h3><p className="text-sm leading-relaxed text-[#514941]">{s.desc}</p></div>
         </article>)}</div></div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-        <div className="text-center"><p className="text-xs font-black uppercase tracking-[.18em] text-[#b93723]">Laisse parler ton imagination</p><h2 className="mb-8 mt-3 text-4xl font-black tracking-tight sm:text-5xl">Ton message. Tes règles.</h2></div>
+        <div className="text-center"><p className="text-xs font-black uppercase tracking-[.18em] text-[#124e3d]">Laisse parler ton imagination</p><h2 className="mb-8 mt-3 text-4xl font-black tracking-tight sm:text-5xl">Ton message. Tes règles.</h2></div>
         <div className="grid gap-4 sm:grid-cols-3">{[{text:'MAMA',white:true},{text:'DZ FOREVER',white:false},{text:'MON AMOUR',white:true}].map(x=><div key={x.text} className="overflow-hidden rounded-[24px] bg-[#e6dfd3] p-3"><Shirt text={x.text} white={x.white}/><p className="pb-4 text-center text-sm font-bold">{x.text}</p></div>)}</div>
         <p className="mt-4 text-center text-xs text-[#625951]">Exemples de compositions à personnaliser.</p>
       </section>

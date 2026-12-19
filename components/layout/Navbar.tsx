@@ -11,17 +11,20 @@ const WHATSAPP = "https://wa.me/213557440522";
 // Barre principale : les quatre destinations qui font l'offre. Le reste des
 // parcours vit dans le panneau, pour ne pas surcharger l'en-tête.
 const PRIMAIRE = [
-  { href: "/entreprises/commande", label: "Configurateur" },
   { href: "/entreprises", label: "Entreprises" },
-  { href: "/print-on-demand", label: "Créer sa marque" },
   { href: "/produits", label: "Catalogue" },
-  { href: "/collection", label: "Collection" },
+  { href: "/caractere-collection", label: "Collection" },
+  { href: "/kit-creatif", label: "DIY" },
 ];
 
 // Parcours secondaires, visibles uniquement dans le panneau déroulant.
 // `/outils` a été retiré : la route n'existe pas, le lien renvoyait un 404
 // depuis chaque page qui affiche cette barre.
 const SECONDAIRE = [
+  { href: "/entreprises/commande", label: "Configurateur" },
+  { href: "/print-on-demand", label: "Créer sa marque" },
+  { href: "/collection", label: "Toutes les collections" },
+  { href: "/one-piece", label: "Hoodies One Piece" },
   { href: "/privilege", label: "Privilège" },
   { href: "/devis-express", label: "Devis express" },
   { href: "/comment-ca-marche", label: "Comment ça marche" },
@@ -81,8 +84,7 @@ export default function Navbar() {
           className={styles.brand}
           aria-label="Caractère — accueil"
         >
-          <img src="/logo.jpg" alt="" width={34} height={34} />
-          <span>Caractère</span>
+          <span>CARACTÈRE.</span>
         </Link>
 
         <nav className={styles.links} aria-label="Navigation principale">
@@ -105,10 +107,10 @@ export default function Navbar() {
             {user ? prenom : "Se connecter"}
           </Link>
           <Link
-            href="/entreprises/commande"
+            href="/simulation"
             className={`c-btn c-btn-accent ${styles.cta}`}
           >
-            Configurer ma commande
+            Simulation gratuite
           </Link>
           <button
             ref={boutonRef}
@@ -171,11 +173,11 @@ export default function Navbar() {
           ))}
           <div className={styles.panneauCta}>
             <Link
-              href="/entreprises/commande"
+              href="/simulation"
               className="c-btn c-btn-accent"
               onClick={fermer}
             >
-              Configurer ma commande
+              Simulation gratuite
             </Link>
             <Link
               href={user ? "/dashboard" : "/auth/login"}

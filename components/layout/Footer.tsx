@@ -18,7 +18,8 @@ const SAVOIR_FAIRE = [
 const NAVIGATION = [
   ['Configurateur', '/entreprises/commande'], ['Entreprises', '/entreprises'],
   ['Créer sa marque', '/print-on-demand'], ['Catalogue', '/produits'],
-  ['Collection', '/collection'], ['Privilège', '/privilege'],
+  ['Caractère Collection', '/caractere-collection'], ['Privilège', '/privilege'],
+  ['Caractère DIY', '/kit-creatif'], ['Hoodies One Piece', '/one-piece'], ['Collection complète', '/collection'],
   ['Devis express', '/devis-express'],
   ['Comment ça marche', '/comment-ca-marche'], ['Avis clients', '/avis'],
 ]
@@ -41,7 +42,7 @@ export default function Footer({ compact = false }: { compact?: boolean } = {}) 
       <div className="c-wrap">
         {!compact && <div className={styles.intro}>
           <p className={styles.titre}>Votre prochain projet commence ici</p>
-          <h2>Ton logo mérite du caractère.</h2>
+          <h2>Votre logo mérite du caractère.</h2>
           <p>Une pièce, une collection ou toute une équipe. Donnons vie à votre idée.</p>
         </div>}
         <nav aria-label="Explorer Caractère" className={styles.navigation}>
@@ -65,7 +66,7 @@ export default function Footer({ compact = false }: { compact?: boolean } = {}) 
         </section>
         <div className={styles.grille}>
           <div className={styles.marqueBloc}>
-            <div className={styles.marque}>Caractère</div>
+            <div className={styles.marque}>CARACTÈRE.</div>
             <p className={styles.baseline}>
               Atelier de personnalisation textile à Alger. Impression DTF, broderie et
               sérigraphie, de la pièce unique à la série.

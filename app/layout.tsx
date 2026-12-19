@@ -11,10 +11,10 @@ const OG_IMAGE = LOGO_URL
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Caractère Store — Personnalisation Textile',
+    default: 'Caractère — Vêtements personnalisés',
     // Pages qui définissent leur propre `title` (string court) l'insèrent ici ;
     // celles qui n'en définissent pas gardent le titre par défaut ci-dessus.
-    template: '%s • Caractère Store',
+    template: '%s | Caractère',
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: 'Caractère Store',
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_DZ',
     siteName: 'Caractère Store',
-    title: 'Caractère Store — Personnalisation Textile',
+    title: 'Caractère — Vêtements personnalisés',
     description: DEFAULT_DESCRIPTION,
     images: [{ url: OG_IMAGE }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Caractère Store — Personnalisation Textile',
+    title: 'Caractère — Vêtements personnalisés',
     description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },

@@ -2,16 +2,16 @@
 
 .page {
   --c-bg: #fff;
-  --c-surface: #f5f5f7;
-  --c-surface-2: #e8e8ed;
-  --c-text: #1d1d1f;
-  --c-text-dim: #6e6e73;
-  --c-line: #d2d2d7;
-  --c-line-strong: #b8b8be;
-  --c-accent: #0071e3;
-  --c-plateau: #f5f5f7;
-  --c-plateau-ink: #1d1d1f;
-  --c-plateau-dim: #6e6e73;
+  --c-surface: #f0f2eb;
+  --c-surface-2: #e1e7dd;
+  --c-text: #17231e;
+  --c-text-dim: #536059;
+  --c-line: #d4d9d0;
+  --c-line-strong: #b6c2b8;
+  --c-accent: #124e3d;
+  --c-plateau: #f0f2eb;
+  --c-plateau-ink: #17231e;
+  --c-plateau-dim: #536059;
   --c-radius: 20px;
   background: var(--c-bg);
   color: var(--c-text);
@@ -413,12 +413,15 @@
   border-radius: 999px;
 }
 .page :global(.c-btn-accent) {
-  background: #0071e3;
+  background: #124e3d;
   color: #fff;
 }
 .page :global(.c-btn-primary:hover) {
   background: #353537;
 }
 .page :global(.c-btn-accent:hover) {
-  background: #0077ed;
+  background: #0b362a;
 }
+
+.page{--c-bg:#f6f5ef;--c-radius:4px;--c-surface:#e8ede3}
+.titre{font-family:var(--font-display),Impact,sans-serif;letter-spacing:-.035em;line-height:1;font-weight:650}

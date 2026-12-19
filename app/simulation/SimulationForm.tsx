@@ -152,7 +152,7 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
               <img src={'/images/caracterise/comparatifs/' + examples[example].file + '.webp'} alt={examples[example].name + ' : comparaison entre vêtement classique et caractérisé'} width={720} height={720} fetchPriority="high" />
               <figcaption>Concept créatif · Collaboration non officielle.</figcaption>
             </figure>
-            <a className="ads-cta" href="#form-title">Je veux voir mon logo caractérisé <span aria-hidden="true">→</span></a>
+            <a className="ads-cta" href="#form-title">Je veux voir mon logo caractérisé</a>
             <p className="ads-assurance">Gratuit · Sans engagement · Dès 1 pièce</p>
           </div>}
           {!caracterise && selectedProduct?.cutout && <div className={styles.productStage}>
@@ -186,7 +186,7 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
                 <span id="file-help">{file ? 'Appuyez pour changer de fichier' : 'PNG, JPG, WEBP ou PDF · 4 Mo maximum'}</span>
               </label>
               <p className={styles.privacy}>En continuant, votre logo sera chargé pour que notre équipe puisse l’ouvrir depuis votre message WhatsApp.</p>
-              <button type="submit" className={styles.submit} style={{background: "#16803d", color: "#fff"}} aria-busy={busy}>{busy ? 'Préparation de votre logo…' : 'Recevoir ma simulation gratuite sur WhatsApp'}</button>
+              <button type="submit" className={styles.submit} style={{background: "#124e3d", color: "#fff"}} aria-busy={busy}>{busy ? 'Préparation de votre logo…' : 'Recevoir ma simulation gratuite sur WhatsApp'}</button>
             </fieldset>
             <p className={styles.hint}>Confirmez l’envoi dans WhatsApp pour que notre équipe reçoive votre demande.</p>
             {caracterise && <a className="ads-alternative" href={whatsapp()} onClick={() => trackSimulation("whatsapp_direct", { product })}>Pas de logo sous la main ? Envoyez-le directement sur WhatsApp.</a>}
@@ -203,34 +203,34 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
         <details><summary>La simulation est-elle vraiment gratuite ?</summary><p>Oui. Vous découvrez une proposition de design sans engagement avant de décider de commander.</p></details>
         <details><summary>Est-ce possible pour une seule pièce ?</summary><p>Oui, nous proposons la personnalisation dès une pièce.</p></details>
         <details><summary>Comment connaître le prix ?</summary><p>Notre équipe vous communique le prix selon le vêtement, le design et la quantité après votre demande.</p></details>
-        <a className="ads-cta" href="#form-title">Voir mon logo caractérisé gratuitement →</a>
+        <a className="ads-cta" href="#form-title">Voir mon logo caractérisé gratuitement</a>
       </section>}
       <style jsx global>{`
-        .ads-simulation{--c-bg:#f7f8fa;--c-text:#111b37;--c-text-dim:#475569;--c-accent:#087da6;--c-line:#e4e8ee;background:#f7f8fa;color:#111b37}
+        .ads-simulation{--c-bg:#f6f5ef;--c-text:#17231e;--c-text-dim:#536059;--c-accent:#124e3d;--c-line:#d4d9d0;background:#f6f5ef;color:#17231e}
         .ads-simulation header{padding-top:16px;padding-bottom:16px}
-        .ads-trust{font-size:11px;font-weight:600;text-align:right;color:#475569;max-width:145px}
-        .ads-simulation h1{max-width:unset!important;font-weight:800!important;letter-spacing:-.045em!important}
-        .ads-simulation section[aria-labelledby="form-title"]{background:#fff;border:1px solid #e4e8ee;box-shadow:0 12px 40px #1427490a}
+        .ads-trust{font-size:11px;font-weight:600;text-align:right;color:#536059;max-width:145px}
+        .ads-simulation h1{max-width:unset!important;font-weight:650!important;letter-spacing:-.035em!important}
+        .ads-simulation section[aria-labelledby="form-title"]{background:#fff;border:1px solid #d4d9d0;box-shadow:0 12px 40px #17231e0a}
         .ads-proof{margin-top:18px;max-width:520px}
         .ads-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
-        .ads-tabs button{white-space:nowrap;border:1px solid #d9e0e8;border-radius:999px;padding:9px 12px;font-size:12px;color:#334155;background:#fff;cursor:pointer;min-height:40px}
-        .ads-tabs button[aria-pressed="true"]{background:#111b37;border-color:#111b37;color:#fff;font-weight:700}
+        .ads-tabs button{white-space:nowrap;border:1px solid #bdc9be;border-radius:3px;padding:9px 12px;font-size:14px;color:#34483d;background:#fff;cursor:pointer;min-height:40px}
+        .ads-tabs button[aria-pressed="true"]{background:#17231e;border-color:#17231e;color:#fff;font-weight:700}
         .ads-comparison{margin:0}
-        .ads-comparison img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;background:#fff;border-radius:14px}
-        .ads-comparison figcaption{font-size:10px;color:#64748b;text-align:center;margin:7px 0 12px}
-        .ads-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#16803d;color:#fff!important;font-size:15px;font-weight:750;padding:15px 14px;min-height:50px;border-radius:12px;text-decoration:none;text-align:center}
-        .ads-assurance{text-align:center;font-size:12px;color:#475569;margin:9px 0}
-        .ads-steps{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 17px;font-size:11px;color:#475569}
-        .ads-steps b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e8f4eb;color:#166534;margin-right:3px}
-        .ads-simulation fieldset>label{margin-top:16px;background:#f1f8f3;border-color:#8bbd98}
+        .ads-comparison img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;background:#fff;border-radius:3px}
+        .ads-comparison figcaption{font-size:10px;color:#536059;text-align:center;margin:7px 0 12px}
+        .ads-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#124e3d;color:#fff!important;font-size:15px;font-weight:750;padding:15px 14px;min-height:50px;border-radius:3px;text-decoration:none;text-align:center}
+        .ads-assurance{text-align:center;font-size:12px;color:#536059;margin:9px 0}
+        .ads-steps{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 17px;font-size:11px;color:#536059}
+        .ads-steps b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e8f4eb;color:#124e3d;margin-right:3px}
+        .ads-simulation fieldset>label{margin-top:16px;background:#edf1e8;border-color:#9bb39f}
         .ads-simulation fieldset>div:first-child{margin-top:0}
         .ads-simulation button[type="submit"]{min-height:58px;padding:12px 15px;line-height:1.3}
-        .ads-alternative{display:block;text-align:center;font-size:12px;color:#166534;text-decoration:underline;margin:14px 0}
+        .ads-alternative{display:block;text-align:center;font-size:12px;color:#124e3d;text-decoration:underline;margin:14px 0}
         .ads-faq{max-width:740px;margin:40px auto 0}
         .ads-faq h2{font-size:24px;font-weight:750;line-height:1.2;margin:0 0 16px}
-        .ads-faq details{border-bottom:1px solid #e4e8ee;padding:14px 0}
+        .ads-faq details{border-bottom:1px solid #d4d9d0;padding:14px 0}
         .ads-faq summary{font-size:14px;font-weight:650;cursor:pointer}
-        .ads-faq details p{font-size:14px;line-height:1.6;color:#475569;margin:10px 0 0}
+        .ads-faq details p{font-size:14px;line-height:1.6;color:#536059;margin:10px 0 0}
         .ads-faq .ads-cta{margin-top:20px}
         .ads-simulation #form-title{scroll-margin-top:24px}
         @media(max-width:760px){.ads-simulation{padding-left:16px;padding-right:16px}.ads-simulation header+div{margin-top:22px;gap:19px}.ads-simulation h1{font-size:clamp(33px,8.5vw,42px)!important}.ads-simulation header+div>section:first-child>p{margin-top:9px;margin-bottom:9px}.ads-proof{margin-top:12px}.ads-comparison img{max-height:285px}.ads-simulation section[aria-labelledby="form-title"]{padding:20px 16px}.ads-simulation .ads-faq{margin-top:28px}}

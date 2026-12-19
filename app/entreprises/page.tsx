@@ -81,8 +81,8 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUE = "#1d1d1f";
-const BLUE_PALE = "#f5f5f7";
+const BLUE = "#17231e";
+const BLUE_PALE = "#f0f2eb";
 
 /** Le graphe JSON-LD complet de la page : entreprise, service, offres, FAQ, fil d'Ariane. */
 const structuredData = jsonLdGraph(

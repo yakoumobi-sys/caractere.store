@@ -3,8 +3,8 @@ import { redirect } from 'next/navigation'
 import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import CaracteriseHome from '@/components/home/CaracteriseHome'
 
-const title = 'T-shirt caractérisé pour entreprise en Algérie | Caractère'
-const description = 'Découvrez comment les formes et les couleurs de votre logo deviennent le design de votre T-shirt d’équipe. Demandez votre simulation gratuite.'
+const title = 'Caractère — Vêtements personnalisés et caractérisés en Algérie'
+const description = 'Le vêtement devient le logo. Personnalisez vos t-shirts, polos et gilets avec Caractère, atelier à Alger. Demandez votre simulation gratuite.'
 
 export const metadata: Metadata = {
   title: { absolute: title },

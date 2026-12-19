@@ -1,9 +1,9 @@
 .root {
-  --c-text: #1d1d1f;
-  --c-text-dim: #515154;
-  --c-accent: #0071e3;
-  --c-line: #d2d2d74d;
-  --c-line-strong: #d2d2d7;
+  --c-text: #17231e;
+  --c-text-dim: #536059;
+  --c-accent: #124e3d;
+  --c-line: #d4d9d04d;
+  --c-line-strong: #d4d9d0;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -61,7 +61,7 @@
 }
 .links a:hover,
 .links a[aria-current="page"] {
-  color: #0066cc;
+  color: #124e3d;
 }
 .right {
   display: flex;
@@ -87,12 +87,12 @@
   padding: 9px 16px;
   font-size: 0.75rem;
   border-radius: 999px;
-  background: #0071e3;
+  background: #124e3d;
   color: white;
   font-weight: 500;
 }
 .root .cta:hover {
-  background: #0077ed;
+  background: #0b362a;
 }
 .burger {
   display: inline-flex;
@@ -108,7 +108,7 @@
   cursor: pointer;
 }
 .burger:hover {
-  background: #e8e8ed;
+  background: #e1e7dd;
 }
 .burger svg {
   width: 19px;
@@ -116,7 +116,7 @@
 }
 .panneau {
   border-top: 1px solid var(--c-line);
-  background: #fafafc;
+  background: #f6f5ef;
   max-height: calc(100dvh - 64px);
   overflow-y: auto;
 }
@@ -137,7 +137,7 @@
   border-bottom: 1px solid var(--c-line);
 }
 .panneau a:hover {
-  color: #0066cc;
+  color: #124e3d;
 }
 .panneau .fort {
   color: var(--c-text);
@@ -154,13 +154,13 @@
 .panneauCta a {
   border-radius: 999px;
   padding: 12px 23px;
-  border: 1px solid #d2d2d7;
-  color: #1d1d1f;
+  border: 1px solid #d4d9d0;
+  color: #17231e;
 }
 .panneauCta a:first-child {
   color: white;
-  background: #0071e3;
-  border-color: #0071e3;
+  background: #124e3d;
+  border-color: #124e3d;
 }
 .panneau[hidden] {
   display: none;
@@ -200,3 +200,17 @@
     padding: 9px 11px;
   }
 }
+
+/* Navigation commune — la marque s'exprime comme une étiquette textile. */
+.root{background:#f6f5ef;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #d4d9d0}
+.inner{max-width:1600px;min-height:76px;padding-inline:clamp(16px,4vw,64px)}
+.brand span{font-family:var(--font-display),Impact,sans-serif;font-size:1.58rem;letter-spacing:-.045em;font-weight:700}
+.links{gap:clamp(18px,3vw,42px)}
+.links a{font-weight:550;font-size:.92rem}
+.links a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
+.root .cta{min-height:44px;border-radius:3px;padding:10px 17px;font-size:.88rem;font-weight:650}
+.compte{font-size:.9rem}
+.panneauCta a{border-radius:3px}
+.burger{border-radius:3px}
+@media(max-width:760px){.inner{min-height:64px}.brand span{font-size:1.4rem}.root .cta{font-size:.78rem;padding:10px 12px}.right{gap:4px}}
+@media(max-width:360px){.root .cta{font-size:.7rem;padding:8px}.brand span{font-size:1.2rem}.burger{width:40px}.inner{padding-inline:10px}}
