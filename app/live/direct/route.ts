@@ -14,7 +14,7 @@ export function GET() {
 <meta name="theme-color" content="#fdfdfd">
 <title>Le mannequin en direct · Caractère Agency</title>
 <style>
-${sponsorCSS.replace(/(\.fizz\{[^}]*?;)(--logo:url\("[^"]+"\))\}/, "$1}figure{$2}")}
+${sponsorCSS.replace(/(\.fizz\{[^}]*?;)(--logo:url\("[^"]+"\))\}/, "$1}body{$2}")}
 .fizz::before{content:"";position:absolute;inset:0;background:var(--logo) 0 0/16.67% 18% repeat;opacity:.34;mask-image:linear-gradient(90deg,#000 0 18%,transparent 24% 76%,#000 82%);pointer-events:none}.fizz .splash-a,.fizz .splash-b{width:22%;opacity:.88}
 #schweppes-look-label{position:absolute;z-index:2;left:0;bottom:0;margin:0;padding:.3rem .5rem;background:#fff;color:#1b1b1b;font:750 clamp(.55rem,1.8cqw,.75rem)/1.1 system-ui,sans-serif;border-left:2px solid #f2be00;pointer-events:none}
 .position.schweppes-look,.position.schweppes-look:disabled{color:transparent;border-color:transparent}.position.schweppes-look .imagebox,.position.schweppes-look .initial{visibility:hidden}.position.schweppes-look::after{content:"";position:absolute;inset:2%;background:var(--logo) center/contain no-repeat;pointer-events:none}
@@ -109,6 +109,7 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){
   .feature.swap .hero-logo,.feature.swap .info,.position .imagebox,.track.play{animation:none}
 }
+.imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}.mini:has(.schweppes-brand){background:#fff}
 </style>
 </head>
 <body>
@@ -192,7 +193,7 @@ p{margin:0}
 
   function picture(entry, parent, mode) {
     const box = document.createElement('span');
-    box.className = 'imagebox';
+    box.className = entry.sponsor ? 'imagebox schweppes-brand' : 'imagebox';
     const plate = mode === 'mark' ? box : parent;
     plate.classList.remove('light','dark');
     function fallback() {
@@ -202,7 +203,9 @@ p{margin:0}
         (Array.from(entry.text)[0] || String(entry.index+1)).toUpperCase();
       box.replaceChildren(t);
     }
-    if (entry.src) {
+    if (entry.sponsor) {
+      box.setAttribute('aria-hidden','true');
+    } else if (entry.src) {
       const img = new Image();
       img.alt = ''; img.decoding = 'async';
       img.onload = () => {
@@ -260,7 +263,9 @@ p{margin:0}
       if (takeover) takeoverCount++;
     });
     q("#schweppes-look-label").hidden = takeoverCount === 0;
-    const items = labels.map((_,i) => readEntry(raw?.[i],i));
+    const items = labels.map((label,i) => isSchweppesLook(i,data,raw?.[i])
+      ? {index:i,label,text:'Schweppes',src:'',sponsor:true,tag:'Case '+String(i+1).padStart(2,'0'),key:'schweppes-look'}
+      : readEntry(raw?.[i],i));
     const key = JSON.stringify(items);
     if (version === key) return;
     version = key;
@@ -337,8 +342,7 @@ p{margin:0}
     } catch {
       stale = true;
       if (!list.length) title.textContent = 'Connexion en cours…';
-      positions.forEach(b=>b.classList.remove("schweppes-look"));
-      q("#schweppes-look-label").hidden = true;
+      // Preserve the last matching mannequin and list while reconnecting.
     } finally {
       clearTimeout(limit); waiting = false; tick();
       timer = setTimeout(update, 4000);
