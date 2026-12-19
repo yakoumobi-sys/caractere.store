@@ -3,7 +3,7 @@ import { positions, mannequinImage, sponsorCSS, sponsorArt } from '../artwork'
 // Independent of the reservation form, including when used as a TikTok link source.
 export function GET() {
   const marks = positions.map(([id,name,x,y,w,h,width]) =>
-    `<button type="button" disabled class="position" aria-label="${name}" data-index="${id-1}" data-label="${name}" style="left:${x}%;top:${y}%;width:${width}%;aspect-ratio:${w}/${h}">${id}</button>`
+    `<button type="button" disabled class="position" aria-label="${name}" data-index="${id-1}" data-label="${name}" style="left:${x}%;top:${y}%;width:${width * (id >= 6 ? 1.30 : id >= 4 ? 1.22 : 1)}%;aspect-ratio:${w}/${h}">${id}</button>`
   ).join('')
   return new Response(`<!doctype html>
 <html lang="fr">
@@ -14,7 +14,10 @@ export function GET() {
 <meta name="theme-color" content="#fdfdfd">
 <title>Le mannequin en direct · Caractère Agency</title>
 <style>
-${sponsorCSS}
+${sponsorCSS.replace(/(\.fizz\{[^}]*?;)(--logo:url\("[^"]+"\))\}/, "$1}figure{$2}")}
+.fizz::before{content:"";position:absolute;inset:0;background:var(--logo) 0 0/16.67% 18% repeat;opacity:.34;mask-image:linear-gradient(90deg,#000 0 18%,transparent 24% 76%,#000 82%);pointer-events:none}.fizz .splash-a,.fizz .splash-b{width:22%;opacity:.88}
+#schweppes-look-label{position:absolute;z-index:2;left:0;bottom:0;margin:0;padding:.3rem .5rem;background:#fff;color:#1b1b1b;font:750 clamp(.55rem,1.8cqw,.75rem)/1.1 system-ui,sans-serif;border-left:2px solid #f2be00;pointer-events:none}
+.position.schweppes-look,.position.schweppes-look:disabled{color:transparent;border-color:transparent}.position.schweppes-look .imagebox,.position.schweppes-look .initial{visibility:hidden}.position.schweppes-look::after{content:"";position:absolute;inset:2%;background:var(--logo) center/contain no-repeat;pointer-events:none}
 *{box-sizing:border-box}
 :root{color-scheme:light;--yellow:#ffcd07;--ink:#131416;--white:#fdfdfd;--u:min(1vw,.676vh);font-family:"Helvetica Neue",Arial,system-ui,sans-serif}
 html,body{margin:0;color:var(--ink);background:var(--white);overflow:hidden}
@@ -22,7 +25,7 @@ button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highli
 button{cursor:pointer;padding:0;border:0;background:none}
 :focus-visible{outline:3px solid #ea8b03;outline-offset:3px}
 [hidden]{display:none!important}
-body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:8.6% 61.4% 30%;grid-template-areas:"bar" "model" "live";overflow:hidden;background:var(--white);position:relative}
+body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:7.5% 70% 22.5%;grid-template-areas:"bar" "model" "live";overflow:hidden;background:var(--white);position:relative}
 .head{grid-area:bar;margin:auto;display:flex;align-items:center;justify-content:space-between;width:min(90vw,65vh);gap:1vw;z-index:3}
 .wordmark{display:flex;align-items:center;gap:calc(1.5 * var(--u));font-size:calc(5.45 * var(--u));font-weight:950;line-height:.9;letter-spacing:-.075em;margin:0}
 .wordmark small{font-size:.51em;letter-spacing:-.035em;border-left:1px solid #c8c8c8;padding-left:.56em;font-weight:650;line-height:1.4}
@@ -33,7 +36,7 @@ body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-te
 [data-status=sync] #state:before{background:#e59800}
 #time{padding:.38em .65em;background:#f1f1ef;border-radius:2em;line-height:1}
 .display{grid-area:model;display:grid;place-items:center;min-height:0;min-width:0;position:relative;isolation:isolate}
-.model{margin:0;position:relative;container-type:inline-size;width:min(99vw,40.3vh);width:min(99vw,40.3dvh);aspect-ratio:1025/1534}
+.model{margin:0;position:relative;container-type:inline-size;width:min(99vw,46.4vh);width:min(99vw,46.4dvh);aspect-ratio:1025/1534}
 .model>img{display:block;width:100%}
 .position{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:1;border-radius:.4cqw}
 .position:before{content:"";inset:-1.25cqw;position:absolute;border-radius:1.2cqw}
@@ -80,14 +83,14 @@ p{margin:0}
 .tv .participate .link{display:none}
 .tv #pause{visibility:hidden}
 @media(max-aspect-ratio: 1/2){
-  body #onair{grid-template-rows:9% 59% 32%}
-  .model{width:min(100vw,38.9vh);width:min(100vw,38.9dvh)}
+  body #onair{grid-template-rows:8% 66% 26%}
+  .model{width:min(100vw,44vh);width:min(100vw,44dvh)}
   .mini{font-size:min(4cqw,6.6cqh)}
 }
 @media(min-aspect-ratio: 4/5){
   body #onair{grid-template-columns:54% 46%;grid-template-rows:12% 88%;grid-template-areas:"bar live" "model live"}
   .head{width:89%}
-  .model{width:min(52vw,56vh);width:min(52vw,56dvh)}
+  .model{width:min(53vw,58.4vh);width:min(53vw,58.4dvh)}
   .wordmark{font-size:min(3.2vw,5.5vh)}
   .signal{font-size:min(1.92vw,3vh)}
   .deck{grid-template-rows:60% 25% 15%;padding:0 3.4vw;overflow:hidden}
@@ -119,6 +122,7 @@ p{margin:0}
       <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
       ${sponsorArt}
       ${marks}
+      <p id="schweppes-look-label" hidden>Habillage Schweppes</p>
     </figure>
   </div>
   <section class="deck" aria-label="Marques à l’écran">
@@ -245,7 +249,17 @@ p{margin:0}
     schedule();
   }
 
-  function draw(raw) {
+  const baselineMarks = ["9dc5c848-f20d-432c-bb17-e525f008eeab","c7adcfa0-7440-4c25-b0e6-539e67bdacfe","7d9f4f98-3824-4c58-b097-d36f48a7b33d","5ebb0f33-2e15-42ff-bb99-7f85d7d0f6ca","b18bbfc8-2140-4062-a453-bd474e6e632b","fcb4c767-539a-40bc-8cf4-26df611ac5eb","240d9be1-dfb0-44bd-a454-e48236c7f0bd","9baf2185-380b-4f91-ba27-4f623fb7463b","0453a42e-5e13-425d-8fd7-3dc09806b047"];
+  const isSchweppesLook = (i, live, visual) => i < 9 && live?.open === true &&
+    Number(live.now) < 1797786000000 && (!visual || visual.id === baselineMarks[i]);
+  function draw(raw, data) {
+    let takeoverCount = 0;
+    positions.forEach((button,i) => {
+      const takeover = isSchweppesLook(i,data,raw?.[i]);
+      button.classList.toggle("schweppes-look",takeover);
+      if (takeover) takeoverCount++;
+    });
+    q("#schweppes-look-label").hidden = takeoverCount === 0;
     const items = labels.map((_,i) => readEntry(raw?.[i],i));
     const key = JSON.stringify(items);
     if (version === key) return;
@@ -319,10 +333,12 @@ p{margin:0}
       const remain = stamp(data.end) - stamp(data.now);
       if (Number.isFinite(remain)) sync = {remain,at:performance.now()};
       open = Boolean(data.open); stale = false;
-      draw(data.visuals);
+      draw(data.visuals, data);
     } catch {
       stale = true;
       if (!list.length) title.textContent = 'Connexion en cours…';
+      positions.forEach(b=>b.classList.remove("schweppes-look"));
+      q("#schweppes-look-label").hidden = true;
     } finally {
       clearTimeout(limit); waiting = false; tick();
       timer = setTimeout(update, 4000);
