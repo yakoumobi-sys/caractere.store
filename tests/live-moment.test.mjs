@@ -1,0 +1,87 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {readFileSync} from "node:fs"
+import {createRequire} from "node:module"
+import vm from "node:vm"
+
+const req = createRequire(import.meta.url)
+const ts = req(process.env.LIVE_TEST_TYPESCRIPT || "typescript")
+const root = new URL("../app/live/", import.meta.url)
+const modules = new Map()
+function load(path) {
+  const key = path.href
+  if (modules.has(key)) return modules.get(key)
+  const file = readFileSync(path, "utf8")
+  const js = ts.transpileModule(file, {compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS},reportDiagnostics:true})
+  assert.deepEqual(js.diagnostics, [])
+  const exports = {}
+  vm.runInThisContext("(function(exports,require){" + js.outputText + "\n})")(exports, name=>load(new URL(name+".ts",path)))
+  modules.set(key,exports)
+  return exports
+}
+const support = load(new URL("live-moment.ts",root))
+const next = []
+const banner = {hidden:true, classList:{remove(){},add(){}},replaceChildren(...children){this.children=children}}
+const code = vm.runInNewContext(support.liveMomentScript + "\n;({liveClock,liveElapsed,liveAcceptance})",{
+  performance:{now:()=>100},document:{createElement:()=>({})},setTimeout(fn){return next.push(fn)}
+})
+const start = Date.parse("2026-12-19T17:00:00Z"), hour = 3600000
+
+test("elapsed starts at the real live start and exceeds 24 hours without rolling over",()=>{
+  const sync=code.liveClock({start,now:start+30*hour,end:null,finish:0})
+  assert.equal(code.liveElapsed(sync,start+30*hour+62000),"30:01:02")
+  assert.equal(code.liveElapsed(sync,start),"00:00:00")
+  assert.equal(code.liveElapsed(sync,start-1),null)
+  assert.equal(code.liveElapsed(code.liveClock({now:start,end:null}),start),null)
+})
+test("manual closure freezes elapsed time; old numbered deadline retains enforcement",()=>{
+  const stop = start+100*hour
+  assert.equal(code.liveElapsed(code.liveClock({start,now:stop,end:null,finish:stop}),stop+hour),"100:00:00")
+  assert.equal(code.liveElapsed(code.liveClock({start,now:stop,end:start+24*hour}),stop),"24:00:00")
+})
+test("fresh accepts animate once each in order, even if logos have not appeared yet",()=>{
+  const feed=code.liveAcceptance(banner)
+  const e=(id,zone,brand)=>({id,zone,brand,time:start+id.charCodeAt(0)})
+  const a=e("a",0,"Earlier"), b=e("b",9,"Fond ABC"), c=e("c",3,"Marque B")
+  feed({accepted:[a],visuals:{}})
+  assert.equal(banner.hidden,true)
+  feed({accepted:[c,b,a],visuals:{}})
+  assert.equal(banner.children[0].textContent,"Nouvelle marque acceptée · Fond animé")
+  assert.equal(banner.children[1].textContent,"Fond ABC")
+  feed({accepted:[c,b,a],visuals:{9:{id:"b"}}})
+  assert.equal(next.length,1)
+  next.shift()()
+  assert.equal(banner.children[1].textContent,"Marque B")
+  next.shift()()
+  assert.equal(banner.hidden,true)
+  feed({accepted:[e("d",4,"Visuel masqué"),c,b,a],visuals:{}})
+  assert.equal(banner.hidden,true)
+})
+test("legacy to new feed transition does not replay old accepts or react to rotating visuals",()=>{
+  const feed=code.liveAcceptance(banner)
+  const sale={zone:1,time:start+60000,brand:"A",price:500}
+  feed({recent:[sale],visuals:{1:{id:"previous"}}})
+  feed({recent:[sale],visuals:{1:{id:"different"}}})
+  feed({accepted:[{...sale,id:"published"}],recent:[sale]})
+  assert.equal(banner.hidden,true)
+  feed({accepted:[{...sale,id:"accept2",time:sale.time+1000,brand:"B"},{...sale,id:"published"}]})
+  assert.equal(banner.children[1].textContent,"B")
+  next.shift()()
+})
+test("public and OBS pages emit valid interactive scripts with elapsed timer and acceptance banner",async()=>{
+  for(const [route,path] of [["route.ts","/live"],["direct/route.ts","/live/direct?studio=1"]]){
+    const html=await (await load(new URL(route,root)).GET(new Request("https://www.caracteredz.com"+path))).text()
+    assert.match(html,/Temps écoulé depuis le début du live/)
+    assert.match(html,/class="live-moment" role="status"/)
+    assert.match(html,/\.live-moment\.show\{animation:/)
+    assert.match(html,/prefers-reduced-motion/)
+    assert.equal((html.match(/function liveAcceptance\(/g)||[]).length,1)
+    const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g),match=>match[1])
+    assert.ok(scripts.length)
+    for(const js of scripts) assert.doesNotThrow(()=>new vm.Script(js))
+    if(path==="/live"){
+      assert.match(html,/reader\.readAsDataURL\(valid\)/)
+      assert.match(html,/Enchérir sur le fond/)
+    }
+  }
+})

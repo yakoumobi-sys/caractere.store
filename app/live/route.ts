@@ -1,6 +1,7 @@
 import { positions, mannequinImage, sponsorCSS, sponsorArt, paintScript } from './artwork'
 import { auctionCSS } from './styles'
 import { bookingScript } from './auction'
+import { liveMomentCSS, liveMomentMarkup } from './live-moment'
 
 const bookingUpstream = 'https://moka-a-louer.mokka266.chatgpt.site'
 const json = (data: unknown, status: number) => Response.json(data, { status, headers: { 'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff' } })
@@ -86,7 +87,7 @@ export async function GET(request: Request) {
 <meta name="theme-color" content="#ffffff">
 <title>Ton logo en direct · Enchères Caractère Agency</title>
 <meta name="description" content="Choisis le fond animé ou une des 9 cases sur la tenue. Ajoute ton logo et enchéris pour le voir en direct pendant au moins 60 secondes.">
-<style>${sponsorCSS}${auctionCSS}</style>
+<style>${sponsorCSS}${auctionCSS}${liveMomentCSS}</style>
 </head>
 <body>
 <header class="mast">
@@ -106,12 +107,13 @@ export async function GET(request: Request) {
   <section class="viewer" aria-label="Le mannequin en direct">
     <div class="scene" id="set">
       ${sponsorArt}
+      ${liveMomentMarkup}
       <figure class="cast" id="mannequin">
         <img src="${mannequinImage}" alt="Mannequin en tenue noire avec neuf emplacements publicitaires" width="1025" height="1534">
         ${marks}
       </figure>
       <button class="backdrop-hit" type="button" data-zone="9" data-name="Fond animé" data-dim="Logo animé de chaque côté du mannequin" aria-label="Fond animé" disabled></button>
-      <div class="ticker"><span id="signal">Live</span><span class="clock"><span class="sr">Temps restant</span><time id="official-clock">—</time></span></div>
+      <div class="ticker"><span id="signal">Live</span><span class="clock"><span class="sr">Temps écoulé depuis le début du live</span><time id="official-clock">—</time></span></div>
       <button type="button" id="motion" aria-label="Mettre l’animation en pause" aria-pressed="false">
         ${icon('M9 6v12M15 6v12',20)}${icon('M7 5l11 7-11 7V5Z',20)}
       </button>
@@ -143,7 +145,7 @@ export async function GET(request: Request) {
     <ol class="steps">
       <li><strong>Choisis ton emplacement</strong><p>La case 10 habille tout le fond. Les cases 1 à 9 sont sur la tenue. Le prix affiché est celui de ta prochaine enchère. Il augmente à chaque réservation. Tu peux enchérir même sur une case occupée.</p></li>
       <li><strong>Ajoute ton logo ou écris ta marque</strong><p>Vérifie l’aperçu et le montant, puis confirme. Ton logo ou ton texte sera public.</p></li>
-      <li><strong>Suis ton passage en direct</strong><p>Une fois validée, ton enchère réserve au moins 60 secondes à l’écran, même si une autre marque enchérit. S’il y a une file, ta minute commence à ton tour. Le chrono indique le temps restant pour enchérir.</p></li>
+      <li><strong>Suis ton passage en direct</strong><p>Une fois validée, ton enchère réserve au moins 60 secondes à l’écran, même si une autre marque enchérit. S’il y a une file, ta minute commence à ton tour. Le chrono indique depuis combien de temps le live a commencé.</p></li>
     </ol>
     <h3>Quand payer ?</h3>
     <dl class="fees">
