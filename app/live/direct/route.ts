@@ -1,4 +1,4 @@
-import { positions, mannequinImage, sponsorCSS, sponsorArt } from '../artwork'
+import { positions, mannequinImage, sponsorCSS, sponsorArt, paintScript } from '../artwork'
 
 // Independent of the reservation form, including when used as a TikTok link source.
 export function GET() {
@@ -14,8 +14,7 @@ export function GET() {
 <meta name="theme-color" content="#fdfdfd">
 <title>Le mannequin en direct · Caractère Agency</title>
 <style>
-${sponsorCSS.replace(/(\.fizz\{[^}]*?;)(--logo:url\("[^"]+"\))\}/, "$1}body{$2}")}
-.fizz::before{content:"";position:absolute;inset:0;background:var(--logo) 0 0/16.67% 18% repeat;opacity:.34;mask-image:linear-gradient(90deg,#000 0 18%,transparent 24% 76%,#000 82%);pointer-events:none}.fizz .splash-a,.fizz .splash-b{width:22%;opacity:.88}
+${sponsorCSS}
 #schweppes-look-label{position:absolute;z-index:2;left:0;bottom:0;margin:0;padding:.3rem .5rem;background:#fff;color:#1b1b1b;font:750 clamp(.55rem,1.8cqw,.75rem)/1.1 system-ui,sans-serif;border-left:2px solid #f2be00;pointer-events:none}
 .position.schweppes-look,.position.schweppes-look:disabled{color:transparent;border-color:transparent}.position.schweppes-look .imagebox,.position.schweppes-look .initial{visibility:hidden}.position.schweppes-look::after{content:"";position:absolute;inset:2%;background:var(--logo) center/contain no-repeat;pointer-events:none}
 *{box-sizing:border-box}
@@ -35,9 +34,7 @@ body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-te
 [data-status=active] #state:before{background:#ee2d39;box-shadow:0 0 0 .22em #ef272213}
 [data-status=sync] #state:before{background:#e59800}
 #time{padding:.38em .65em;background:#f1f1ef;border-radius:2em;line-height:1}
-.display{grid-area:model;display:grid;place-items:center;min-height:0;min-width:0;position:relative;isolation:isolate}
-.model{margin:0;position:relative;container-type:inline-size;width:min(99vw,46.4vh);width:min(99vw,46.4dvh);aspect-ratio:1025/1534}
-.model>img{display:block;width:100%}
+.display{grid-area:model;min-height:0;min-width:0}
 .position{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:1;border-radius:.4cqw}
 .position:before{content:"";inset:-1.25cqw;position:absolute;border-radius:1.2cqw}
 .position[aria-pressed=true]:before{background:linear-gradient(var(--yellow) 0 0) top left,linear-gradient(var(--yellow) 0 0) top left,linear-gradient(var(--yellow) 0 0) bottom right,linear-gradient(var(--yellow) 0 0) bottom right;background-size:2cqw .48cqw,.48cqw 2cqw,2cqw .48cqw,.48cqw 2cqw;background-repeat:no-repeat;border-radius:0}
@@ -84,13 +81,11 @@ p{margin:0}
 .tv #pause{visibility:hidden}
 @media(max-aspect-ratio: 1/2){
   body #onair{grid-template-rows:8% 66% 26%}
-  .model{width:min(100vw,44vh);width:min(100vw,44dvh)}
   .mini{font-size:min(4cqw,6.6cqh)}
 }
 @media(min-aspect-ratio: 4/5){
   body #onair{grid-template-columns:54% 46%;grid-template-rows:12% 88%;grid-template-areas:"bar live" "model live"}
   .head{width:89%}
-  .model{width:min(53vw,58.4vh);width:min(53vw,58.4dvh)}
   .wordmark{font-size:min(3.2vw,5.5vh)}
   .signal{font-size:min(1.92vw,3vh)}
   .deck{grid-template-rows:60% 25% 15%;padding:0 3.4vw;overflow:hidden}
@@ -110,11 +105,20 @@ p{margin:0}
   .feature.swap .hero-logo,.feature.swap .info,.position .imagebox,.track.play{animation:none}
 }
 .imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}.mini:has(.schweppes-brand){background:#fff}
-[data-featured="bifa"]{--featured-logo:url("/live-brand-bifa.jpg")}
-[data-featured="condor"]{--featured-logo:url("/live-brand-condor.jpg")}
-[data-featured="yassir-market"]{--featured-logo:url("/live-brand-yassir-market.jpg")}
 .position.schweppes-look[data-featured]::after{inset:0;background:var(--featured-logo) center/contain no-repeat}
 .imagebox[data-featured]{background:#fff var(--featured-logo) center/contain no-repeat}
+#schweppes-look-label{background:#161512aa;color:white;bottom:1.3%;left:1.5%;border:0;padding:.36em .65em;border-radius:.45em;font-size:min(2.2cqw,1.7cqh)}
+.model{height:min(96%,153cqw);bottom:2.8%}
+.position{box-shadow:none;box-sizing:border-box}
+.position.schweppes-look:not([data-featured]):after{inset:-10%}
+.position.schweppes-look[data-index="0"]:after{inset:-48%}
+.position[data-index="0"]{top:4.6%!important}
+.position.schweppes-look[data-index="2"]:after{inset:2%}
+.position[data-index="0"] .imagebox{inset:-22%}
+.position .imagebox.dark{background:#161616}
+.position .imagebox .initial{font-size:2.25cqw}
+.position .imagebox:has(.initial){inset:-20%}
+@media(min-aspect-ratio:4/5){.deck{background:#14141a}}
 </style>
 </head>
 <body>
@@ -123,13 +127,13 @@ p{margin:0}
     <h1 class="wordmark">Caractère<small>Agency</small></h1>
     <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps restant" hidden></time></div>
   </header>
-  <div class="display">
-    <figure class="model" aria-label="Mannequin et marques du live, fond animé Schweppes">
+  <div class="display scene">
+    ${sponsorArt}
+    <figure class="model cast" aria-label="Mannequin et marques du live">
       <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
-      ${sponsorArt}
       ${marks}
-      <p id="schweppes-look-label" hidden>Habillage du live</p>
     </figure>
+    <p id="schweppes-look-label" hidden>Habillage du live</p>
   </div>
   <section class="deck" aria-label="Marques à l’écran">
     <div class="track" aria-hidden="true"></div>
@@ -147,6 +151,7 @@ p{margin:0}
 <script>
 (() => {
   'use strict';
+  ${paintScript}
   const q = (s) => document.querySelector(s);
   const stage = q('#onair'), state = q('#state'), clock = q('#time');
   const bar = q('.track'), feature = q('.feature'), hero = q('.hero-logo');
@@ -156,8 +161,8 @@ p{margin:0}
   const tv = new URLSearchParams(location.search).get('studio') === '1';
   stage.classList.toggle('tv', tv);
   let list = [], active = -1, paused = !tv && reduce.matches, next, sync, timer;
-  let version, waiting = false, stale = false, open = false;
-  const labels = positions.map(b => b.dataset.label).concat('Arrière-plan');
+  let version, waiting = false, stale = false, open = false, onHold = false;
+  const labels = positions.map(b => b.dataset.label).concat('Fond animé');
   const cache = new Map();
 
   function readEntry(raw, index) {
@@ -258,15 +263,6 @@ p{margin:0}
     schedule();
   }
 
-  const featuredZones = { 1: {key:"bifa", name:"Bifa"}, 5: {key:"condor", name:"Condor"}, 6: {key:"yassir-market", name:"Yassir Market"} };
-  const baselineMarks = ["9dc5c848-f20d-432c-bb17-e525f008eeab","c7adcfa0-7440-4c25-b0e6-539e67bdacfe","7d9f4f98-3824-4c58-b097-d36f48a7b33d","5ebb0f33-2e15-42ff-bb99-7f85d7d0f6ca","b18bbfc8-2140-4062-a453-bd474e6e632b","fcb4c767-539a-40bc-8cf4-26df611ac5eb","240d9be1-dfb0-44bd-a454-e48236c7f0bd","9baf2185-380b-4f91-ba27-4f623fb7463b","0453a42e-5e13-425d-8fd7-3dc09806b047"];
-  const isSchweppesLook = (i, live, visual) => {
-    const now = Number(live?.now);
-    if (i >= 9 || !live?.open || !Number.isFinite(now) || now >= 1797786000000) return false;
-    if (!visual || visual.id === baselineMarks[i]) return true;
-    const guaranteedUntil = live.spots?.[i]?.lockedUntil;
-    return Number.isFinite(guaranteedUntil) && guaranteedUntil > 0 && now >= guaranteedUntil + 2000;
-  };
   function draw(raw, data) {
     let takeoverCount = 0;
     positions.forEach((button,i) => {
@@ -276,10 +272,12 @@ p{margin:0}
       else delete button.dataset.featured;
       if (takeover) takeoverCount++;
     });
-    q("#schweppes-look-label").hidden = takeoverCount === 0;
+    q("#schweppes-look-label").hidden = takeoverCount === 0 && !!raw?.[9];
     const items = labels.map((label,i) => isSchweppesLook(i,data,raw?.[i])
       ? {index:i,label,text:featuredZones[i]?.name || 'Schweppes',src:'',sponsor:true,featured:featuredZones[i]?.key,tag:'Case '+String(i+1).padStart(2,'0'),key:featuredZones[i]?.key || 'schweppes-look'}
       : readEntry(raw?.[i],i));
+    const backdrop = items[9];
+    paintSet(q('.display'), backdrop?.src || '', backdrop?.text || '');
     const key = JSON.stringify(items);
     if (version === key) return;
     version = key;
@@ -293,7 +291,7 @@ p{margin:0}
       b.dataset.key = item?.key || '-';
       b.disabled = !item;
       b.setAttribute('aria-label',labels[i] + (item ? ' · ' + (item.text || item.tag) : ' · libre'));
-      if (!item) { b.textContent = String(i+1); return; }
+      if (!item) { b.onclick = null; b.textContent = String(i+1); return; }
       picture(item,b,'mark');
       b.onclick = () => select(item);
     });
@@ -311,14 +309,15 @@ p{margin:0}
     if (!list.length) {
       clearTimeout(next); active = -1; bar.classList.remove('play');
       positions.forEach(b=>b.setAttribute('aria-pressed','false'));
-      hero.textContent = '9'; caption.textContent = 'Caractère Agency';
+      hero.textContent = '10'; caption.textContent = 'Caractère Agency';
       title.textContent = 'La première place est libre';
       return;
     }
-    select((!paused && changed) || current || list[0]);
+    select((!paused && backdrop && !old.some(e => e.index === 9 && e.key === backdrop.key) && backdrop) || (!paused && changed) || current || list[0]);
   }
   function togglePause(flag) {
     paused = flag;
+    stage.classList.toggle('freeze',flag);
     pause.setAttribute('aria-pressed',String(flag));
     pause.setAttribute('aria-label',flag?'Reprendre le défilement':'Suspendre le défilement');
     schedule();
@@ -331,12 +330,12 @@ p{margin:0}
     clock.hidden = seconds === null;
     if (seconds !== null) clock.textContent = [Math.floor(seconds/3600), Math.floor(seconds/60)%60,seconds%60].map(t=>String(t).padStart(2,'0')).join(':');
     const done = seconds === 0;
-    const status = stale ? 'sync' : done ? 'end' : open ? 'active' : 'off';
+    const status = stale ? 'sync' : done ? 'end' : onHold ? 'hold' : open ? 'active' : 'off';
     if (status === stage.dataset.status) return;
     stage.dataset.status = status;
-    state.textContent = stale ? 'Reconnexion' : done ? 'Terminé' : open ? 'En direct' : 'En attente';
-    q('.link').textContent = open && !done && !stale ? 'Prendre une place' : 'Voir les enchères';
-    q('.web').textContent = done ? 'Caractère Agency' : 'Ton logo ici ? Lien en bio';
+    state.textContent = stale ? 'Reconnexion' : done ? 'Terminé' : onHold ? 'En pause' : open ? 'En direct' : 'En attente';
+    q('.link').textContent = open && !done && !stale ? 'Enchérir sur une case' : 'Voir les enchères';
+    q('.web').textContent = done ? 'Caractère Agency' : 'Ton logo ici ? caracteredz.com/live';
   }
   async function update() {
     if (waiting || document.hidden) return;
@@ -349,9 +348,9 @@ p{margin:0}
       const data = await res.json();
       if (!Array.isArray(data?.spots) || data.spots.length < 9 || !data.visuals || typeof data.visuals !== 'object') throw Error();
       const stamp = t => typeof t === 'number' ? t : Date.parse(t);
-      const remain = stamp(data.end) - stamp(data.now);
-      if (Number.isFinite(remain)) sync = {remain,at:performance.now()};
-      open = Boolean(data.open); stale = false;
+      const remain = data.finish ? 0 : stamp(data.end) > 0 ? stamp(data.end) - stamp(data.now) : NaN;
+      sync = Number.isFinite(remain) ? {remain,at:performance.now()} : null;
+      onHold = data.mode === 'paused'; open = Boolean(data.open); stale = false;
       draw(data.visuals, data);
     } catch {
       stale = true;
