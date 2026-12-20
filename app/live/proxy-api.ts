@@ -27,10 +27,10 @@ export async function forward(request: Request, native = false) {
     let form
     try { form = await request.formData() } catch { return json({error:'Formulaire illisible.'},400) }
     const action=form.get('action')
-    if(action!=='reserve'&&action!=='proofSent'&&action!=='join'&&action!=='leave'&&(!native||action!=='proof')) return json({error:'Action indisponible.'},403)
+    if(action!=='reserve'&&action!=='proofSent'&&action!=='join'&&action!=='leave'&&(!native||(action!=='proof'&&action!=='brandNote'))) return json({error:'Action indisponible.'},403)
     const safe = new FormData()
     safe.set('action',action)
-    for(const k of (action==='reserve'?['zone','price','minutes','due','tariffRevision','name','email','phone','logo','text','website']:action==='proofSent'?['zone','id']:action==='proof'?['zone','id','proof']:['zone'])) {
+    for(const k of (action==='reserve'?['zone','price','minutes','due','tariffRevision','name','email','phone','logo','text','website']:action==='proofSent'?['zone','id']:action==='proof'?['zone','id','proof']:action==='brandNote'?['zone','id','comment','website']:['zone'])) {
       const v=form.get(k); if(v!==null) safe.set(k,v)
     }
     const encoded = new Response(safe)
