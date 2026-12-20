@@ -161,18 +161,12 @@ export const bookingScript = String.raw`
     } catch { return ""; }
   }
   function artwork(box, mark, i, small=false) {
-    const {src,words,look} = mark;
+    const {src,words} = mark;
     const key = JSON.stringify(mark);
     if (box.dataset.key === key) return;
     box.dataset.key = key;
-    box.className = small ? "mini-logo" : "visual" + (src || words || look ? " displayed" : "");
+    box.className = small ? "mini-logo" : "visual" + (src || words ? " displayed" : "");
     box.replaceChildren();
-    delete box.dataset.featured;
-    if (look) {
-      if (look==="schweppes") box.classList.add(look);
-      else box.dataset.featured = look;
-      return;
-    }
     const fallback = () => {
       if (box.dataset.key !== key) return;
       box.dir = "auto";
@@ -204,16 +198,14 @@ export const bookingScript = String.raw`
       !model.open ? "Les enchères sont fermées pour le moment." :
       paused ? "Diffusion en pause. Les passages reprendront avec le live." : "";
     counter.textContent = !offline && Number.isSafeInteger(model?.visitors) ? formats.format(model.visitors) : "—";
-    let styling = false;
     const rates = [];
     for (const [i,spot] of spots.entries()) {
       const q = model?.spots?.[i], visual = model?.visuals?.[i];
       const own = orderFor(i);
-      const styled = isSchweppesLook(i,model,visual);
-      const featured = styled ? featuredZones[i] : null;
-      const words = styled ? featured?.name || "Schweppes" : safeName(visual?.text);
-      const src = styled ? null : visualUrl(visual?.src,i);
-      const mark = {src,words,look:styled ? featured?.key || "schweppes" : ""};
+      // The server owns placements. End of protection only permits the next bid.
+      const words = safeName(visual?.text);
+      const src = visualUrl(visual?.src,i);
+      const mark = {src,words};
       const available = active && q;
       const disabled = !available && !own.length;
       const price = available ? money(q.price) : "—";
@@ -231,7 +223,6 @@ export const bookingScript = String.raw`
         tag.textContent = price; tag.hidden = !available || Boolean(own.length);
         continue;
       }
-      styling ||= styled;
       const row = rows[i];
       row.disabled = disabled;
       row.setAttribute("aria-label",label);
@@ -244,7 +235,6 @@ export const bookingScript = String.raw`
       artwork(row.querySelector(".mini-logo"),mark,i,true);
       if (available && !q.blocked && (model.transfers || q.price < minimumPay)) rates.push(q.price);
     }
-    $("#schweppes-look-label").hidden = !styling;
     $("#jump-cases").hidden = !rates.length;
     $("#jump-cases").textContent = rates.length ? "Tenue dès "+money(Math.min(...rates)) : "";
     $("#starting-price").textContent = rates.length ? "Dès "+money(Math.min(...rates)) : "";

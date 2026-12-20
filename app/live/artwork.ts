@@ -90,16 +90,6 @@ export const sponsorCSS = `
 // Set the decor from the artwork once, keeping motion continuous across four-second polls.
 export const paintScript = String.raw`
 // The two screens use identical live artwork and placement windows.
-  const featuredZones = { 1: {key:"bifa", name:"Bifa"}, 5: {key:"condor", name:"Condor"}, 6: {key:"yassir-market", name:"Yassir Market"} };
-  const baselineMarks = ["9dc5c848-f20d-432c-bb17-e525f008eeab","c7adcfa0-7440-4c25-b0e6-539e67bdacfe","7d9f4f98-3824-4c58-b097-d36f48a7b33d","5ebb0f33-2e15-42ff-bb99-7f85d7d0f6ca","b18bbfc8-2140-4062-a453-bd474e6e632b","fcb4c767-539a-40bc-8cf4-26df611ac5eb","240d9be1-dfb0-44bd-a454-e48236c7f0bd","9baf2185-380b-4f91-ba27-4f623fb7463b","0453a42e-5e13-425d-8fd7-3dc09806b047"];
-  const isSchweppesLook = (i, live, visual) => {
-    const now = Number(live?.now);
-    if (i >= 9 || !live?.open || !Number.isFinite(now) || now >= 1797786000000) return false;
-    if (!visual || visual.id === baselineMarks[i]) return true;
-    const guaranteedUntil = live.spots?.[i]?.lockedUntil;
-    return Number.isFinite(guaranteedUntil) && guaranteedUntil > 0 && now >= guaranteedUntil + 2000;
-  };
-
 function paintSet(scene, src, text) {
   const set = scene.querySelector('.billboard');
   const key = JSON.stringify([src,text]);

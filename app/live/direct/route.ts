@@ -18,8 +18,6 @@ export function GET() {
 <style>
 ${sponsorCSS}
 ${liveMomentCSS}
-#schweppes-look-label{position:absolute;z-index:2;left:0;bottom:0;margin:0;padding:.3rem .5rem;background:#fff;color:#1b1b1b;font:750 clamp(.55rem,1.8cqw,.75rem)/1.1 system-ui,sans-serif;border-left:2px solid #f2be00;pointer-events:none}
-.position.schweppes-look,.position.schweppes-look:disabled{color:transparent;border-color:transparent}.position.schweppes-look .imagebox,.position.schweppes-look .initial{visibility:hidden}.position.schweppes-look::after{content:"";position:absolute;inset:2%;background:var(--logo) center/contain no-repeat;pointer-events:none}
 *{box-sizing:border-box}
 :root{color-scheme:light;--yellow:#ffcd07;--ink:#131416;--white:#fdfdfd;--u:min(1vw,.676vh);font-family:"Helvetica Neue",Arial,system-ui,sans-serif}
 html,body{margin:0;color:var(--ink);background:var(--white);overflow:hidden}
@@ -74,18 +72,11 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){
   .feature.swap .hero-logo,.feature.swap .info,.position .imagebox,.track.play{animation:none}
 }
-.imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}
-.position.schweppes-look[data-featured]::after{inset:0;background:var(--featured-logo) center/contain no-repeat}
-.imagebox[data-featured]{background:#fff var(--featured-logo) center/contain no-repeat}
-#schweppes-look-label{background:#161512aa;color:white;bottom:1.3%;left:1.5%;border:0;padding:.36em .65em;border-radius:.45em;font-size:min(2.2cqw,1.7cqh)}
 /* Show the top 82% of the photo. Scale the nine placements along with it. */
 .model{top:0;bottom:auto;height:min(122%,228cqw)}
 .display .plinth,.display .floor{display:none}
 .position{box-shadow:none;box-sizing:border-box}
-.position.schweppes-look:not([data-featured]):after{inset:-10%}
-.position.schweppes-look[data-index="0"]:after{inset:-48%}
 .position[data-index="0"]{top:4.6%!important}
-.position.schweppes-look[data-index="2"]:after{inset:2%}
 .position[data-index="0"] .imagebox{inset:-22%}
 .position .imagebox.dark{background:#161616}
 .position .imagebox .initial{font-size:2.25cqw}
@@ -115,7 +106,6 @@ p{margin:0}
       <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
       ${marks}
     </figure>
-    <p id="schweppes-look-label" hidden>Habillage du live</p>
   </div>
 </div>
 <script>
@@ -175,8 +165,7 @@ p{margin:0}
 
   function picture(entry, parent, mode) {
     const box = document.createElement('span');
-    box.className = entry.sponsor && !entry.featured ? 'imagebox schweppes-brand' : 'imagebox';
-    if (entry.featured) box.dataset.featured = entry.featured;
+    box.className = 'imagebox';
     const plate = mode === 'mark' ? box : parent;
     plate.classList.remove('light','dark');
     function fallback() {
@@ -186,9 +175,7 @@ p{margin:0}
         (Array.from(entry.text)[0] || String(entry.index+1)).toUpperCase();
       box.replaceChildren(t);
     }
-    if (entry.sponsor) {
-      box.setAttribute('aria-hidden','true');
-    } else if (entry.src) {
+    if (entry.src) {
       const img = new Image();
       img.alt = ''; img.decoding = 'async';
       img.onload = () => {
@@ -237,19 +224,9 @@ p{margin:0}
     schedule();
   }
 
-  function draw(raw, data) {
-    let takeoverCount = 0;
-    positions.forEach((button,i) => {
-      const takeover = isSchweppesLook(i,data,raw?.[i]);
-      button.classList.toggle("schweppes-look",takeover);
-      if (takeover && featuredZones[i]) button.dataset.featured = featuredZones[i].key;
-      else delete button.dataset.featured;
-      if (takeover) takeoverCount++;
-    });
-    q("#schweppes-look-label").hidden = takeoverCount === 0 && !!raw?.[9];
-    const items = labels.map((label,i) => isSchweppesLook(i,data,raw?.[i])
-      ? {index:i,label,text:featuredZones[i]?.name || 'Schweppes',src:'',sponsor:true,featured:featuredZones[i]?.key,tag:'Case '+String(i+1).padStart(2,'0'),key:featuredZones[i]?.key || 'schweppes-look'}
-      : readEntry(raw?.[i],i));
+  function draw(raw) {
+    // Stay on the current booking until the server assigns its replacement.
+    const items = labels.map((_,i) => readEntry(raw?.[i],i));
     const backdrop = items[9];
     paintSet(q('.display'), backdrop?.src || '', backdrop?.text || '');
     const key = JSON.stringify(items);
@@ -322,7 +299,7 @@ p{margin:0}
       if (!Array.isArray(data?.spots) || data.spots.length < 9 || !data.visuals || typeof data.visuals !== 'object') throw Error();
       sync = liveClock(data);
       onHold = data.mode === 'paused'; open = Boolean(data.open); stale = false;
-      draw(data.visuals, data);
+      draw(data.visuals);
       announceAccepted(data);
     } catch {
       stale = true;

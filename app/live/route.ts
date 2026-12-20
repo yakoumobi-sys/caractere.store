@@ -121,7 +121,6 @@ export async function GET(request: Request) {
     </div>
     <div class="credits">
       <span>${eye}<strong id="site-visitors">—</strong> visiteurs du site</span>
-      <span id="schweppes-look-label" hidden>Habillage du live</span>
       <a href="#cases" id="jump-cases" hidden></a>
     </div>
   </section>
