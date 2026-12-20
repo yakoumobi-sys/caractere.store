@@ -24,7 +24,7 @@ button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highli
 button{cursor:pointer;padding:0;border:0;background:none}
 :focus-visible{outline:3px solid #ea8b03;outline-offset:3px}
 [hidden]{display:none!important}
-body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:7.5% 70% 22.5%;grid-template-areas:"bar" "model" "live";overflow:hidden;background:var(--white);position:relative}
+body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:7.5% 22.5% 70%;grid-template-areas:"bar" "live" "model";overflow:hidden;background:var(--white);position:relative}
 .head{grid-area:bar;margin:auto;display:flex;align-items:center;justify-content:space-between;width:min(90vw,65vh);gap:1vw;z-index:3}
 .wordmark{display:flex;align-items:center;gap:calc(1.5 * var(--u));font-size:calc(5.45 * var(--u));font-weight:950;line-height:.9;letter-spacing:-.075em;margin:0}
 .wordmark small{font-size:.51em;letter-spacing:-.035em;border-left:1px solid #c8c8c8;padding-left:.56em;font-weight:650;line-height:1.4}
@@ -71,7 +71,6 @@ p{margin:0}
 .mini:hover,.mini:focus-visible{opacity:1;transform:translateY(-.8cqh)}
 .mini .imagebox{position:absolute;inset:8%}
 .participate{display:flex;justify-content:center;align-items:center;gap:1.5cqh;color:var(--ink);background:var(--yellow);text-decoration:none;font-weight:850;font-size:min(4.2cqw,7.1cqh);letter-spacing:-.03em;border-top:1px solid #ffffff12}
-.participate{padding-bottom:min(env(safe-area-inset-bottom,0px),2.2dvh)}
 .participate:focus-visible{outline-offset:-4px;outline-color:white}
 .participate svg{height:1.13em;width:1.13em}
 .participate:hover{background:#ffdb4b}
@@ -80,7 +79,7 @@ p{margin:0}
 .tv .participate .link{display:none}
 .tv #pause{visibility:hidden}
 @media(max-aspect-ratio: 1/2){
-  body #onair{grid-template-rows:8% 66% 26%}
+  body #onair{grid-template-rows:8% 26% 66%}
   .mini{font-size:min(4cqw,6.6cqh)}
 }
 @media(min-aspect-ratio: 4/5){
@@ -88,16 +87,16 @@ p{margin:0}
   .head{width:89%}
   .wordmark{font-size:min(3.2vw,5.5vh)}
   .signal{font-size:min(1.92vw,3vh)}
-  .deck{grid-template-rows:60% 25% 15%;padding:0 3.4vw;overflow:hidden}
+  .deck{grid-template-rows:28% 57% 15%;padding:0 3.4vw;overflow:hidden}
   .deck:before,.track{height:.7cqh}
-  .feature{display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;width:100%;gap:4cqh;padding-top:6cqh}
+  .feature{display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;width:100%;gap:4cqh}
   .hero-logo{width:100%;height:min(44cqw,29cqh);border-radius:min(3cqw,2cqh);padding:3cqh}
   .info{max-width:100%;padding-right:14cqw}
   .name{font-size:min(9cqw,6.4cqh)}
   .name.long{font-size:min(6.7cqw,4.5cqh)}
   .ident{font-size:min(4cqw,2.5cqh)}
   #pause{position:absolute;right:0;bottom:6cqh;width:10cqw;height:10cqw}
-  #choices{align-content:center;justify-content:start;flex-wrap:wrap;width:100%;gap:min(2cqh,3.5cqw)}
+  #choices{grid-row:1;align-content:center;justify-content:start;flex-wrap:wrap;width:100%;gap:min(2cqh,3.5cqw)}
   .mini{width:min(16cqw,9cqh);font-size:4cqw;border-radius:15%}
   .participate{align-self:center;justify-self:stretch;font-size:min(4.4cqw,3cqh);height:8cqh;border-radius:6cqh}
 }
@@ -108,7 +107,9 @@ p{margin:0}
 .position.schweppes-look[data-featured]::after{inset:0;background:var(--featured-logo) center/contain no-repeat}
 .imagebox[data-featured]{background:#fff var(--featured-logo) center/contain no-repeat}
 #schweppes-look-label{background:#161512aa;color:white;bottom:1.3%;left:1.5%;border:0;padding:.36em .65em;border-radius:.45em;font-size:min(2.2cqw,1.7cqh)}
-.model{height:min(96%,153cqw);bottom:2.8%}
+/* Show the top 82% of the photo. Scale the nine placements along with it. */
+.model{top:0;bottom:auto;height:min(122%,228cqw)}
+.display .plinth,.display .floor{display:none}
 .position{box-shadow:none;box-sizing:border-box}
 .position.schweppes-look:not([data-featured]):after{inset:-10%}
 .position.schweppes-look[data-index="0"]:after{inset:-48%}
@@ -127,14 +128,6 @@ p{margin:0}
     <h1 class="wordmark">Caractère<small>Agency</small></h1>
     <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps restant" hidden></time></div>
   </header>
-  <div class="display scene">
-    ${sponsorArt}
-    <figure class="model cast" aria-label="Mannequin et marques du live">
-      <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
-      ${marks}
-    </figure>
-    <p id="schweppes-look-label" hidden>Habillage du live</p>
-  </div>
   <section class="deck" aria-label="Marques à l’écran">
     <div class="track" aria-hidden="true"></div>
     <div class="feature">
@@ -147,6 +140,14 @@ p{margin:0}
     <div id="choices" role="group" aria-label="Choisir une marque à mettre en avant"></div>
     <a class="participate" href="/live#arene"><span class="link">Voir les enchères</span><span class="web">Ton logo ici ? Lien en bio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </section>
+  <div class="display scene">
+    ${sponsorArt}
+    <figure class="model cast" aria-label="Mannequin et marques du live">
+      <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
+      ${marks}
+    </figure>
+    <p id="schweppes-look-label" hidden>Habillage du live</p>
+  </div>
 </div>
 <script>
 (() => {
