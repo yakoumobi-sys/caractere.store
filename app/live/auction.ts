@@ -285,8 +285,9 @@ export const bookingScript = String.raw`
       }
     }
   }
+  let previewGeneration = 0;
   function dropPreview() {
-    if(previewUrl) URL.revokeObjectURL(previewUrl);
+    previewGeneration++;
     previewUrl="";
   }
   function choose(i) {
@@ -565,21 +566,36 @@ export const bookingScript = String.raw`
       remove.hidden=!valid;
       fileReady=!valid;
       if(valid){
-        const src=previewUrl=URL.createObjectURL(valid);
-        const image=el("img");
-        image.alt="";
-        image.onload=()=>{
-          if(previewUrl!==src)return;
-          fileReady=true;
-          sample.style.background=logoTone(image)==="dark"?"#15151e":"";
-          drawPreview();updateQuote();
-        };
-        image.onerror=()=>{
-          if(previewUrl!==src)return;
+        const token = previewGeneration;
+        const current = () => token === previewGeneration && form.isConnected;
+        const badImage = () => {
+          if (!current()) return;
           logo.value="";changeFile();inform("Le logo est illisible. Choisis une autre image.");
         };
-        sample.append(image);
-        image.src=src;
+        // The production policy permits local data previews but disallows blob: images.
+        // Keep the original File in the input for the validated multipart upload.
+        sample.style.background="";
+        drawPreview();
+        const reader = new FileReader();
+        reader.onerror = badImage;
+        reader.onload = () => {
+          if (!current()) return;
+          const src = reader.result;
+          if (typeof src !== "string" || !src.startsWith("data:"+valid.type+";base64,")) return badImage();
+          const image=el("img");
+          image.alt="";
+          image.onerror=badImage;
+          image.onload=()=>{
+            if (!current()) return;
+            previewUrl=src;
+            fileReady=true;
+            sample.style.background=logoTone(image)==="dark"?"#15151e":"";
+            drawPreview();updateQuote();
+          };
+          sample.append(image);
+          image.src=src;
+        };
+        try { reader.readAsDataURL(valid); } catch { badImage(); }
       } else {
         sample.style.background="";
         sample.append($("#upload-icon").content.cloneNode(true));drawPreview();
