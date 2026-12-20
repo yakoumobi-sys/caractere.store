@@ -8,7 +8,7 @@ export function GET(request: Request) {
   // Studio sources retain their dedicated renderer; normal visitors go to the new market.
   if (incoming.searchParams.get('ancien') !== '1') {
     const studio = incoming.searchParams.get('studio') === '1'
-    return new Response(null, { status: 307, headers: { Location: studio ? 'https://moka-a-louer.mokka266.chatgpt.site/obs' : '/live', 'Cache-Control': 'private, no-store' } })
+    return new Response(null, { status: 307, headers: { Location: studio ? 'https://moka-a-louer.mokka266.chatgpt.site/obs' : /(?:^|;\s*)__Host-moka-live=[a-f0-9-]{36}(?:;|$)/.test(request.headers.get('cookie') ?? '') ? '/live?ancien=1' : 'https://moka-a-louer.mokka266.chatgpt.site/', 'Cache-Control': 'private, no-store' } })
   }
   const marks = positions.map(([id,name,x,y,w,h,width]) =>
     `<button type="button" disabled class="position" aria-label="${name}" data-index="${id-1}" data-label="${name}" style="left:${x}%;top:${y}%;width:${width * (id >= 6 ? 1.30 : id >= 4 ? 1.22 : 1)}%;aspect-ratio:${w}/${h}">${id}</button>`
