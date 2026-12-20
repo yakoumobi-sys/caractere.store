@@ -3,7 +3,13 @@ import { positions, mannequinImage, sponsorCSS, sponsorArt, paintScript } from '
 import { liveMomentCSS, liveMomentMarkup, liveMomentScript } from "../live-moment"
 
 // Independent of the reservation form, including when used as a TikTok link source.
-export function GET() {
+export function GET(request: Request) {
+  const incoming = new URL(request.url)
+  // Studio sources retain their dedicated renderer; normal visitors go to the new market.
+  if (incoming.searchParams.get('ancien') !== '1') {
+    const studio = incoming.searchParams.get('studio') === '1'
+    return new Response(null, { status: 307, headers: { Location: studio ? 'https://moka-a-louer.mokka266.chatgpt.site/obs' : '/live', 'Cache-Control': 'private, no-store' } })
+  }
   const marks = positions.map(([id,name,x,y,w,h,width]) =>
     `<button type="button" disabled class="position" aria-label="${name}" data-index="${id-1}" data-label="${name}" style="left:${x}%;top:${y}%;width:${width * (id >= 6 ? 1.30 : id >= 4 ? 1.22 : 1)}%;aspect-ratio:${w}/${h}">${id}</button>`
   ).join('')

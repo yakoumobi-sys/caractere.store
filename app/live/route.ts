@@ -68,6 +68,10 @@ export async function POST(request: Request) { return forward(request) }
 export async function GET(request: Request) {
   const url = new URL(request.url)
   if (url.searchParams.has('etat') || url.searchParams.has('image')) return forward(request)
+  // Customers who already reserved here keep their host-scoped session and receipts.
+  if (!customerCookie.test(request.headers.get('cookie') ?? '') && url.searchParams.get('ancien') !== '1') {
+    return new Response(null, { status: 307, headers: { Location: bookingUpstream + '/', 'Cache-Control': 'private, no-store' } })
+  }
   const marks = positions.map(([id,name,x,y,w,h,width]) => {
     const scale = id === 1 ? 1.65 : id >= 6 ? 1.3 : id >= 4 ? 1.22 : 1
     return `<button class="spot" data-zone="${id-1}" data-name="${name}" data-dim="${w} × ${h} cm" style="left:${x}%;top:${id===1 ? 4.6 : y}%;width:${width*scale}%;aspect-ratio:${w}/${h}" aria-label="${name}" disabled><span class="visual" aria-hidden="true">${id}</span></button>`
