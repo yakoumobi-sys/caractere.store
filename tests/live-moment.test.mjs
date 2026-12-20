@@ -98,3 +98,14 @@ test("OBS header has bidding between the wordmark and LIVE status; one logo rota
   assert.match(html,/unique\.has\(key\)/)
   assert.match(html,/grid-template-rows:clamp\(54px,7\.5dvh,90px\) clamp\(58px,9\.5dvh,100px\)/)
 })
+
+test("both views preserve the current logo after bid protection and remove the editorial takeover",async()=>{
+  const direct=await load(new URL("direct/route.ts",root)).GET().text()
+  const auction=await (await load(new URL("route.ts",root)).GET(new Request("https://www.caracteredz.com/live"))).text()
+  for(const html of [direct,auction]){
+    assert.doesNotMatch(html,/isSchweppesLook|baselineMarks|featuredZones/)
+    assert.match(html,/image=display|searchParams\.get\("image"\)/)
+  }
+  assert.match(direct,/labels\.map\(\(_,i\) => readEntry\(raw\?\.\[i\],i\)\)/)
+  assert.match(auction,/const words = safeName\(visual\?\.text\);\s*const src = visualUrl\(visual\?\.src,i\);/)
+})
