@@ -27,11 +27,11 @@ button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highli
 button{cursor:pointer;padding:0;border:0;background:none}
 :focus-visible{outline:3px solid #ea8b03;outline-offset:3px}
 [hidden]{display:none!important}
-body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:7.5% 22.5% 70%;grid-template-areas:"bar" "live" "model";overflow:hidden;background:var(--white);position:relative}
-.head{grid-area:bar;margin:auto;display:flex;align-items:center;justify-content:space-between;width:min(90vw,65vh);gap:1vw;z-index:3}
-.wordmark{display:flex;align-items:center;gap:calc(1.5 * var(--u));font-size:calc(5.45 * var(--u));font-weight:950;line-height:.9;letter-spacing:-.075em;margin:0}
-.wordmark small{font-size:.51em;letter-spacing:-.035em;border-left:1px solid #c8c8c8;padding-left:.56em;font-weight:650;line-height:1.4}
-.signal{display:flex;align-items:center;gap:calc(2 * var(--u));font-size:calc(3.6 * var(--u));letter-spacing:-.02em;font-weight:750;font-variant-numeric:tabular-nums}
+body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-template-rows:clamp(54px,7.5dvh,90px) clamp(58px,9.5dvh,100px) minmax(0,1fr);grid-template-areas:"bar" "live" "model";overflow:hidden;background:var(--white);position:relative}
+.head{grid-area:bar;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;width:min(95%,50rem);gap:clamp(5px,2.1vw,16px);z-index:3}
+.wordmark{display:flex;align-items:center;gap:.28em;font-size:clamp(15px,4.3vw,30px);font-weight:950;line-height:.9;letter-spacing:-.075em;margin:0;white-space:nowrap}
+.wordmark small{font-size:.51em;letter-spacing:-.035em;border-left:1px solid #c8c8c8;padding-left:.45em;font-weight:650;line-height:1.4}
+.signal{display:flex;align-items:center;gap:clamp(4px,1vw,10px);font-size:clamp(11px,3.2vw,19px);letter-spacing:-.02em;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 #state{display:flex;align-items:center;gap:.45em;font-size:.78em;text-transform:uppercase;letter-spacing:.035em;font-weight:850}
 #state:before{content:"";width:.68em;height:.68em;border-radius:50%;background:#aaa}
 [data-status=active] #state:before{background:#ee2d39;box-shadow:0 0 0 .22em #ef272213}
@@ -48,65 +48,33 @@ body #onair{height:100vh;height:100dvh;width:100%;display:grid!important;grid-te
 .imagebox{display:grid;place-items:center;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .imagebox img{height:100%;width:100%;object-fit:contain;display:block}
 @keyframes pop{from{opacity:.2;transform:scale(.74)}60%{transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
-.deck{grid-area:live;display:grid;background:var(--ink);color:white;min-height:0;overflow:hidden;position:relative;container-type:size;grid-template-rows:53% 25% 22%}
-.deck:before{content:"";position:absolute;inset:0 0 auto;height:1.6cqh;background:#27282b}
-.track{position:absolute;top:0;left:0;width:100%;height:1.6cqh;background:var(--yellow);transform-origin:left;z-index:1;transform:scaleX(0)}
-.track.play{animation:progress 7s linear forwards}
+ .deck{grid-area:live;display:grid;place-items:center;background:var(--ink);color:white;min-height:0;overflow:hidden;position:relative;container-type:size}
+.deck:before,.track{position:absolute;top:0;left:0;width:100%;height:2px}
+.deck:before{content:"";background:#303038}
+.track{background:var(--yellow);transform-origin:left;z-index:1;transform:scaleX(0)}
+.track.play{animation:progress 5s linear forwards}
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.feature{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;width:min(90cqw,218cqh);gap:min(4cqw,7cqh);justify-self:center;padding-top:2cqh;min-width:0}
-.hero-logo{width:min(24cqw,40cqh);height:min(22cqw,37cqh);overflow:hidden;border-radius:3cqh;padding:2.4cqh;background:white;color:#111}
+.feature{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;width:min(95%,48rem);gap:clamp(8px,3vw,20px);min-width:0}
+.hero-logo{width:66cqh;height:66cqh;overflow:hidden;border-radius:10cqh;padding:6cqh;background:white;color:#111}
 .hero-logo>.imagebox{width:100%;height:100%}
-.hero-logo.dark,.mini.dark{background:#242529;color:white}
-.hero-logo .initial{font-size:19cqh;letter-spacing:-.05em;font-weight:950;text-align:center}
+.hero-logo.dark{background:#242529;color:white}
+.hero-logo .initial{font-size:27cqh;letter-spacing:-.05em;font-weight:950;text-align:center}
 .info{min-width:0}
 p{margin:0}
-.ident{font-size:min(3cqw,5.3cqh);color:var(--yellow);line-height:1.2;font-weight:700}
-.name{font-size:min(6.8cqw,12.6cqh);line-height:1.04;font-weight:850;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:.16em 0 0;text-align:start}
-.name.long{font-size:min(4.7cqw,8.2cqh)}
+.ident{font-size:clamp(10px,2.85vw,14px);color:var(--yellow);line-height:1.1;font-weight:750}
+.name{font-size:clamp(16px,4.8vw,29px);line-height:1.04;font-weight:850;letter-spacing:-.035em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:.14em 0 0}
+.name.long{font-size:clamp(14px,4vw,23px)}
 .feature.swap .hero-logo,.feature.swap .info{animation:new-logo .4s ease-out both}
-@keyframes new-logo{from{opacity:.15;transform:translateY(.5em)}to{opacity:1;transform:none}}
-#pause{display:grid;place-items:center;width:min(9.2cqw,16cqh);height:min(9.2cqw,16cqh);border:1px solid #59595f;border-radius:50%;color:white}
-#pause svg{width:46%;fill:currentColor}
-#pause[aria-pressed=true] .pause-mark,#pause[aria-pressed=false] .play-mark{display:none}
-#choices{justify-self:center;display:flex;align-items:center;justify-content:center;gap:min(1.45cqw,2.3cqh);width:min(91cqw,218cqh)}
-.mini{display:grid;place-items:center;aspect-ratio:1;width:min(10.5cqw,16.5cqh);flex-shrink:1;min-width:0;border-radius:20%;background:#fff;color:var(--ink);padding:min(.65cqw,1.1cqh);font-size:6.3cqh;font-weight:850;position:relative;opacity:.78;transition:opacity .2s,transform .2s}
-.mini[aria-pressed=true]{opacity:1;outline:min(.55cqw,1cqh) solid var(--yellow);outline-offset:min(.42cqw,.72cqh)}
-.mini:hover,.mini:focus-visible{opacity:1;transform:translateY(-.8cqh)}
-.mini .imagebox{position:absolute;inset:8%}
-.participate{display:flex;justify-content:center;align-items:center;gap:1.5cqh;color:var(--ink);background:var(--yellow);text-decoration:none;font-weight:850;font-size:min(4.2cqw,7.1cqh);letter-spacing:-.03em;border-top:1px solid #ffffff12}
-.participate:focus-visible{outline-offset:-4px;outline-color:white}
-.participate svg{height:1.13em;width:1.13em}
+@keyframes new-logo{from{opacity:.15;transform:translateY(.35em)}to{opacity:1;transform:none}}
+#pause{padding:.55em .35em;color:#f1f1f1;font-weight:650;font-size:clamp(10px,2.7vw,13px);text-decoration:underline;text-underline-offset:3px}
+.participate{display:grid;place-items:center;text-align:center;min-height:34px;padding:.5em .64em;color:var(--ink);background:var(--yellow);border-radius:.55em;text-decoration:none;font-weight:850;font-size:clamp(10px,3vw,15px);line-height:1.04}
 .participate:hover{background:#ffdb4b}
-.participate .web{font-weight:550;display:none}
-.tv .participate .web{display:inline}
-.tv .participate .link{display:none}
-.tv #pause{visibility:hidden}
-@media(max-aspect-ratio: 1/2){
-  body #onair{grid-template-rows:8% 26% 66%}
-  .mini{font-size:min(4cqw,6.6cqh)}
-}
-@media(min-aspect-ratio: 4/5){
-  body #onair{grid-template-columns:54% 46%;grid-template-rows:12% 88%;grid-template-areas:"bar live" "model live"}
-  .head{width:89%}
-  .wordmark{font-size:min(3.2vw,5.5vh)}
-  .signal{font-size:min(1.92vw,3vh)}
-  .deck{grid-template-rows:28% 57% 15%;padding:0 3.4vw;overflow:hidden}
-  .deck:before,.track{height:.7cqh}
-  .feature{display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;width:100%;gap:4cqh}
-  .hero-logo{width:100%;height:min(44cqw,29cqh);border-radius:min(3cqw,2cqh);padding:3cqh}
-  .info{max-width:100%;padding-right:14cqw}
-  .name{font-size:min(9cqw,6.4cqh)}
-  .name.long{font-size:min(6.7cqw,4.5cqh)}
-  .ident{font-size:min(4cqw,2.5cqh)}
-  #pause{position:absolute;right:0;bottom:6cqh;width:10cqw;height:10cqw}
-  #choices{grid-row:1;align-content:center;justify-content:start;flex-wrap:wrap;width:100%;gap:min(2cqh,3.5cqw)}
-  .mini{width:min(16cqw,9cqh);font-size:4cqw;border-radius:15%}
-  .participate{align-self:center;justify-self:stretch;font-size:min(4.4cqw,3cqh);height:8cqh;border-radius:6cqh}
-}
+.tv #pause{display:none}
+@media(max-width:440px){.signal{flex-direction:column;gap:3px}.head{gap:7px}.wordmark{font-size:clamp(15px,4.5vw,23px)}#time{padding:.32em .48em}}
 @media(prefers-reduced-motion:reduce){
   .feature.swap .hero-logo,.feature.swap .info,.position .imagebox,.track.play{animation:none}
 }
-.imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}.mini:has(.schweppes-brand){background:#fff}
+.imagebox.schweppes-brand{background:var(--logo) center/contain no-repeat}
 .position.schweppes-look[data-featured]::after{inset:0;background:var(--featured-logo) center/contain no-repeat}
 .imagebox[data-featured]{background:#fff var(--featured-logo) center/contain no-repeat}
 #schweppes-look-label{background:#161512aa;color:white;bottom:1.3%;left:1.5%;border:0;padding:.36em .65em;border-radius:.45em;font-size:min(2.2cqw,1.7cqh)}
@@ -129,19 +97,16 @@ p{margin:0}
 <div id="onair" role="main">
   <header class="head">
     <h1 class="wordmark">Caractère<small>Agency</small></h1>
+    <a class="participate" href="/live#arene">Enchérir sur une case</a>
     <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps écoulé depuis le début du live" hidden></time></div>
   </header>
-  <section class="deck" aria-label="Marques à l’écran">
+  <section class="deck" aria-labelledby="brand-label">
     <div class="track" aria-hidden="true"></div>
     <div class="feature">
       <div class="hero-logo imagebox" aria-hidden="true"></div>
-      <div class="info"><p class="ident">À l’écran</p><p class="name" dir="auto">Chargement…</p></div>
-      <button id="pause" type="button" aria-pressed="false" aria-label="Suspendre le défilement" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-mark" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play-mark" d="M5 2v16l13-8z"/></svg>
-      </button>
+      <div class="info"><h2 class="ident" id="brand-label">Marques en place. À vous de jouer.</h2><p class="name" dir="auto">Chargement…</p></div>
+      <button id="pause" type="button" aria-pressed="false" aria-label="Suspendre le défilement" hidden>Pause</button>
     </div>
-    <div id="choices" role="group" aria-label="Choisir une marque à mettre en avant"></div>
-    <a class="participate" href="/live#arene"><span class="link">Voir les enchères</span><span class="web">Ton logo ici ? Lien en bio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </section>
   <div class="display scene">
     ${sponsorArt}
@@ -162,12 +127,12 @@ p{margin:0}
   const announceAccepted = liveAcceptance(q('.live-moment'));
   const stage = q('#onair'), state = q('#state'), clock = q('#time');
   const bar = q('.track'), feature = q('.feature'), hero = q('.hero-logo');
-  const title = q('.name'), caption = q('.ident'), pause = q('#pause');
-  const choices = q('#choices'), positions = [...document.querySelectorAll('.position')];
+  const title = q('.name'), pause = q('#pause'), cta = q('.participate');
+  const positions = [...document.querySelectorAll('.position')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const tv = new URLSearchParams(location.search).get('studio') === '1';
   stage.classList.toggle('tv', tv);
-  let list = [], active = -1, paused = !tv && reduce.matches, next, sync, timer;
+  let list = [], rotation = [], active = -1, paused = !tv && reduce.matches, next, sync, timer;
   let version, waiting = false, stale = false, open = false, onHold = false;
   const labels = positions.map(b => b.dataset.label).concat('Fond animé');
   const cache = new Map();
@@ -248,22 +213,24 @@ p{margin:0}
     parent.replaceChildren(box);
   }
 
+  function brandKey(entry) {
+    return entry?.text?.trim().toLowerCase() || entry?.src || entry?.key;
+  }
   function schedule() {
     clearTimeout(next); bar.classList.remove('play');
-    if (paused || list.length < 2 || document.hidden) return;
+    if (paused || rotation.length < 2 || document.hidden) return;
     void bar.offsetWidth;
     bar.classList.add('play');
     next = setTimeout(() => {
-      const i = list.findIndex(entry => entry.index === active);
-      select(list[(i+1) % list.length]);
-    }, 7000);
+      const i = rotation.findIndex(entry => brandKey(entry) === brandKey(list.find(item => item.index === active)));
+      select(rotation[(i+1) % rotation.length]);
+    }, 5000);
   }
 
   function select(entry) {
     active = entry.index;
-    for (const b of [...positions, ...choices.children]) b.setAttribute('aria-pressed',String(Number(b.dataset.index) === active));
+    for (const b of positions) b.setAttribute('aria-pressed',String(Number(b.dataset.index) === active));
     picture(entry,hero,'hero');
-    caption.textContent = entry.tag + (entry.text ? '  /  ' + entry.label : '');
     title.textContent = entry.text || entry.label;
     title.classList.toggle('long',title.textContent.length > 14);
     feature.classList.remove('swap'); void feature.offsetWidth; feature.classList.add('swap');
@@ -302,21 +269,19 @@ p{margin:0}
       picture(item,b,'mark');
       b.onclick = () => select(item);
     });
-    const buttons = list.map(entry => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'mini'; b.dataset.index = entry.index;
-      b.setAttribute('aria-label',entry.tag + ' · ' + (entry.text || entry.label));
-      b.onclick = () => select(entry);
-      picture(entry,b,'mini');
-      return b;
+    const unique = new Set();
+    rotation = list.filter(entry => {
+      const key = brandKey(entry);
+      if (unique.has(key)) return false;
+      unique.add(key);
+      return true;
     });
-    choices.replaceChildren(...buttons);
-    pause.hidden = list.length < 2 || tv;
+    pause.hidden = rotation.length < 2 || tv;
     const current = list.find(e => e.index === active);
     if (!list.length) {
       clearTimeout(next); active = -1; bar.classList.remove('play');
       positions.forEach(b=>b.setAttribute('aria-pressed','false'));
-      hero.textContent = '10'; caption.textContent = 'Caractère Agency';
+      hero.textContent = '10';
       title.textContent = 'La première place est libre';
       return;
     }
@@ -327,6 +292,7 @@ p{margin:0}
     stage.classList.toggle('freeze',flag);
     pause.setAttribute('aria-pressed',String(flag));
     pause.setAttribute('aria-label',flag?'Reprendre le défilement':'Suspendre le défilement');
+    pause.textContent = flag ? 'Reprendre' : 'Pause';
     schedule();
   }
   pause.onclick = () => togglePause(!paused);
@@ -342,8 +308,7 @@ p{margin:0}
     if (status === stage.dataset.status) return;
     stage.dataset.status = status;
     state.textContent = stale ? 'Reconnexion' : done ? 'Terminé' : onHold ? 'En pause' : open ? 'En direct' : 'En attente';
-    q('.link').textContent = open && !done && !stale ? 'Enchérir sur une case' : 'Voir les enchères';
-    q('.web').textContent = done ? 'Caractère Agency' : 'Ton logo ici ? caracteredz.com/live';
+    cta.textContent = open && !done && !stale ? 'Enchérir sur une case' : 'Voir les enchères';
   }
   async function update() {
     if (waiting || document.hidden) return;

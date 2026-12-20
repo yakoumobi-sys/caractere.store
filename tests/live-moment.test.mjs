@@ -85,3 +85,16 @@ test("public and OBS pages emit valid interactive scripts with elapsed timer and
     }
   }
 })
+
+test("OBS header has bidding between the wordmark and LIVE status; one logo rotates every five seconds",async()=>{
+  const html=await load(new URL("direct/route.ts",root)).GET().text()
+  const header=html.match(/<header class="head">([\s\S]*?)<\/header>/)[1]
+  assert.match(header, /Caractère<small>Agency<\/small>[\s\S]*?href="\/live#arene">Enchérir sur une case<\/a>[\s\S]*?id="state"/)
+  assert.equal((html.match(/class="hero-logo imagebox"/g)||[]).length,1)
+  assert.doesNotMatch(html, /id="choices"|class="mini"|}, 7000\);/)
+  assert.match(html,/Marques en place\. À vous de jouer\./)
+  assert.match(html,/animation:progress 5s linear forwards/)
+  assert.match(html,/}, 5000\);/)
+  assert.match(html,/unique\.has\(key\)/)
+  assert.match(html,/grid-template-rows:clamp\(54px,7\.5dvh,90px\) clamp\(58px,9\.5dvh,100px\)/)
+})
