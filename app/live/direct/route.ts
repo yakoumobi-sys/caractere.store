@@ -1,5 +1,7 @@
 import { positions, mannequinImage, sponsorCSS, sponsorArt, paintScript } from '../artwork'
 
+import { liveMomentCSS, liveMomentMarkup, liveMomentScript } from "../live-moment"
+
 // Independent of the reservation form, including when used as a TikTok link source.
 export function GET() {
   const marks = positions.map(([id,name,x,y,w,h,width]) =>
@@ -15,6 +17,7 @@ export function GET() {
 <title>Le mannequin en direct · Caractère Agency</title>
 <style>
 ${sponsorCSS}
+${liveMomentCSS}
 #schweppes-look-label{position:absolute;z-index:2;left:0;bottom:0;margin:0;padding:.3rem .5rem;background:#fff;color:#1b1b1b;font:750 clamp(.55rem,1.8cqw,.75rem)/1.1 system-ui,sans-serif;border-left:2px solid #f2be00;pointer-events:none}
 .position.schweppes-look,.position.schweppes-look:disabled{color:transparent;border-color:transparent}.position.schweppes-look .imagebox,.position.schweppes-look .initial{visibility:hidden}.position.schweppes-look::after{content:"";position:absolute;inset:2%;background:var(--logo) center/contain no-repeat;pointer-events:none}
 *{box-sizing:border-box}
@@ -126,7 +129,7 @@ p{margin:0}
 <div id="onair" role="main">
   <header class="head">
     <h1 class="wordmark">Caractère<small>Agency</small></h1>
-    <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps restant" hidden></time></div>
+    <div class="signal"><span id="state">Connexion</span><time id="time" aria-label="Temps écoulé depuis le début du live" hidden></time></div>
   </header>
   <section class="deck" aria-label="Marques à l’écran">
     <div class="track" aria-hidden="true"></div>
@@ -142,6 +145,7 @@ p{margin:0}
   </section>
   <div class="display scene">
     ${sponsorArt}
+    ${liveMomentMarkup}
     <figure class="model cast" aria-label="Mannequin et marques du live">
       <img src="${mannequinImage}" width="1025" height="1534" style="height:auto" alt="Mannequin en tenue noire">
       ${marks}
@@ -153,7 +157,9 @@ p{margin:0}
 (() => {
   'use strict';
   ${paintScript}
+  ${liveMomentScript}
   const q = (s) => document.querySelector(s);
+  const announceAccepted = liveAcceptance(q('.live-moment'));
   const stage = q('#onair'), state = q('#state'), clock = q('#time');
   const bar = q('.track'), feature = q('.feature'), hero = q('.hero-logo');
   const title = q('.name'), caption = q('.ident'), pause = q('#pause');
@@ -327,10 +333,11 @@ p{margin:0}
   togglePause(paused);
 
   function tick() {
-    const seconds = sync ? Math.max(0,Math.ceil((sync.remain - (performance.now()-sync.at))/1000)) : null;
-    clock.hidden = seconds === null;
-    if (seconds !== null) clock.textContent = [Math.floor(seconds/3600), Math.floor(seconds/60)%60,seconds%60].map(t=>String(t).padStart(2,'0')).join(':');
-    const done = seconds === 0;
+    const now = sync ? sync.now + performance.now() - sync.observed : Date.now();
+    const elapsed = liveElapsed(sync, now);
+    clock.hidden = elapsed === null;
+    if (elapsed !== null && clock.textContent !== elapsed) clock.textContent = elapsed;
+    const done = (Number.isFinite(sync?.finish) && now >= sync.finish) || (Number.isFinite(sync?.end) && now >= sync.end);
     const status = stale ? 'sync' : done ? 'end' : onHold ? 'hold' : open ? 'active' : 'off';
     if (status === stage.dataset.status) return;
     stage.dataset.status = status;
@@ -348,11 +355,10 @@ p{margin:0}
       if (!res.ok) throw Error();
       const data = await res.json();
       if (!Array.isArray(data?.spots) || data.spots.length < 9 || !data.visuals || typeof data.visuals !== 'object') throw Error();
-      const stamp = t => typeof t === 'number' ? t : Date.parse(t);
-      const remain = data.finish ? 0 : stamp(data.end) > 0 ? stamp(data.end) - stamp(data.now) : NaN;
-      sync = Number.isFinite(remain) ? {remain,at:performance.now()} : null;
+      sync = liveClock(data);
       onHold = data.mode === 'paused'; open = Boolean(data.open); stale = false;
       draw(data.visuals, data);
+      announceAccepted(data);
     } catch {
       stale = true;
       if (!list.length) title.textContent = 'Connexion en cours…';

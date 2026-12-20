@@ -1,7 +1,11 @@
 // This script runs on the standalone /live HTML response, outside the storefront React tree.
+import { liveMomentScript } from "./live-moment"
+
 export const bookingScript = String.raw`
 (() => {
   "use strict";
+  ${liveMomentScript}
+  const announceAccepted = liveAcceptance(document.querySelector(".live-moment"));
   const api = new URL("/live", location.origin);
   const panel = document.querySelector("#booking");
   const body = document.querySelector("#booking-body");
@@ -93,9 +97,8 @@ export const bookingScript = String.raw`
   const nameOf = i => spots[i].dataset.name;
   const idOf = i => String(i + 1).padStart(2,"0");
   const orderFor = i => model?.orders?.filter(o => o.zone === i) || [];
-  const stamp = t => typeof t === "number" ? t : Date.parse(t);
   const now = () => clockSync ? clockSync.now + performance.now() - clockSync.observed : Date.now();
-  const ended = () => Boolean(model?.finish || (clockSync?.end > 0 && now() >= clockSync.end));
+  const ended = () => Boolean(model?.finish || (Number.isFinite(clockSync?.end) && now() >= clockSync.end));
   const canBid = () => model?.open && !offline && !ended();
   const safeName = t => typeof t === "string" ? t.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,120) : "";
   const inform = (msg="",good=false) => {
@@ -124,10 +127,10 @@ export const bookingScript = String.raw`
     return row;
   });
   function timer() {
-    const remaining = clockSync?.end ? Math.max(0,Math.ceil((clockSync.end-now())/1000)) : null;
-    clock.parentElement.hidden = remaining === null || offline;
-    if (remaining !== null) clock.textContent = [Math.floor(remaining/3600),Math.floor(remaining/60)%60,remaining%60].map(x=>String(x).padStart(2,"0")).join(":");
-    if (remaining === 0 && model?.open && !offline && signal.textContent !== "Terminé") refreshView();
+    const elapsed = liveElapsed(clockSync, now());
+    clock.parentElement.hidden = elapsed === null || offline;
+    if (elapsed !== null && clock.textContent !== elapsed) clock.textContent = elapsed;
+    if (ended() && model?.open && !offline && signal.textContent !== "Terminé") refreshView();
     for(const target of body.querySelectorAll("[data-expires]")) {
       const seconds = Math.max(0,Math.ceil((Number(target.dataset.expires)-now())/1000));
       target.textContent = String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
@@ -271,8 +274,8 @@ export const bookingScript = String.raw`
         next.spots.some(q=>!Number.isSafeInteger(q?.price) || q.price<1)) throw Error();
       model = next;
       if (model.counted===true) counted = true;
-      const end = stamp(next.end), at = stamp(next.now);
-      clockSync = Number.isFinite(at) ? {end:Number.isFinite(end)?end:0,now:at,observed:performance.now()} : null;
+      clockSync = liveClock(next);
+      announceAccepted(next);
       offline = false;
     } catch {
       if(token!==generation) return;
