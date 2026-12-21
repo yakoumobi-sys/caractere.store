@@ -304,3 +304,25 @@ test('settings and metrics stay isolated from bids, stale revisions and invalid 
   assert.equal(seen.length, 1)
   assert.deepEqual(await server.report(core.day(at)), [{ name: 'Marque', counts: { open: 1 } }])
 })
+test('a swapped editorial image keeps its own video, identity and exclusions', () => {
+  const feed = {
+    ...data,
+    competition: { ...data.competition, editorial: [0, 1] },
+    visuals: {
+      0: { id: 'A', text: 'B', src: '/api/poses?image=display&zone=1&id=B' },
+      1: { id: 'B', text: 'Marque', src: '/api/poses?image=display&zone=0&id=A' },
+    },
+    comments: [{ id: 'A', website: 'https://old.invalid' }],
+  }
+  const promo = { ...ad, type: 'spot', start: 0, url: '', video: '12345678-1234-1234-abcd-123456789012.mp4' }
+  const pub = core.publicBoard(feed, { ...cfg, ads: [promo] }, at)
+  assert.deepEqual(
+    pub.brands.map((b) => b.id),
+    ['B', 'A'],
+  )
+  assert.equal(pub.brands[0].video, '')
+  assert.equal(pub.brands[1].video, promo.video)
+  assert.equal(pub.brands[1].url, '')
+  assert.equal(pub.brands[1].since, 0)
+  assert.equal(pub.brands[1].leader, false)
+})

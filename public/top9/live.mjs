@@ -41,7 +41,7 @@ function flush() {
   }).catch(() => {})
 }
 function track(event, id, instant = false) {
-  if (studio || !state?.stats || (!instant && document.hidden)) return
+  if (!id || studio || !state?.stats || (!instant && document.hidden)) return
   if (!batch.some((x) => x.event === event && x.id === id)) batch.push({ event, id })
   if (instant || batch.length >= 20) flush()
   else if (batch.length === 1) sendAt = setTimeout(flush, 1450)
@@ -164,7 +164,7 @@ function readTile(tile) {
   const logo = /^data:image\/(png|webp|jpeg);base64,/.test(raw) || raw.startsWith('/api/poses?') ? raw : ''
   return {
     ...record,
-    id: record?.id || id,
+    id: record?.id || '',
     rank,
     name,
     logo,

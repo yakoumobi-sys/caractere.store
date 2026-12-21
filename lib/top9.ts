@@ -96,7 +96,7 @@ export function configFrom(value: unknown): Config {
 }
 
 type Standing = { place: number; name: string }
-type Visual = { id: string; text: string; website?: string }
+type Visual = { id: string; text: string; website?: string; src?: string }
 export type Feed = {
   now: number
   mode: string
@@ -106,9 +106,14 @@ export type Feed = {
   visitors?: number
   spots?: { price: number; blocked?: boolean }[]
   visuals?: Record<string, Visual>
-  recent?: { id: string; time: number }[]
+  recent?: { id: string; time: number; brand?: string }[]
   comments?: { id: string; comment?: string; website?: string }[]
-  competition?: { current?: Standing[]; next?: number; history?: { at: number; standings: Standing[] }[] }
+  competition?: {
+    editorial?: number[]
+    current?: Standing[]
+    next?: number
+    history?: { at: number; standings: Standing[] }[]
+  }
 }
 const standings = (rows?: Standing[]) =>
   Array.isArray(rows)
@@ -137,20 +142,31 @@ export function publicBoard(feed: Feed, config: Config, now: number) {
     const name = clean(item?.text)
     if (!/^[0-8]$/.test(zone) || !name || name === 'Visuel masqué' || !item?.id || !goodId.test(item.id))
       return []
+    // Curated logos can be swapped independently of their original auction slots.
+    // Match the identifier in the actual display image. Never inherit an old bidder's link.
+    const editorial = feed.competition?.editorial?.includes(Number(zone)) === true
+    const sourceId =
+      typeof item.src === 'string' && item.src.startsWith('/api/poses?') && item.src.length < 1024
+        ? new URL(item.src, 'https://www.caracteredz.com').searchParams.get('id')
+        : null
+    const id = sourceId && goodId.test(sourceId) ? sourceId : item.id
     const campaign = config.ads.find(
-      (a) => a.type === 'spot' && a.id === item.id && brandKey(a.name) === brandKey(name),
+      (a) => a.type === 'spot' && a.id === id && brandKey(a.name) === brandKey(name),
     )
-    const note = Array.isArray(feed.comments) ? feed.comments.find((c) => c?.id === item.id) : null
-    const row = Array.isArray(feed.recent) ? feed.recent.find((r) => r?.id === item.id) : null
+    const row =
+      !editorial && Array.isArray(feed.recent)
+        ? feed.recent.find((r) => r?.id === id && (!r.brand || brandKey(clean(r.brand)) === brandKey(name)))
+        : null
+    const note = !editorial && Array.isArray(feed.comments) ? feed.comments.find((c) => c?.id === id) : null
     return [
       {
-        id: item.id,
+        id,
         name,
         offer: campaign?.offer || clean(note?.comment, 120),
-        url: campaign?.url || website(note?.website) || website(item.website),
+        url: campaign?.url || website(note?.website) || (!editorial && website(item.website)) || '',
         video: campaign?.video || '',
         since: Number.isSafeInteger(row?.time) ? row!.time : 0,
-        leader: places.some((p) => p.place === 1 && brandKey(p.name) === brandKey(name)),
+        leader: !editorial && places.some((p) => p.place === 1 && brandKey(p.name) === brandKey(name)),
       },
     ]
   })
