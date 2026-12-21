@@ -7,7 +7,7 @@ import { livePage } from '../proxy-page'
 
 export function GET(request: Request) {
   const incoming = new URL(request.url)
-  if (incoming.searchParams.get('ancien') !== '1') return livePage(incoming.searchParams.get('studio')==='1'?'studio':'stage')
+  if (incoming.searchParams.get('ancien') !== '1') return livePage(incoming.searchParams.get('studio')==='1'?'studio':'stage', incoming.searchParams.get('classique') === '1')
   const marks = positions.map(([id,name,x,y,w,h,width]) =>
     `<button type="button" disabled class="position" aria-label="${name}" data-index="${id-1}" data-label="${name}" style="left:${x}%;top:${y}%;width:${width * (id >= 6 ? 1.30 : id >= 4 ? 1.22 : 1)}%;aspect-ratio:${w}/${h}">${id}</button>`
   ).join('')

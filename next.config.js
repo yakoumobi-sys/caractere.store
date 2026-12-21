@@ -14,6 +14,7 @@ const nextConfig = {
   },
   // Headers de sécurité
   async headers() {
+    const policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://*.upstash.io https://www.facebook.com https://connect.facebook.net; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     return [
       {
         source: '/:path*',
@@ -56,9 +57,14 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://*.upstash.io https://www.facebook.com https://connect.facebook.net; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+            value: policy,
           },
         ],
+      },
+      // The local video preview used to validate a spot is confined to the control room.
+      {
+        source: '/admin/live',
+        headers: [{key:'Content-Security-Policy', value: policy + "; media-src 'self' blob:"}],
       },
     ]
   },

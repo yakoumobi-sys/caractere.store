@@ -208,6 +208,9 @@
 .links{gap:clamp(18px,3vw,42px)}
 .links a{font-weight:550;font-size:.92rem}
 .links a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
+.links .liveLink{color:#124e3d;font-weight:700}
+.liveLink::before{content:"";width:7px;height:7px;background:#ce3050;border-radius:50%;margin-right:6px}
+@media(min-width:1121px) and (max-width:1350px){.root .links{gap:16px}.root .inner{column-gap:14px}.root .links a{font-size:.86rem}}
 .root .cta{min-height:44px;border-radius:3px;padding:10px 17px;font-size:.88rem;font-weight:650}
 .compte{font-size:.9rem}
 .panneauCta a{border-radius:3px}
