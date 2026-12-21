@@ -1,0 +1,764 @@
+/* Only the auxiliary controls inherit these styles. The auction grid still owns its layout. */
+:is(.ct9-rail, .ct9-dialog, .ct9-event) {
+  --gold: #ffdf24;
+  --night: #071334;
+  --blue: #11358b;
+  font:
+    500 15px/1.3 Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: white;
+  letter-spacing: normal;
+  box-sizing: border-box;
+  text-align: left;
+  text-transform: none;
+}
+:is(.ct9-rail, .ct9-dialog, .ct9-event) * {
+  box-sizing: border-box;
+}
+:is(.ct9-rail, .ct9-dialog, .ct9-event) [hidden] {
+  display: none !important;
+}
+:is(.ct9-rail, .ct9-dialog, .ct9-event) :is(button, a) {
+  appearance: none;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  margin: 0;
+  background: none;
+  min-width: 0;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: inherit;
+  touch-action: manipulation;
+}
+:is(.ct9-rail, .ct9-dialog, .ct9-event) :focus-visible,
+.mosaic-tile[data-ct9]:focus-visible {
+  outline: 3px solid #55e9ff;
+  outline-offset: -3px;
+}
+.ct9-rail {
+  width: 100%;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+  background: #071d51;
+  padding: 4px 10px;
+  container-type: inline-size;
+}
+.ct9-rail.ct9-market {
+  background: #0d2554;
+  border-radius: 13px;
+  padding: 9px 12px;
+  margin-block: 12px;
+}
+.ct9-rail.ct9-studio {
+  pointer-events: none;
+}
+.ct9-rail .ct9-bill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #ffffff38;
+  background: linear-gradient(115deg, #113793, #102561 72%);
+  border-radius: 11px;
+  min-height: 60px;
+  overflow: hidden;
+}
+.ct9-rail .ct9-deal {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  min-height: 58px;
+  padding: 4px 0 4px 8px;
+  touch-action: pan-y;
+}
+.ct9-rail .ct9-art {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--night);
+  width: 48px;
+  flex: 0 0 auto;
+  height: 44px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.ct9-rail .ct9-logo,
+.ct9-event .ct9-ribbon .ct9-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 44px;
+}
+.ct9-rail .ct9-initial {
+  font-size: 27px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  letter-spacing: -1px;
+  font-weight: 950;
+}
+.ct9-rail .ct9-copy {
+  min-width: 0;
+  overflow: hidden;
+}
+.ct9-rail .ct9-caption {
+  color: #ffe76c;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ct9-rail .ct9-teaser {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.ct9-rail .ct9-selectDeal {
+  display: grid;
+  min-width: 82px;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding-right: 5px;
+}
+.ct9-rail .ct9-tick {
+  font-size: 12px;
+  font-weight: 650;
+  color: #e7efff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ct9-rail .ct9-controls {
+  display: flex;
+  gap: 3px;
+}
+.ct9-rail :is(.ct9-pause, .ct9-next) {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 900;
+  background: #ffffff0d;
+}
+.ct9-rail .ct9-next {
+  font-size: 26px;
+}
+.ct9-rail .ct9-pitch {
+  display: flex;
+  gap: 4px 8px;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 1.15;
+  padding-top: 3px;
+}
+.ct9-rail .ct9-reach,
+.ct9-rail .ct9-rate {
+  flex: 1;
+  min-width: 0;
+  text-wrap: balance;
+}
+.ct9-rail .ct9-rate {
+  color: #fff09b;
+  font-weight: 750;
+}
+.ct9-rail .ct9-rate:empty {
+  display: none;
+}
+.ct9-rail .ct9-own,
+.ct9-event .ct9-own {
+  border-radius: 7px;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 9px 12px;
+  min-height: 39px;
+}
+.ct9-rail .ct9-own {
+  width: 39%;
+}
+.ct9-rail.ct9-studio .ct9-pitch {
+  justify-content: center;
+  text-align: center;
+  min-height: 30px;
+}
+@container (max-width:380px) {
+  .ct9-rail .ct9-pitch {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ct9-rail .ct9-own {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .ct9-rail .ct9-art {
+    width: 38px;
+    height: 38px;
+  }
+  .ct9-rail .ct9-art img {
+    max-height: 38px;
+  }
+  .ct9-rail .ct9-deal {
+    gap: 7px;
+  }
+  .ct9-rail .ct9-teaser {
+    font-size: 13px;
+  }
+}
+@media (max-height: 650px) {
+  .ct9-rail:not(.ct9-market) .ct9-reach {
+    display: none;
+  }
+  .ct9-rail:not(.ct9-market) .ct9-pitch {
+    min-height: 34px;
+  }
+  .ct9-rail .ct9-own {
+    min-height: 34px;
+    width: auto;
+    padding: 6px;
+  }
+}
+.battle-board .mosaic-screen .mosaic-grid.ct9-anchor {
+  position: relative;
+  isolation: isolate;
+}
+.mosaic-screen .mosaic-tile[data-ct9] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mosaic-screen .mosaic-tile[data-ct9]::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  bottom: 4px;
+  right: 4px;
+  background: #001039c9;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 1px #ffffff73;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M7 5 15 10 7 15Z'/%3E%3C/svg%3E");
+}
+.mosaic-screen .mosaic-tile[data-ct9]:hover::after {
+  background-color: #1953ea;
+}
+.mosaic-screen .ct9-reign .rank-1 {
+  outline: 3px solid var(--ct9-accent);
+  outline-offset: 1px;
+  box-shadow: 0 0 24px 3px var(--ct9-accent);
+}
+.mosaic-screen .mosaic-grid.ct9-reign {
+  background: linear-gradient(
+    115deg,
+    transparent,
+    color-mix(in srgb, var(--ct9-accent), transparent 56%),
+    transparent
+  );
+}
+.ct9-dialog {
+  background: #fff;
+  color: #091938;
+  width: min(94vw, 440px);
+  border: 0;
+  border-radius: 21px;
+  max-height: 94dvh;
+  padding: 0;
+  margin: auto;
+  position: fixed;
+  overflow: hidden;
+  box-shadow: 0 20px 70px #02071c80;
+}
+.ct9-dialog::backdrop {
+  background: #02091cda;
+  backdrop-filter: blur(5px);
+}
+.ct9-dialog .ct9-sheet {
+  padding: 0 17px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ct9-dialog .ct9-sheet > * {
+  flex: none;
+}
+.ct9-dialog .ct9-sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: white;
+  padding: 7px 0;
+  border-bottom: 1px solid #e0e6f2;
+}
+.ct9-dialog .ct9-heading {
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.ct9-dialog .ct9-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f4fb;
+  color: #081943;
+  width: 44px;
+  height: 44px;
+  font-size: 25px;
+  line-height: 1;
+}
+.ct9-dialog .ct9-title {
+  color: #071739;
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.13;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+.ct9-dialog .ct9-name,
+.ct9-dialog .ct9-select {
+  width: 100%;
+  min-height: 45px;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #bcc8dd;
+  background: #fff;
+  color: #112953;
+}
+.ct9-dialog .ct9-select {
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  color: #103cb7;
+  background: #edf3ff;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px dashed #a3bcef;
+}
+.ct9-dialog .ct9-file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.ct9-dialog .ct9-select:focus-within {
+  outline: 3px solid #005ed0;
+}
+.ct9-dialog .ct9-primary {
+  background: var(--gold);
+  color: var(--night);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 11px;
+  text-align: center;
+}
+.ct9-dialog .ct9-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ct9-dialog .ct9-info {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.3;
+  color: #536687;
+}
+.ct9-dialog .ct9-plan {
+  display: grid;
+  gap: 6px;
+  padding: 13px 0 0;
+  border-top: 1px solid #e3e8f3;
+}
+.ct9-dialog .ct9-planTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ct9-dialog .ct9-price {
+  font-size: 14px;
+  color: #1e449e;
+}
+.ct9-dialog .ct9-detail {
+  margin: 0;
+  color: #3f5375;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.ct9-dialog .ct9-cta {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 750;
+  color: #1640b5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ct9-dialog .ct9-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  border-radius: 14px;
+  background: #050e29;
+  overflow: hidden;
+  width: 100%;
+  min-height: 130px;
+}
+.ct9-dialog .ct9-video {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  max-height: 54dvh;
+}
+.ct9-dialog .ct9-screen.ct9-auto {
+  width: min(100%, 31dvh);
+  aspect-ratio: 9/16;
+  isolation: isolate;
+}
+.ct9-dialog .ct9-kinetic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: white;
+  padding: 12px;
+  overflow: hidden;
+  background: linear-gradient(140deg, #020b22, #1648c4 53%, #051235);
+}
+.ct9-dialog .ct9-kinetic::before {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: repeating-radial-gradient(
+    circle at 60% 60%,
+    #fff1 0 28px,
+    #a3d7ff6e 29px,
+    transparent 30px 62px
+  );
+  animation: ct9-light 15s ease-out both;
+}
+.ct9-kinetic > * {
+  z-index: 1;
+}
+.ct9-dialog .ct9-kinetic .ct9-logo,
+.ct9-dialog .ct9-sample .ct9-logo,
+.ct9-event .ct9-logo,
+.ct9-ceremony .ct9-logo {
+  object-fit: contain;
+  border-radius: 10px;
+  background: white;
+  padding: 6px;
+  width: min(88%, 220px);
+  height: clamp(54px, 36%, 140px);
+}
+.ct9-dialog .ct9-kinetic .ct9-logo {
+  animation: ct9-zoom 15s ease-out both;
+}
+.ct9-dialog .ct9-kinetic .ct9-winner {
+  font-size: clamp(16px, 3.5dvh, 32px);
+}
+.ct9-dialog .ct9-offer {
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+}
+.ct9-dialog .ct9-preview {
+  position: relative;
+  min-height: clamp(205px, 40dvh, 330px);
+  background: #0a1d49;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.ct9-dialog .ct9-sample {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 13px;
+  background: radial-gradient(ellipse at 50% 35%, #245cef, #091e5d);
+  padding: 12px;
+}
+.ct9-dialog .ct9-kicker,
+.ct9-event .ct9-badge,
+.ct9-dialog .ct9-badge,
+.ct9-ceremony .ct9-crown {
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  color: #09204c;
+  background: #ffe556;
+  padding: 6px 11px;
+  border-radius: 100px;
+}
+.ct9-event {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 12;
+  pointer-events: auto;
+  border-radius: 10px;
+}
+.ct9-ceremony {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #2f60f3 0%, #112f8d 50%, #020e2c 98%);
+  color: white;
+}
+.ct9-ceremony::before {
+  content: '';
+  position: absolute;
+  inset: -80%;
+  background: repeating-conic-gradient(#a9e2ff18 0 4deg, transparent 5deg 16deg);
+  animation: ct9-light var(--duration) linear both;
+}
+.ct9-wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  z-index: 2;
+}
+.ct9-shard {
+  background: linear-gradient(155deg, #dd7b00, #fff19f 46%, #f1a907);
+  animation: ct9-fold 0.96s ease-in-out calc(var(--i) * 64ms) both;
+}
+.ct9-victory {
+  position: absolute;
+  inset: 6% 5% 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  animation: ct9-crown 1s cubic-bezier(0.2, 0.9, 0.2, 1.22) 0.75s both;
+}
+.ct9-winner {
+  font:
+    900 clamp(21px, 6vw, 36px) / 1.04 Inter,
+    system-ui,
+    sans-serif;
+  color: white;
+  max-width: 96%;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.ct9-tagline {
+  font:
+    650 15px/1.25 Inter,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ct9-confetti {
+  position: absolute;
+  width: 6px;
+  height: 12px;
+  top: 0;
+  opacity: 0;
+}
+.ct9-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--gold);
+  animation: ct9-pass var(--duration, 15s) linear both;
+  transform-origin: left;
+}
+.ct9-event .ct9-skip,
+.ct9-dialog .ct9-skip {
+  position: absolute;
+  right: 6px;
+  top: 7px;
+  z-index: 3;
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: #061536d9;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+.ct9-event .ct9-ribbon {
+  position: absolute;
+  bottom: 2%;
+  height: 12%;
+  left: 2%;
+  width: 96%;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.ct9-event .ct9-ribbon > * {
+  max-width: 11%;
+  padding: 1px;
+  border-radius: 4px;
+}
+.ct9-event .ct9-mini {
+  background: white;
+  color: #10224c;
+  overflow: hidden;
+  font-size: 11px;
+}
+.ct9-event.ct9-flash {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ct9-event .ct9-reveal {
+  pointer-events: auto;
+  position: relative;
+  width: 96%;
+  padding: 45px 14px 20px;
+  background: linear-gradient(155deg, #040d2f, #103fc7 50%, #04143c);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #00133788;
+  animation: ct9-crown 0.6s ease-out both;
+  text-align: center;
+}
+.ct9-event .ct9-reveal .ct9-logo {
+  max-height: 78px;
+}
+.ct9-event .ct9-revealText {
+  font-size: clamp(18px, 4vw, 23px);
+  font-weight: 850;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ct9-event .ct9-reveal .ct9-own {
+  pointer-events: auto;
+}
+@keyframes ct9-fold {
+  0% {
+    opacity: 0;
+    transform: perspective(400px) rotateY(87deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(400px) rotateY(-88deg) scale(1.3);
+  }
+}
+@keyframes ct9-light {
+  from {
+    transform: rotate(-35deg) scale(1);
+  }
+  to {
+    transform: rotate(40deg) scale(1.18);
+  }
+}
+@keyframes ct9-crown {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ct9-pass {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ct9-zoom {
+  0% {
+    transform: scale(0.68) rotate(-6deg);
+  }
+  25% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(0.94) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct9-event *,
+  .ct9-dialog *,
+  .ct9-ceremony::before,
+  .ct9-dialog .ct9-kinetic::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ct9-wall,
+  .ct9-progress {
+    display: none;
+  }
+}

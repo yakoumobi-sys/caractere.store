@@ -68,8 +68,8 @@ test("legacy to new feed transition does not replay old accepts or react to rota
   assert.equal(banner.children[1].textContent,"B")
   next.shift()()
 })
-test("public and OBS pages emit valid interactive scripts with elapsed timer and acceptance banner",async()=>{
-  for(const [route,path] of [["route.ts","/live"],["direct/route.ts","/live/direct?studio=1"]]){
+test("legacy public and OBS pages emit valid interactive scripts with elapsed timer and acceptance banner",async()=>{
+  for(const [route,path] of [["route.ts","/live?ancien=1"],["direct/route.ts","/live/direct?studio=1&ancien=1"]]){
     const html=await (await load(new URL(route,root)).GET(new Request("https://www.caracteredz.com"+path))).text()
     assert.match(html,/Temps écoulé depuis le début du live/)
     assert.match(html,/class="live-moment" role="status"/)
@@ -79,7 +79,7 @@ test("public and OBS pages emit valid interactive scripts with elapsed timer and
     const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g),match=>match[1])
     assert.ok(scripts.length)
     for(const js of scripts) assert.doesNotThrow(()=>new vm.Script(js))
-    if(path==="/live"){
+    if(route==="route.ts"){
       assert.match(html,/reader\.readAsDataURL\(valid\)/)
       assert.match(html,/Enchérir sur le fond/)
     }
@@ -87,7 +87,7 @@ test("public and OBS pages emit valid interactive scripts with elapsed timer and
 })
 
 test("OBS header has bidding between the wordmark and LIVE status; one logo rotates every five seconds",async()=>{
-  const html=await load(new URL("direct/route.ts",root)).GET().text()
+  const html=await load(new URL("direct/route.ts",root)).GET(new Request("https://www.caracteredz.com/live/direct?ancien=1")).text()
   const header=html.match(/<header class="head">([\s\S]*?)<\/header>/)[1]
   assert.match(header, /Caractère<small>Agency<\/small>[\s\S]*?href="\/live#arene">Enchérir sur une case<\/a>[\s\S]*?id="state"/)
   assert.equal((html.match(/class="hero-logo imagebox"/g)||[]).length,1)
@@ -100,8 +100,8 @@ test("OBS header has bidding between the wordmark and LIVE status; one logo rota
 })
 
 test("both views preserve the current logo after bid protection and remove the editorial takeover",async()=>{
-  const direct=await load(new URL("direct/route.ts",root)).GET().text()
-  const auction=await (await load(new URL("route.ts",root)).GET(new Request("https://www.caracteredz.com/live"))).text()
+  const direct=await load(new URL("direct/route.ts",root)).GET(new Request("https://www.caracteredz.com/live/direct?ancien=1")).text()
+  const auction=await (await load(new URL("route.ts",root)).GET(new Request("https://www.caracteredz.com/live?ancien=1"))).text()
   for(const html of [direct,auction]){
     assert.doesNotMatch(html,/isSchweppesLook|baselineMarks|featuredZones/)
     assert.match(html,/image=display|searchParams\.get\("image"\)/)

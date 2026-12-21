@@ -97,6 +97,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          <a href="/live/direct" className={styles.liveLink}>Top 9 en direct</a>
         </nav>
 
         <div className={styles.right}>
@@ -166,6 +167,8 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          <a href="/live/direct" onClick={fermer} className={styles.fort}>Top 9 en direct</a>
+          <a href="/live" onClick={fermer} className={styles.fort}>Espace marques</a>
           {SECONDAIRE.map((l) => (
             <Link key={l.href} href={l.href} onClick={fermer}>
               {l.label}
