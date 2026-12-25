@@ -1,0 +1,5 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { guides } from '@/lib/seo-guides'
+export const metadata: Metadata = {title:'Guides de personnalisation textile en Algérie',description:'Conseils Caractère pour choisir t-shirts, polos, hoodies, broderie, DTF et cadeaux personnalisés.',alternates:{canonical:'/guides'}}
+export default function Guides(){return <main className="mx-auto max-w-4xl px-6 py-12 bg-white text-slate-900"><Link href="/" className="underline">← Caractère</Link><h1 className="my-6 text-4xl font-black">Les guides Caractère</h1><p className="mb-8 text-lg">Choisissez le vêtement et le marquage adaptés à votre projet.</p><div className="grid gap-5 md:grid-cols-2">{guides.map(g=><article key={g.slug} className="rounded-2xl border border-slate-200 p-6"><h2 className="text-2xl font-bold"><Link href={'/guides/'+g.slug}>{g.title}</Link></h2><p className="my-3">{g.lead}</p><Link className="font-bold underline" href={'/guides/'+g.slug}>Lire le guide →</Link></article>)}</div></main>}
