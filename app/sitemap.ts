@@ -36,10 +36,8 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
   return routes.map(({ path, priority, changeFrequency }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: now,
     changeFrequency,
     priority,
   }))
