@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Identité de l'entreprise sur toutes les pages : c'est ce bloc que
             Google et les assistants IA lisent pour savoir qui publie le site. */}
-        <JsonLd data={jsonLdGraph(organizationLd, localBusinessLd)} />
+        <JsonLd data={jsonLdGraph(organizationLd, localBusinessLd, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'Caractère Store', inLanguage: 'fr-DZ', publisher: { '@id': `${SITE_URL}/#organization` } })} />
       </head>
       <body className="font-sans">{children}<WhatsAppContact /></body>
     </html>
