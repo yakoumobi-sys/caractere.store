@@ -21,6 +21,10 @@ Localisation : Alger, Algérie — livraison nationale
 Langues : français, arabe
 Devise : dinar algérien (DA / DZD)
 
+## Le caractérisé
+
+Caractère propose aussi le caractérisé : le vêtement devient le logo. Le design extrait un élément de l’identité visuelle et l’intègre au textile, plutôt que de simplement agrandir le logo. Voir les exemples et demander une simulation : ${SITE_URL}/.
+
 ## Offre entreprises (B2B)
 
 Page principale : ${SITE_URL}/entreprises
