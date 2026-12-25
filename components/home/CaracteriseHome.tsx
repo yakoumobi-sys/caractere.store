@@ -80,7 +80,7 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
           <Link href="/kit-creatif" className={styles.miniWorld}><h3>Caractère DIY</h3><p>Créez votre propre T-shirt chez vous.</p><span>Découvrir le kit</span></Link>
           <Link href="/print-on-demand" className={styles.miniWorld}><h3>Créer sa marque</h3><p>Donnez vie à vos designs, pièce par pièce.</p><span>Print on Demand</span></Link>
         </div>
-        <div className={styles.secondaryLinks}><Link href="/one-piece">Hoodies One Piece</Link><Link href="/privilege">Caractère Privilège</Link><Link href="/devis-express">Devis express</Link></div>
+        <div className={styles.secondaryLinks}><Link href="/one-piece">Hoodies One Piece</Link><Link href="/privilege">Caractère Privilège</Link><Link href="/devis-express">Devis express</Link><Link href="/guides">Guides de personnalisation</Link></div>
       </section>
       <section className={styles.finalCta}>
         <h2>Votre marque.<br/>Votre tenue.</h2>
