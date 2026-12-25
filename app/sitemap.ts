@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { guides } from '@/lib/seo-guides'
 import { ONI_PRODUCTS, ONI_ROOT } from '@/lib/oni-dragon'
 import { SECTEURS } from '@/lib/entreprises-data'
 
@@ -10,6 +11,8 @@ const SITE_URL = 'https://www.caracteredz.com'
 // noindex) ni /api/*.
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/guides', priority: 0.7, changeFrequency: 'monthly' },
+  ...guides.map(g => ({ path: '/guides/' + g.slug, priority: 0.8, changeFrequency: 'monthly' as const })),
   { path: '/entreprises', priority: 0.9, changeFrequency: 'weekly' },
   // Pages secteur : une entrée par métier équipé, générée depuis la même
   // source que les pages elles-mêmes pour qu'aucune URL ne puisse manquer.
