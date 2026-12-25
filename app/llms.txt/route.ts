@@ -52,6 +52,15 @@ ${SECTEURS.map(s => `- ${s.nom} : ${s.description} → ${SITE_URL}/entreprises/$
 
 ${FAQ_ENTREPRISES.map(f => `Q : ${f.q}\nR : ${f.r}`).join('\n\n')}
 
+## Guides de personnalisation textile
+
+- T-shirts personnalisés en Algérie : ${SITE_URL}/guides/t-shirt-personnalise-algerie
+- Broderie personnalisée à Alger : ${SITE_URL}/guides/broderie-alger
+- Impression DTF textile en Algérie : ${SITE_URL}/guides/impression-dtf-algerie
+- Hoodies personnalisés en Algérie : ${SITE_URL}/guides/hoodie-personnalise
+- Polos personnalisés pour entreprises : ${SITE_URL}/guides/polos-personnalises
+- Cadeaux d'entreprise personnalisés en Algérie : ${SITE_URL}/guides/cadeaux-entreprise-algerie
+
 ## Autres pages
 
 - Accueil : ${SITE_URL}/
