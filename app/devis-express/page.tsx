@@ -1,3 +1,4 @@
+import { PRODUITS } from '@/lib/produits'
 import type { Metadata } from 'next'
 import DevisExpressClient from '@/components/devis-express/DevisExpressClient'
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default function DevisExpressPage() {
-  return <DevisExpressClient />
+export default function DevisExpressPage({ searchParams }: { searchParams: { article?: string } }) {
+  const model = PRODUITS.find(p => p.id === searchParams.article)
+  return <DevisExpressClient key={model?.id ?? 'new'} model={model?.nom} />
 }

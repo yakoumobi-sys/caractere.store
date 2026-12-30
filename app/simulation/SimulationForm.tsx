@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import { useEffect, useRef, useState } from 'react'
+import { Brand, Icon } from '@/components/layout/Studio'
 import styles from './simulation.module.css'
 
 const NUMBER = '213557440522'
@@ -31,12 +32,16 @@ function trackSimulation(event: string, parameters: Record<string, string> = {})
 }
 
 export default function SimulationForm({ productId, caracterise }: { productId?: string; caracterise: boolean }) {
-  const products = caracterise ? CARACTERISE_PRODUCTS : PRODUCTS
+  const products = PRODUCTS
   const initialProduct = products.find(item => item.id === productId || item.id === PRODUCT_ALIASES[productId ?? ''])
   const [product, setProduct] = useState<string>(initialProduct?.label ?? (caracterise ? 'T-shirt' : 'Polo'))
-  const [example, setExample] = useState(0)
-  const examples = [{name:'Ifri',file:'ifri'},{name:'El Mordjene',file:'el-mordjene'},{name:'Djezzy',file:'djezzy'},{name:'Tasty Crusty',file:'tasty'}]
-  const selectedProduct = products.find(item => item.label === product)
+  const selected = products.find(item => item.label === product) ?? products[0]
+  const id = selected.id
+  const signature = CARACTERISE_PRODUCTS.some(p => p.id === id) && caracterise
+  const canPreview = ['polo','tshirt','casquette','hoodie','tote-bag'].includes(id)
+  const hasCampaign = ['polo','tshirt','hoodie'].includes(id)
+  const [placement, setPlacement] = useState('center')
+  const position = ['polo','tshirt','hoodie'].includes(id) ? placement : 'center'
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [quantity, setQuantity] = useState('')
@@ -64,7 +69,7 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
       setError('Choisissez un fichier PNG, JPG, WEBP ou PDF.'); return
     }
     if (!next.size || next.size > MAX_BYTES) {
-      setError('Votre logo doit peser moins de 4 Mo. Choisissez un fichier plus léger.'); return
+      setError('Votre logo doit peser 4 Mo maximum. Choisissez un fichier plus léger.'); return
     }
     setFile(next)
     trackSimulation('logo_selected', { product })
@@ -77,12 +82,13 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
   }
 
   function message(url?: string) {
-    const request = caracterise
+    const request = signature
       ? 'Bonjour Caractère, je souhaite une simulation gratuite pour un vêtement caractérisé.'
       : 'Bonjour Caractère, je souhaite une simulation gratuite avec mon logo.'
     return [
       request,
       product && `Article : ${product}`,
+      canPreview && preview && (position === 'heart' ? 'Emplacement souhaité : côté cœur' : 'Emplacement souhaité : au centre'),
       quantity && `Quantité : ${quantity}`,
       url ? `Mon logo : ${url}` : 'Je vais joindre mon logo ici.',
     ].filter(Boolean).join('\n')
@@ -129,113 +135,69 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
       await navigator.share({ files: [file], title: 'Simulation gratuite Caractère', text: message().replace('Je vais joindre mon logo ici.', 'Mon logo est joint.') })
       setShareNote('Vérifiez l’envoi dans votre conversation WhatsApp avec Caractère.')
     } catch (cause) {
-      if (!(cause instanceof Error && cause.name === 'AbortError')) setShareNote('Le partage est indisponible ici. Utilisez le bouton WhatsApp : le lien de votre logo sera inclus.')
+      if (!(cause instanceof Error && cause.name === 'AbortError')) setShareNote('Le partage est indisponible ici. Utilisez le bouton WhatsApp. Le lien de votre logo sera inclus.')
     }
   }
 
-  return (
-    <main className={`${styles.page} ${caracterise ? `${styles.caracterise} ads-simulation` : ''}`}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Caractère, accueil">Caractère<span>®</span></Link>
-        {caracterise ? <span className="ads-trust">Simulation gratuite · Sans engagement</span> : <Link href="/produits" className={styles.catalogue}>Voir les vêtements</Link>}
-      </header>
-      <div className={styles.layout}>
-        <section className={styles.intro}>
-          <p className={styles.badge}><span aria-hidden="true" />{caracterise ? "Le vêtement devient votre logo" : "Simulation gratuite"}</p>
-          <h1>{caracterise ? "Votre logo mérite du caractère." : <>Votre logo mérite<br />du caractère.</>}</h1>
-          <p className={styles.lead}>{caracterise ? "Ne portez pas simplement votre logo. Portez votre identité. Découvrez gratuitement à quoi pourrait ressembler votre tenue caractérisée." : <>Voyez votre logo sur nos vêtements<br className={styles.desktopBreak} /> avant de commander.</>}</p>
-          {caracterise && <div className="ads-proof">
-            <div className="ads-tabs" role="group" aria-label="Exemples de caractérisation">
-              {examples.map((item, i) => <button type="button" key={item.file} aria-pressed={example === i} onClick={() => setExample(i)}>{item.name}</button>)}
-            </div>
-            <figure className="ads-comparison">
-              <img src={'/images/caracterise/comparatifs/' + examples[example].file + '.webp'} alt={examples[example].name + ' : comparaison entre vêtement classique et caractérisé'} width={720} height={720} fetchPriority="high" />
-              <figcaption>Concept créatif · Collaboration non officielle.</figcaption>
-            </figure>
-            <a className="ads-cta" href="#form-title">Je veux voir mon logo caractérisé</a>
-            <p className="ads-assurance">Gratuit · Sans engagement · Dès 1 pièce</p>
-          </div>}
-          {!caracterise && selectedProduct?.cutout && <div className={styles.productStage}>
-            <img src={selectedProduct.cutout} alt={`${selectedProduct.label} à personnaliser`} className={styles.polo} />
-            <div className={styles.logoCard}>
-              {preview ? <img src={preview} alt="Votre logo sélectionné" /> : <span>{file ? 'Votre logo PDF' : 'Votre logo ici'}</span>}
-              <small>{file ? 'Logo sélectionné' : 'Et si on essayait ?'}</small>
-            </div>
-            <p className={styles.stageCaption}>La simulation sera préparée par notre équipe.</p>
-          </div>}
-        </section>
-        <section className={styles.formPanel} aria-labelledby="form-title">
-          <h2 id="form-title">{caracterise ? "Recevez votre simulation gratuite." : "On commence par votre logo."}</h2>
-          <p className={styles.formIntro}>Choisissez votre vêtement et ajoutez votre logo. Notre équipe prépare votre design : vous le découvrez avant de commander.</p>
-          {caracterise && <div className="ads-steps"><span><b>1</b> Votre vêtement</span><span><b>2</b> Votre logo</span><span><b>3</b> WhatsApp</span></div>}
-          <form onSubmit={send}>
-            <fieldset disabled={busy} className={styles.fields}>
-              <div className={styles.options}>
-                <label>Sur quel article ?
-                  <select value={product} required onChange={event => { setProduct(event.target.value); setPrepared(false) }}>
-                    {caracterise && <option value="" disabled>Choisir un vêtement</option>}
-                    {products.map(item => <option key={item.id} value={item.label}>{item.label}</option>)}
-                  </select>
-                </label>
-                <label>Quantité <span>(facultatif)</span><input type="number" min="1" max="100000" step="1" inputMode="numeric" placeholder="Ex. 20" value={quantity} onChange={event => { setQuantity(event.target.value); setPrepared(false) }} /></label>
-              </div>
-              <label className={styles.upload} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); chooseFile(event.dataTransfer.files[0]) }}>
-                <input ref={input} type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.png,.jpg,.jpeg,.webp,.pdf" onChange={event => { chooseFile(event.target.files?.[0]); event.target.value = '' }} aria-label="Ajouter votre logo" aria-describedby="file-help" />
-                {preview ? <img src={preview} alt="Aperçu du logo ajouté" className={styles.thumbnail} /> : <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" /></svg>}
-                <strong>{file ? file.name : 'Ajoutez votre logo'}</strong>
-                <span id="file-help">{file ? 'Appuyez pour changer de fichier' : 'PNG, JPG, WEBP ou PDF · 4 Mo maximum'}</span>
-              </label>
-              <p className={styles.privacy}>En continuant, votre logo sera chargé pour que notre équipe puisse l’ouvrir depuis votre message WhatsApp.</p>
-              <button type="submit" className={styles.submit} style={{background: "#124e3d", color: "#fff"}} aria-busy={busy}>{busy ? 'Préparation de votre logo…' : 'Recevoir ma simulation gratuite sur WhatsApp'}</button>
-            </fieldset>
-            <p className={styles.hint}>Confirmez l’envoi dans WhatsApp pour que notre équipe reçoive votre demande.</p>
-            {caracterise && <a className="ads-alternative" href={whatsapp()} onClick={() => trackSimulation("whatsapp_direct", { product })}>Pas de logo sous la main ? Envoyez-le directement sur WhatsApp.</a>}
-            {error && <div className={styles.error} role="alert">{error}<a href={whatsapp()}>Contacter Caractère directement</a></div>}
-            {prepared && <div className={styles.ready} role="status"><strong>Votre demande est prête.</strong><p>Si WhatsApp ne s’est pas ouvert, utilisez le lien ci-dessous. Le message reste à envoyer.</p><a href={whatsapp(logoUrl)}>Ouvrir WhatsApp Caractère</a></div>}
-            {file && canShare && <div className={styles.fileShare}><button type="button" disabled={busy} onClick={shareFile}>Partager aussi le fichier image ou PDF</button><p>Choisissez WhatsApp, puis Caractère au 0557 44 05 22.</p></div>}
-            {shareNote && <p role="status" className={styles.hint}>{shareNote}</p>}
-          </form>
-          <div className={styles.reassurance}><span>Gratuit</span><span>Sans engagement</span><span>Dès 1 pièce</span></div>
-        </section>
+  const mockup = Boolean(preview && canPreview)
+  const sample = 'image' in selected ? selected.image : selected.cutout
+
+  return <div className={styles.page}>
+    <header className={styles.header}>
+      <Brand />
+      <Link href="/produits">Catalogue <Icon name="corner" size={16}/></Link>
+    </header>
+    <main className={styles.layout}>
+      <div className={styles.intro}>
+        <p className={styles.tag}>Gratuit · Sans engagement</p>
+        <h1>Votre simulation.</h1>
+        <p>Ajoutez votre logo. Notre atelier vous propose un design sur WhatsApp avant fabrication.</p>
       </div>
-      {caracterise && <section className="ads-faq" aria-label="Questions fréquentes">
-        <h2>Avant de commander, voyez la différence.</h2>
-        <details><summary>La simulation est-elle vraiment gratuite ?</summary><p>Oui. Vous découvrez une proposition de design sans engagement avant de décider de commander.</p></details>
-        <details><summary>Est-ce possible pour une seule pièce ?</summary><p>Oui, nous proposons la personnalisation dès une pièce.</p></details>
-        <details><summary>Comment connaître le prix ?</summary><p>Notre équipe vous communique le prix selon le vêtement, le design et la quantité après votre demande.</p></details>
-        <a className="ads-cta" href="#form-title">Voir mon logo caractérisé gratuitement</a>
-      </section>}
-      <style jsx global>{`
-        .ads-simulation{--c-bg:#f6f5ef;--c-text:#17231e;--c-text-dim:#536059;--c-accent:#124e3d;--c-line:#d4d9d0;background:#f6f5ef;color:#17231e}
-        .ads-simulation header{padding-top:16px;padding-bottom:16px}
-        .ads-trust{font-size:11px;font-weight:600;text-align:right;color:#536059;max-width:145px}
-        .ads-simulation h1{max-width:unset!important;font-weight:650!important;letter-spacing:-.035em!important}
-        .ads-simulation section[aria-labelledby="form-title"]{background:#fff;border:1px solid #d4d9d0;box-shadow:0 12px 40px #17231e0a}
-        .ads-proof{margin-top:18px;max-width:520px}
-        .ads-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
-        .ads-tabs button{white-space:nowrap;border:1px solid #bdc9be;border-radius:3px;padding:9px 12px;font-size:14px;color:#34483d;background:#fff;cursor:pointer;min-height:40px}
-        .ads-tabs button[aria-pressed="true"]{background:#17231e;border-color:#17231e;color:#fff;font-weight:700}
-        .ads-comparison{margin:0}
-        .ads-comparison img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;background:#fff;border-radius:3px}
-        .ads-comparison figcaption{font-size:10px;color:#536059;text-align:center;margin:7px 0 12px}
-        .ads-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#124e3d;color:#fff!important;font-size:15px;font-weight:750;padding:15px 14px;min-height:50px;border-radius:3px;text-decoration:none;text-align:center}
-        .ads-assurance{text-align:center;font-size:12px;color:#536059;margin:9px 0}
-        .ads-steps{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 17px;font-size:11px;color:#536059}
-        .ads-steps b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e8f4eb;color:#124e3d;margin-right:3px}
-        .ads-simulation fieldset>label{margin-top:16px;background:#edf1e8;border-color:#9bb39f}
-        .ads-simulation fieldset>div:first-child{margin-top:0}
-        .ads-simulation button[type="submit"]{min-height:58px;padding:12px 15px;line-height:1.3}
-        .ads-alternative{display:block;text-align:center;font-size:12px;color:#124e3d;text-decoration:underline;margin:14px 0}
-        .ads-faq{max-width:740px;margin:40px auto 0}
-        .ads-faq h2{font-size:24px;font-weight:750;line-height:1.2;margin:0 0 16px}
-        .ads-faq details{border-bottom:1px solid #d4d9d0;padding:14px 0}
-        .ads-faq summary{font-size:14px;font-weight:650;cursor:pointer}
-        .ads-faq details p{font-size:14px;line-height:1.6;color:#536059;margin:10px 0 0}
-        .ads-faq .ads-cta{margin-top:20px}
-        .ads-simulation #form-title{scroll-margin-top:24px}
-        @media(max-width:760px){.ads-simulation{padding-left:16px;padding-right:16px}.ads-simulation header+div{margin-top:22px;gap:19px}.ads-simulation h1{font-size:clamp(33px,8.5vw,42px)!important}.ads-simulation header+div>section:first-child>p{margin-top:9px;margin-bottom:9px}.ads-proof{margin-top:12px}.ads-comparison img{max-height:285px}.ads-simulation section[aria-labelledby="form-title"]{padding:20px 16px}.ads-simulation .ads-faq{margin-top:28px}}
-      `}</style>
-      <footer className={styles.footer}><p>Votre logo. Nos vêtements. Votre caractère.</p><span>Aïn Benian, Alger</span></footer>
+      <figure className={styles.stage} aria-label="Aperçu du vêtement">
+        {mockup ? <div className={styles.garment} data-product={id}>
+          <img alt={product} src={'/images/studio/base-'+id+'.webp'}/>
+          <img className={styles.print} data-placement={position} alt="Placement indicatif de votre logo" src={preview}/>
+        </div> : hasCampaign ?
+          <img className={styles.campaign} alt={product+' personnalisé'} src={'/images/studio/'+id+'.webp'}/> :
+          <img className={sample ? styles.sample : styles.campaign} alt={sample ? product : 'Exemples de vêtements'} src={sample || '/images/campaign/hero.webp'}/>}
+        <figcaption>{mockup ? 'Aperçu indicatif · Design à valider avec l’atelier' : sample ? 'Exemple · '+product : 'L’atelier vous conseille'}</figcaption>
+      </figure>
+      <form id="form-title" className={styles.form} onSubmit={send}>
+        <fieldset disabled={busy} className={styles.fields}>
+          <div className={styles.options}>
+            <label>Vêtement
+              <select value={product} required onChange={e => { setProduct(e.target.value); setPrepared(false); setShareNote('') }}>
+                {products.map(item => <option key={item.id} value={item.label}>{item.label}</option>)}
+              </select>
+            </label>
+            <label>Quantité <span>(facultatif)</span>
+              <input type="number" min="1" max="100000" step="1" inputMode="numeric" placeholder="Ex. 20" value={quantity} onChange={e => { setQuantity(e.target.value); setPrepared(false) }}/>
+            </label>
+          </div>
+          <label className={styles.upload} onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); chooseFile(e.dataTransfer.files[0]) }}>
+            <input ref={input} type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.png,.jpg,.jpeg,.webp,.pdf" onChange={e => { chooseFile(e.target.files?.[0]); e.target.value = '' }} aria-label="Ajouter votre logo" aria-describedby="file-help"/>
+            {preview ? <img src={preview} alt="Votre logo" onError={() => setPreview('')}/> : <Icon name="upload" size={25}/>}
+            <strong>{file ? file.name : 'Ajouter mon logo'}</strong>
+            <span id="file-help">{file ? 'Appuyez pour changer de fichier' : 'PNG, JPG, WebP ou PDF · 4 Mo maximum'}</span>
+          </label>
+          {mockup && hasCampaign && <div className={styles.positions} role="group" aria-label="Position du logo">
+            {['center','heart'].map(pos => <button key={pos} type="button" aria-pressed={pos===position} onClick={() => {setPlacement(pos);setPrepared(false)}}>
+              {pos==='heart'?'Côté cœur':'Au centre'}
+            </button>)}
+          </div>}
+          <p className={styles.hint}>En continuant, vous créez un lien vers votre logo. Confirmez l’envoi du message dans WhatsApp pour le partager avec l’atelier.</p>
+          <button type="submit" className={styles.submit} aria-busy={busy}>{busy ? 'Préparation…' : 'Continuer sur WhatsApp'}<Icon name="arrow"/></button>
+        </fieldset>
+        {error && <div className={styles.error} role="alert">{error}</div>}
+        {prepared && <div className={styles.ready} role="status">Votre message est prêt. <a href={whatsapp(logoUrl)}>Ouvrir WhatsApp</a></div>}
+        {!prepared && <a className={styles.alternative} href={whatsapp()} onClick={() => trackSimulation('whatsapp_direct',{product})}>Joindre mon logo directement dans WhatsApp</a>}
+        {file && canShare && <div className={styles.share}><button type="button" onClick={shareFile}>Partager le fichier original</button> avec Caractère au 0557 44 05 22.</div>}
+        {shareNote && <p role="status" className={styles.hint}>{shareNote}</p>}
+      </form>
     </main>
-  )
+    <footer className={styles.footer}>
+      <Link href="/#comparatif">Voir des exemples <Icon name="corner" size={16}/></Link>
+      <Link href="/devis-express">Demander un devis <Icon name="corner" size={16}/></Link>
+    </footer>
+  </div>
 }

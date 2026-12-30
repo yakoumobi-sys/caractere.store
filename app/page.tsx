@@ -4,7 +4,7 @@ import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import CaracteriseHome from '@/components/home/CaracteriseHome'
 
 const title = 'Caractère — Vêtements personnalisés et caractérisés en Algérie'
-const description = 'Le vêtement devient le logo. Personnalisez vos t-shirts, polos et gilets avec Caractère, atelier à Alger. Demandez votre simulation gratuite.'
+const description = 'T-shirts, polos, hoodies et tenues de travail personnalisés à Alger dès une pièce. Simulation gratuite avant fabrication. Livraison dans les 58 wilayas.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     url: '/',
     type: 'website',
     locale: 'fr_DZ',
-    images: ['/images/caracterise/atelier/tshirt-yalidine.webp'],
+    images: ['/images/studio/tshirt.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/caracterise/atelier/tshirt-yalidine.webp'],
+    images: ['/images/studio/tshirt.webp'],
   },
 }
 

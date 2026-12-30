@@ -81,8 +81,8 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUE = "#17231e";
-const BLUE_PALE = "#f0f2eb";
+const BLUE = "#101114";
+const BLUE_PALE = "#f2f5f9";
 
 /** Le graphe JSON-LD complet de la page : entreprise, service, offres, FAQ, fil d'Ariane. */
 const structuredData = jsonLdGraph(
@@ -162,11 +162,11 @@ export default function EntreprisesPage() {
         {/* ── Fil d'Ariane visible : Google l'affiche dans les résultats ── */}
         <nav
           aria-label="Fil d'Ariane"
-          className="max-w-[980px] mx-auto px-6 pt-6"
+          className="max-w-[1420px] mx-auto px-[4vw] pt-6"
         >
           <ol
             className="flex gap-2 text-[12px] list-none"
-            style={{ color: "#6B7280" }}
+            style={{ color: "#576071" }}
           >
             <li>
               <Link href="/" className="no-underline hover:underline">
@@ -185,12 +185,12 @@ export default function EntreprisesPage() {
           <h1 id="enterprise-title">
             Une équipe.
             <br />
-            <span>Une même identité.</span>
+            <span>Une identité.</span>
           </h1>
           <p className={styles.lead}>
             Polos, t-shirts et vêtements de travail personnalisés.
             <br />
-            Vous gérez votre entreprise. Nous habillons votre équipe.
+            Choisissez les tailles et les couleurs. On adapte votre logo à chaque pièce.
           </p>
           <div className={styles.actions}>
             <a
@@ -213,7 +213,7 @@ export default function EntreprisesPage() {
           </div>
           <div className={styles.heroImage}>
             <Image
-              src="/images/campaign/entreprise.webp"
+              src="/images/campaign/entreprise-uniformes.webp"
               alt="Une équipe de professionnels en uniformes personnalisés coordonnés"
               fill
               priority
@@ -275,7 +275,7 @@ export default function EntreprisesPage() {
                   </h3>
                   <p
                     className="text-[12px] leading-relaxed"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#576071" }}
                   >
                     {s.tenues
                       .slice(0, 2)
@@ -353,7 +353,7 @@ export default function EntreprisesPage() {
                       </th>
                       <td
                         className="text-[13px] p-3"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#576071" }}
                       >
                         {p.detail}
                       </td>
@@ -381,7 +381,7 @@ export default function EntreprisesPage() {
                 >
                   <p
                     className="text-[13px] font-semibold mb-1"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#576071" }}
                   >
                     {p.volume}
                   </p>
@@ -393,7 +393,7 @@ export default function EntreprisesPage() {
                   </p>
                   <p
                     className="text-[12px] leading-relaxed"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#576071" }}
                   >
                     {p.detail}
                   </p>
@@ -441,7 +441,7 @@ export default function EntreprisesPage() {
                   </h3>
                   <p
                     className="text-[12px] font-semibold mb-3"
-                    style={{ color: "#0EA5E9" }}
+                    style={{ color: "#103fdb" }}
                   >
                     Idéal pour : {t.ideal}
                   </p>
@@ -488,7 +488,7 @@ export default function EntreprisesPage() {
                     </h3>
                     <p
                       className="text-[13px] leading-relaxed"
-                      style={{ color: "#6B7280" }}
+                      style={{ color: "#576071" }}
                     >
                       {e.detail}
                     </p>

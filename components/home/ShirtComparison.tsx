@@ -2,31 +2,38 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import styles from './Entree.module.css'
+import { Icon } from '@/components/layout/Studio'
+import s from './Entree.module.css'
 
 const concepts = [
-  { name: 'Ifri', file: 'ifri', detail: 'Sur le modèle classique, les montagnes tiennent dans le logo côté cœur. Sur le T-shirt caractérisé, elles deviennent un motif reconnaissable.' },
-  { name: 'El Mordjene', file: 'el-mordjene', detail: 'Le logo côté cœur laisse place à des courbes chocolat et noisette sur un T-shirt crème.' },
-  { name: 'Hamoud Boualem', file: 'hamoud', detail: 'Le lion devient un élément du design, au-delà du petit logo classique.' },
-  { name: 'Tasty Crusty', file: 'tasty', detail: 'Les palmiers du logo deviennent un grand motif rose sur le T-shirt noir.' },
-  { name: 'Djezzy', file: 'djezzy', detail: 'Le triangle rouge du logo devient le motif principal du T-shirt, dessiné en blanc sur le flanc.' },
+  ['Ifri','ifri','Les montagnes du logo se déploient sur le bas du t-shirt. Deux lignes bleues suivent le relief.'],
+  ['Djezzy','djezzy','On garde la pointe du triangle et on la prolonge sur le flanc du t-shirt.'],
+  ['El Mordjene','el-mordjene','Les deux couleurs de la pâte à tartiner deviennent des courbes sur le coton crème.'],
+  ['Tasty Crusty','tasty','Les palmiers et les bandes roses donnent au motif sa forme, même de loin.'],
+  ['Hamoud Boualem','hamoud','Le lion du logo prend place sur le côté, dessiné en noir sur fond jaune.'],
 ]
 
 export default function ShirtComparison({ simulation }: { simulation: string }) {
   const [index, setIndex] = useState(0)
-  const concept = concepts[index]
-  const image = <img src={'/images/caracterise/comparatifs/' + concept.file + '.webp'} loading="lazy" decoding="async" alt={'Comparatif ' + concept.name + ' : T-shirt classique et Signature Caractère.'} />
-  return <section className={styles.compare} id="comparatif" aria-labelledby="compare-title">
-    <h2 id="compare-title">Un logo imprimé. Une identité portée.</h2>
-    <div className={styles.brands} role="group" aria-label="Choisir une marque à comparer">
-      {concepts.map((item, i) => <button type="button" key={item.file} aria-pressed={i === index} onClick={() => setIndex(i)}>{item.name}</button>)}
-    </div>
-    <figure aria-live="polite">
-      <div className={styles.comparisonImage}>
-        {concept.file === 'hamoud' ? <Link href={simulation} aria-label="Demander ma simulation gratuite">{image}</Link> : image}
+  const [brand,file,detail] = concepts[index]
+  return <section className={s.compare} id="comparatif" aria-labelledby="compare-title">
+    <div className={s.wrap}>
+      <div className={s.compareIntro}>
+        <p className={s.eyebrow}>La touche Caractère</p>
+        <h2 id="compare-title">Du logo au motif.</h2>
+        <p>On reprend un détail de votre logo pour créer un vêtement reconnaissable au premier regard.</p>
       </div>
-      <figcaption>{concept.detail}</figcaption>
-    </figure>
-    <small>Concepts créatifs · Collaborations non officielles.</small>
+      <div className={s.brands} role="group" aria-label="Choisir une marque à comparer">
+        {concepts.map(([name], i) => <button type="button" key={name} aria-pressed={i === index} onClick={() => setIndex(i)}>{name}</button>)}
+      </div>
+      <figure className={s.comparisonImage}>
+        <img src={'/images/caracterise/comparatifs/'+file+'.webp'} loading="lazy" decoding="async" alt={brand+' en version classique et en version Caractère'}/>
+      </figure>
+      <div className={s.compareEnd}>
+        <p aria-live="polite">{detail}</p>
+        <small>Concepts créatifs, sans partenariat officiel avec les marques.</small>
+        <Link className={s.textLink} href={simulation}>Essayer avec mon logo <Icon name="arrow" size={17}/></Link>
+      </div>
+    </div>
   </section>
 }

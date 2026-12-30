@@ -9,10 +9,10 @@ import styles from "./DevisExpress.module.css";
 const WA = "https://wa.me/213557440522";
 const copy = {
   fr: {
-    eyebrow: "VOTRE PROJET COMMENCE ICI",
-    title: "Une idée.\nUn devis sur mesure.",
+    eyebrow: "CARACTÈRE · ALGER",
+    title: "Votre devis gratuit.",
     intro:
-      "Dites-nous ce que vous imaginez. Notre équipe vous recontacte pour préciser le rendu, le prix et le délai.",
+      "Indiquez le modèle et la quantité. Notre équipe vous recontacte pour préciser le prix et le délai.",
     name: "Votre nom",
     phone: "Téléphone",
     domain: "Votre projet",
@@ -72,7 +72,7 @@ const copy = {
   },
 };
 
-export default function DevisExpressClient() {
+export default function DevisExpressClient({ model }: { model?: string }) {
   const [lang, setLang] = useState<"fr" | "ar">("fr");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -272,7 +272,8 @@ export default function DevisExpressClient() {
               </div>
               <label>
                 {t.product}
-                <select name="produit" defaultValue="À conseiller">
+                <select name="produit" defaultValue={model ?? "À conseiller"}>
+                  {model && <option value={model}>{model}</option>}
                   <option value="À conseiller">
                     {lang === "fr"
                       ? "Je souhaite être conseillé(e)"
@@ -350,7 +351,7 @@ export default function DevisExpressClient() {
           )}
         </section>
       </main>
-      <Footer />
+      <Footer compact />
     </div>
   );
 }
