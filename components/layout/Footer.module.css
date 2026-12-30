@@ -1,135 +1,26 @@
-/* Pied de page partagé — tokens de app/globals.css.
-   Même raison que la Navbar : plus de <style> en ligne, qui provoquait
-   une divergence d'hydratation entre le HTML serveur et le client. */
-
-.root {
-  --c-bg: #f1efe9;
-  --c-text: #242620;
-  --c-text-dim: #536059;
-  --c-line: #d4d9d0;
-  --c-accent: #124e3d;
-  background: var(--c-bg);
-  color: var(--c-text);
-  border-top: 1px solid var(--c-line);
-  padding-block: 48px 110px;
+.root{background:#101115;color:#bcc1cb;font:440 14px/1.45 var(--font-inter),sans-serif}
+.wrap{max-width:1800px;margin:auto;padding:clamp(40px,5vw,80px) clamp(20px,5vw,92px) 76px}
+.main,.contacts{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:32px}
+.main nav{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.root a:hover,.root strong{color:white}
+.root strong{font-weight:630}
+.root a:focus-visible{outline:2px solid white;outline-offset:3px}
+.main strong{margin-bottom:6px}
+.identity>a:first-child{filter:invert(1);mix-blend-mode:screen}
+.identity p{max-width:260px;margin:16px 0}
+.identity>a:last-child,.contacts strong,.project,.project a,.base{display:flex;align-items:center;gap:10px}
+.contacts{grid-template-columns:repeat(3,1fr);margin:40px 0 26px;border-block:1px solid #33363d;padding-block:27px}
+.contacts strong{margin-bottom:5px}
+.base{font-size:13px;flex-wrap:wrap;gap:18px}
+.base span{margin-right:auto}
+.project{justify-content:space-between;flex-wrap:wrap;gap:25px;border-bottom:1px solid #33363d;padding-bottom:36px;margin-bottom:40px;color:#fff}
+.project h2{font-size:clamp(30px,3vw,50px);font-weight:640;line-height:1.08;letter-spacing:-.05em}
+.project a{background:#fff;color:#101115;font-weight:610;padding:14px 24px;border-radius:50px}
+.project a:hover{background:#103fdb}
+@media(max-width:850px){.main{grid-template-columns:repeat(3,1fr)}.identity{grid-column:1/-1}}
+@media(max-width:620px){
+ .main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.root{font-size:13px}
+ .identity{grid-column:auto}.identity>a:first-child{font-size:12px}
+ .contacts{grid-template-columns:1fr;gap:20px}.contacts a{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .contacts strong{margin:0}.base span{width:100%}.wrap{padding-bottom:96px}
 }
-.grille {
-  display: grid;
-  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--c-line);
-}
-.grille > * {
-  min-width: 0;
-}
-.marque {
-  font-family: var(--font-inter), Arial, sans-serif;
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  margin-bottom: 12px;
-}
-.baseline {
-  color: var(--c-text-dim);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  max-width: 320px;
-}
-.titre {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--c-text-dim);
-  margin-bottom: 16px;
-}
-.liste {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-.liste a,
-.liste span {
-  display: inline-block;
-  min-height: 26px;
-  padding-block: 4px;
-  color: var(--c-text-dim);
-  font-size: 0.875rem;
-  text-decoration: none;
-  overflow-wrap: break-word;
-}
-.liste a:hover {
-  color: var(--c-text);
-}
-.bas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 26px;
-}
-.bas p,
-.bas a {
-  color: var(--c-text-dim);
-  font-size: 0.8125rem;
-  text-decoration: none;
-  overflow-wrap: break-word;
-}
-.bas a {
-  display: inline-block;
-  min-height: 26px;
-  padding-block: 4px;
-}
-.bas a:hover {
-  color: var(--c-text);
-}
-.bas nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-@media (max-width: 900px) {
-  .grille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
-  }
-  .marqueBloc {
-    grid-column: 1 / -1;
-  }
-}
-
-.intro { max-width: 640px; margin-bottom: 28px; }
-.intro h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.1; letter-spacing: -.045em; margin-bottom: 16px; }
-.intro > p:last-child { color: var(--c-text-dim); line-height: 1.6; }
-.navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 6vw, 80px); }
-.navigation a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 72px; padding: 18px 0; border-bottom: 1px solid var(--c-line); font-size: clamp(16px, 2.4vw, 26px); color: var(--c-text-dim); text-decoration: none; }
-.navigation a.important { font-weight: 650; color: var(--c-text); }
-.navigation a span { font-size: 18px; }
-.navigation a:hover { color: var(--c-text); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
-.actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border: 1px solid var(--c-line); border-radius: 999px; color: var(--c-text); text-decoration: none; font-weight: 600; }
-.actions a.primary { background: var(--c-text); border-color: var(--c-text); color: white; }
-.actions a:hover { box-shadow: 0 0 0 1px currentColor; }
-.contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 28px 0 40px; margin-bottom: 40px; border-block: 1px solid var(--c-line); }
-.contacts a { display: flex; flex-direction: column; gap: 10px; padding-block: 8px; color: var(--c-text-dim); text-decoration: none; font-size: 14px; line-height: 1.5; }
-.contacts strong { color: var(--c-text); display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
-.contacts a:hover strong { text-decoration: underline; }
-.root a:focus-visible { outline: 2px solid var(--c-text); outline-offset: 5px; }
-@media (max-width: 600px) {
-  .actions .primary { width: 100%; }
-  .actions > a:not(.primary) { flex: 1; }
-  .contacts { grid-template-columns: 1fr; gap: 16px; }
-  .contacts a + a { border-top: 1px solid var(--c-line); padding-top: 24px; }
-  .navigation a { min-height: 66px; }
-}
-
-.root{--c-bg:#17231e;--c-text:#f6f5ef;--c-text-dim:#b9c8bc;--c-line:#475b4e;--c-accent:#dce9d8;padding-block:3rem 5rem}
-.marque{font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.04em}
-.navigation a{min-height:55px;font-size:clamp(1rem,2vw,1.25rem);padding:12px 0}
-.actions a{border-radius:3px}.actions a.primary{color:#17231e;background:#dce9d8;border-color:#dce9d8}
-.titre{font-size:.84rem;letter-spacing:0;text-transform:none;color:#f6f5ef}
-.contacts{margin-top:1.5rem}

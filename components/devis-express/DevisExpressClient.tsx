@@ -9,10 +9,10 @@ import styles from "./DevisExpress.module.css";
 const WA = "https://wa.me/213557440522";
 const copy = {
   fr: {
-    eyebrow: "VOTRE PROJET COMMENCE ICI",
-    title: "Une idée.\nUn devis sur mesure.",
+    eyebrow: "CARACTÈRE · ALGER",
+    title: "Votre devis gratuit.",
     intro:
-      "Dites-nous ce que vous imaginez. Notre équipe vous recontacte pour préciser le rendu, le prix et le délai.",
+      "Indiquez le modèle et la quantité. Notre équipe vous recontacte pour préciser le prix et le délai.",
     name: "Votre nom",
     phone: "Téléphone",
     domain: "Votre projet",
@@ -22,13 +22,13 @@ const copy = {
     detailHint: "Couleurs, tailles, emplacement du logo, date souhaitée…",
     file: "Votre logo ou visuel (facultatif)",
     upload: "Choisir un fichier",
-    submit: "Demander mon devis gratuit ↗",
+    submit: "Demander mon devis gratuit ↗︎",
     sending: "Envoi en cours…",
     done: "Votre demande est bien enregistrée.",
     doneSub:
       "Notre équipe vous recontactera pour préparer votre devis. Conservez votre référence :",
     again: "Faire une autre demande",
-    whatsapp: "Parler à l’équipe sur WhatsApp ↗",
+    whatsapp: "Parler à l’équipe sur WhatsApp ↗︎",
     consent: "J’accepte d’être recontacté(e) au sujet de cette demande.",
     free: "Devis & simulation gratuits",
     minimum: "À partir d’une seule pièce",
@@ -72,7 +72,7 @@ const copy = {
   },
 };
 
-export default function DevisExpressClient() {
+export default function DevisExpressClient({ model }: { model?: string }) {
   const [lang, setLang] = useState<"fr" | "ar">("fr");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -240,7 +240,7 @@ export default function DevisExpressClient() {
                   {t.domain}
                   <select name="domaine" required defaultValue="entreprise">
                     <option value="entreprise">
-                      {lang === "fr" ? "Entreprise / équipe" : "شركة / فريق"}
+                      {lang === "fr" ? "Entreprise" : "شركة / فريق"}
                     </option>
                     <option value="marque">
                       {lang === "fr"
@@ -272,7 +272,8 @@ export default function DevisExpressClient() {
               </div>
               <label>
                 {t.product}
-                <select name="produit" defaultValue="À conseiller">
+                <select name="produit" defaultValue={model ?? "À conseiller"}>
+                  {model && <option value={model}>{model}</option>}
                   <option value="À conseiller">
                     {lang === "fr"
                       ? "Je souhaite être conseillé(e)"
@@ -350,7 +351,7 @@ export default function DevisExpressClient() {
           )}
         </section>
       </main>
-      <Footer />
+      <Footer compact />
     </div>
   );
 }

@@ -1,206 +1,83 @@
-"use client";
+'use client'
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { supabase } from "@/lib/supabase";
-import styles from "./Navbar.module.css";
+import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { supabase } from '@/lib/supabase'
+import { Brand, Icon } from './Studio'
+import s from './Navbar.module.css'
 
-const WHATSAPP = "https://wa.me/213557440522";
-
-// Barre principale : les quatre destinations qui font l'offre. Le reste des
-// parcours vit dans le panneau, pour ne pas surcharger l'en-tête.
-const PRIMAIRE = [
-  { href: "/entreprises", label: "Entreprises" },
-  { href: "/produits", label: "Catalogue" },
-  { href: "/caractere-collection", label: "Collection" },
-  { href: "/kit-creatif", label: "DIY" },
-];
-
-// Parcours secondaires, visibles uniquement dans le panneau déroulant.
-// `/outils` a été retiré : la route n'existe pas, le lien renvoyait un 404
-// depuis chaque page qui affiche cette barre.
-const SECONDAIRE = [
-  { href: "/entreprises/commande", label: "Configurateur" },
-  { href: "/print-on-demand", label: "Créer sa marque" },
-  { href: "/collection", label: "Toutes les collections" },
-  { href: "/one-piece", label: "Hoodies One Piece" },
-  { href: "/privilege", label: "Privilège" },
-  { href: "/devis-express", label: "Devis express" },
-  { href: "/comment-ca-marche", label: "Comment ça marche" },
-  { href: "/avis", label: "Avis clients" },
-];
+const primary = [
+  ['/produits','Catalogue'], ['/entreprises','Entreprises'],
+  ['/caractere-collection','Collection'], ['/print-on-demand','Créer sa marque'],
+]
+const sections = [
+  { title:'Personnalisation', links:[['/simulation','Simulation gratuite'],['/entreprises/commande','Configurateur pro'],['/kit-creatif','Kit créatif DIY'],['/guides','Guides pratiques']] },
+  { title:'Découvrir', links:[['/collection','Toutes les collections'],['/one-piece','Hoodies One Piece'],['/live/direct','Top 9 en direct'],['/live','Espace marques']] },
+  { title:'Services', links:[['/comment-ca-marche','Comment ça marche'],['/avis','Avis clients'],['/privilege','Caractère Privilège'],['/devis-express','Devis express']] },
+]
 
 export default function Navbar() {
-  const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState<{
-    email?: string;
-    user_metadata?: { full_name?: string };
-  } | null>(null);
-  const boutonRef = useRef<HTMLButtonElement>(null);
-  const panneauRef = useRef<HTMLDivElement>(null);
-
-  // Reflète l'état de connexion (persisté via cookie/localStorage par
-  // lib/supabase.ts) — même pattern que app/admin/layout.tsx.
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [logged, setLogged] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => subscription?.unsubscribe();
-  }, []);
-
-  const fermer = useCallback(() => {
-    setMenuOpen(false);
-    // Le focus revient sur le bouton qui a ouvert le panneau, sinon il
-    // retombe sur <body> et la navigation au clavier repart du début.
-    boutonRef.current?.focus();
-  }, []);
-
-  // Échap ferme, et le focus entre dans le panneau à l'ouverture.
+    const {data:{subscription}} = supabase.auth.onAuthStateChange((_, session) => setLogged(!!session?.user))
+    return () => subscription.unsubscribe()
+  }, [])
   useEffect(() => {
-    if (!menuOpen) return;
-    const surTouche = (e: KeyboardEvent) => {
-      if (e.key === "Escape") fermer();
-    };
-    document.addEventListener("keydown", surTouche);
-    panneauRef.current?.querySelector<HTMLElement>("a, button")?.focus();
-    return () => document.removeEventListener("keydown", surTouche);
-  }, [menuOpen, fermer]);
-
-  const prenom =
-    user?.user_metadata?.full_name?.split(" ")[0] || user?.email?.split("@")[0];
-
-  return (
-    <header className={`c-scope ${styles.root}`}>
-      <div className={`c-wrap ${styles.inner}`}>
-        <Link
-          href="/"
-          className={styles.brand}
-          aria-label="Caractère — accueil"
-        >
-          <span>CARACTÈRE.</span>
-        </Link>
-
-        <nav className={styles.links} aria-label="Navigation principale">
-          {PRIMAIRE.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname === l.href ? "page" : undefined}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <a href="/live/direct" className={styles.liveLink}>Top 9 en direct</a>
-        </nav>
-
-        <div className={styles.right}>
-          <Link
-            href={user ? "/dashboard" : "/auth/login"}
-            className={styles.compte}
-          >
-            {user ? prenom : "Se connecter"}
-          </Link>
-          <Link
-            href="/simulation"
-            className={`c-btn c-btn-accent ${styles.cta}`}
-          >
-            Simulation gratuite
-          </Link>
-          <button
-            ref={boutonRef}
-            type="button"
-            className={styles.burger}
-            aria-expanded={menuOpen}
-            aria-controls="cn-panneau"
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            onClick={() => (menuOpen ? fermer() : setMenuOpen(true))}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              {menuOpen ? (
-                <>
-                  <path d="M5 5l14 14" />
-                  <path d="M19 5L5 19" />
-                </>
-              ) : (
-                <>
-                  <path d="M3 6h18" />
-                  <path d="M3 12h18" />
-                  <path d="M3 18h18" />
-                </>
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div
-        className={styles.panneau}
-        id="cn-panneau"
-        ref={panneauRef}
-        hidden={!menuOpen}
-      >
-        <nav
-          className={`c-wrap ${styles.panneauGrille}`}
-          aria-label="Tous les parcours"
-        >
-          {PRIMAIRE.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={styles.fort}
-              onClick={fermer}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <a href="/live/direct" onClick={fermer} className={styles.fort}>Top 9 en direct</a>
-          <a href="/live" onClick={fermer} className={styles.fort}>Espace marques</a>
-          {SECONDAIRE.map((l) => (
-            <Link key={l.href} href={l.href} onClick={fermer}>
-              {l.label}
-            </Link>
-          ))}
-          <div className={styles.panneauCta}>
-            <Link
-              href="/simulation"
-              className="c-btn c-btn-accent"
-              onClick={fermer}
-            >
-              Simulation gratuite
-            </Link>
-            <Link
-              href={user ? "/dashboard" : "/auth/login"}
-              className="c-btn c-btn-ghost"
-              onClick={fermer}
-            >
-              {user ? "Mon compte" : "Se connecter"}
-            </Link>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="c-btn c-btn-ghost"
-              onClick={fermer}
-            >
-              WhatsApp
-            </a>
+    setOpen(false)
+  }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') { setOpen(false); trigger.current?.focus() }
+    }
+    document.addEventListener('keydown',onKey)
+    document.addEventListener('pointerdown',dismiss)
+    document.addEventListener('focusin',dismiss)
+    return () => {
+      document.removeEventListener('keydown',onKey)
+      document.removeEventListener('pointerdown',dismiss)
+      document.removeEventListener('focusin',dismiss)
+    }
+  }, [open])
+  const account = logged ? '/dashboard' : '/auth/login'
+  const accountLabel = logged ? 'Mon compte' : 'Se connecter'
+  return <header ref={header} className={s.header} onClick={event => {
+    if ((event.target as Element).closest('a')) setOpen(false)
+  }}>
+    <div className={s.line}>
+      <Brand />
+      <nav className={s.primary} aria-label="Navigation principale">
+        {primary.map(([url,label]) => <Link key={url} href={url} aria-current={pathname === url ? 'page' : undefined}>{label}</Link>)}
+      </nav>
+      <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="cn-panneau" aria-label={open?'Fermer le menu':'Ouvrir le menu'} className={s.menu}>
+        <span>Plus <Icon name="caret" size={14}/></span><Icon name={open?'close':'menu'} size={22}/>
+      </button>
+      <nav hidden={!open} className={s.panel} id="cn-panneau" aria-label="Tous les parcours">
+        <div className={s.grid}>
+          <div className={s.mobile}>
+            {primary.map(([url,label]) => <Link key={url} href={url}>{label}<Icon name="arrow" size={18}/></Link>)}
+            <Link href={account}>{accountLabel}<Icon name="user" size={18}/></Link>
           </div>
-        </nav>
+          {sections.map(({title,links})=><div key={title}>
+            <strong>{title}</strong>
+            {links.map(([url,label])=><Link key={url} href={url} prefetch={false}>{label}</Link>)}
+          </div>)}
+          <a className={s.contact} href="https://wa.me/213557440522" target="_blank" rel="noopener noreferrer">WhatsApp <Icon name="corner" size={16}/></a>
+        </div>
+      </nav>
+      <div className={s.actions}>
+        <Link className={s.icon} href="/produits#recherche-produit" aria-label="Rechercher un produit"><Icon name="search" size={22}/></Link>
+        <Link className={s.icon} href={account} aria-label={accountLabel} title={accountLabel} prefetch={false}><Icon name="user" size={21}/></Link>
+        <Link href="/devis-express" className={s.quote}>Devis express <Icon name="corner" size={16}/></Link>
       </div>
-    </header>
-  );
+    </div>
+  </header>
 }

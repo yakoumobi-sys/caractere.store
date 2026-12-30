@@ -1,0 +1,6 @@
+/* Les deux éléments du logo officiel sont disposés sur une ligne. */
+.brand { display:inline-flex; align-items:center; gap:.4em; font-size:clamp(13px,1.25vw,17px); height:44px; flex-shrink:0; direction:ltr; mix-blend-mode:multiply }
+.brand span { display:block; background:url('/logo.jpg') no-repeat }
+.brand span:first-child { width:2.14em; height:2.14em; background-size:225%; background-position:49.8% 23.8% }
+.brand span:last-child { width:7.75em; height:1.4em; background-size:102%; background-position:50% 78.3% }
+@media (max-width:370px){ .brand {font-size:11.5px} }

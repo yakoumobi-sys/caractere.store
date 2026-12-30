@@ -39,6 +39,8 @@ function route({ unavailable = false, limited = false } = {}) {
     '@/lib/rate-limit': { allowPublicSubmission: async () => !limited },
     '@/lib/supabase': { supabaseAdmin: { from: () => table } },
     '@/lib/api-auth': {},
+    '@/lib/oni-dragon-order': {},
+    '@/lib/one-piece': {},
   })
   return { rows, post: body => POST(new NextRequest('https://example.invalid/api/commandes', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),

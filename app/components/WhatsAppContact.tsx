@@ -12,7 +12,9 @@ const contacts = [
 export default function WhatsAppContact() {
   const [open, setOpen] = useState(false)
   const path = usePathname()
-  if (path === '/' || path === '/one-piece') return null
+  // These pages already expose direct contact links alongside the content.
+  if (['/', '/one-piece', '/simulation', '/produits', '/devis-express', '/entreprises', '/print-on-demand', '/caractere-collection'].includes(path)
+    || path.startsWith('/caractere-collection/')) return null
   return (
     <div className="fixed bottom-5 right-5 z-[90] flex flex-col items-end gap-3">
       {open && (
@@ -30,8 +32,8 @@ export default function WhatsAppContact() {
           ))}
         </div>
       )}
-      <button type="button" onClick={() => setOpen((previous) => !previous)} aria-expanded={open} aria-controls="caractere-whatsapp-menu" aria-label={open ? 'Fermer les contacts WhatsApp' : 'Contacter Caractère sur WhatsApp'} className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-white shadow-lg transition hover:bg-[#1faf54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
-        <span aria-hidden="true" className="text-xl">{open ? '×' : '✆'}</span><span>{open ? 'Fermer' : 'WhatsApp'}</span>
+      <button type="button" onClick={() => setOpen((previous) => !previous)} aria-expanded={open} aria-controls="caractere-whatsapp-menu" aria-label={open ? 'Fermer les contacts WhatsApp' : 'Contacter Caractère sur WhatsApp'} className="flex items-center gap-2 rounded-full bg-[#087849] px-4 py-3 font-semibold text-white shadow-lg transition hover:bg-[#075e3a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600">
+        <span aria-hidden="true" className="text-xl">{open ? '×' : '✆'}</span><span className="hidden sm:inline">{open ? 'Fermer' : 'WhatsApp'}</span>
       </button>
     </div>
   )

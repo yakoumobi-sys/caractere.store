@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import styles from "./PrintOnDemand.module.css";
 
-const LOGO = "/logo.jpg";
+import { Brand } from '@/components/layout/Studio'
 const WA = "https://wa.me/213557440522";
 
 // Chiffres affichés sous le hero : ce sont les objections qu'on nous oppose
@@ -136,9 +136,7 @@ export default function PrintOnDemandClient() {
 
       <header className="pod-header">
         <div className="pod-wrap inner">
-          <Link href="/" aria-label="Caractère Store">
-            <img src={LOGO} alt="Caractère" />
-          </Link>
+          <Brand/>
           <nav className="pod-nav" aria-label="Navigation Print on Demand">
             <a href="#comment">Le concept</a>
             <a href="#produits">Réalisations</a>
@@ -146,7 +144,7 @@ export default function PrintOnDemandClient() {
             <a href="#faq">Questions</a>
           </nav>
           <Link href="/simulation" className="btn btn-dark btn-sm">
-            Obtenir une simulation
+            Simulation gratuite
           </Link>
         </div>
       </header>
@@ -168,7 +166,7 @@ export default function PrintOnDemandClient() {
             </p>
             <div className="cta-row">
               <Link href="/simulation" className="btn btn-dark">
-                Obtenir une simulation <span aria-hidden="true">↗</span>
+                Obtenir une simulation <span aria-hidden="true">↗︎</span>
               </Link>
               <a
                 href={WA}
@@ -202,7 +200,7 @@ export default function PrintOnDemandClient() {
                 <br />
                 <strong>une vraie pièce.</strong>
               </span>
-              <span className="visual-tag">À toi de créer ↗</span>
+              <Link href="/simulation" className="visual-tag">À toi de créer ↗︎</Link>
             </div>
           </div>
         </section>
@@ -298,7 +296,7 @@ export default function PrintOnDemandClient() {
                 rel="noopener noreferrer"
                 className="text-link"
               >
-                Parlons de ton projet ↗
+                Parlons de ton projet ↗︎
               </a>
             </div>
             <div
