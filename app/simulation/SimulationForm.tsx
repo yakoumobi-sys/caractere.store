@@ -139,6 +139,15 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
     }
   }
 
+  const examples = id === 'tshirt' ? [
+    ['tshirt-yalidine', 'T-shirt rouge Yalidine vu de face et de dos'],
+    ['saif-signature', 'T-shirt noir et or Saif Islam'],
+    ['hichem-a51', 'T-shirt Hichem A51, face et dos'],
+  ] : id === 'polo' ? [
+    ['polo-maison-kesra','Polo vert Maison Kesra'],
+    ['polo-kik','Polo noir et jaune KiK'],
+    ['maison-haf-polo','Polo bordeaux Maison Haf'],
+  ] : []
   const mockup = Boolean(preview && canPreview)
   const sample = 'image' in selected ? selected.image : selected.cutout
 
@@ -195,6 +204,10 @@ export default function SimulationForm({ productId, caracterise }: { productId?:
         {shareNote && <p role="status" className={styles.hint}>{shareNote}</p>}
       </form>
     </main>
+    {examples.length > 0 && <details className={styles.extras}>
+      <summary>Voir des exemples de {product.toLowerCase()}s personnalisés</summary>
+      <div>{examples.map(([name,alt]) => <img key={name} src={'/images/caracterise/atelier/'+name+'.webp'} alt={alt} loading="lazy"/>)}</div>
+    </details>}
     <footer className={styles.footer}>
       <Link href="/#comparatif">Voir des exemples <Icon name="corner" size={16}/></Link>
       <Link href="/devis-express">Demander un devis <Icon name="corner" size={16}/></Link>

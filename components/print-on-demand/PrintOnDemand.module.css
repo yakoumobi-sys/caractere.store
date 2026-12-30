@@ -1,8 +1,8 @@
 .page {
-  --ink: #17231e;
-  --muted: #536059;
-  --line: #dde1da;
-  --lime: #dce9d8;
+  --ink: #101114;
+  --muted: #505864;
+  --line: #dfe4eb;
+  --lime: #e7eeff;
   background: #fff;
   color: var(--ink);
   min-height: 100vh;
@@ -17,7 +17,7 @@
 }
 .page :global(a:focus-visible),
 .page :global(button:focus-visible) {
-  outline: 3px solid #124e3d;
+  outline: 3px solid #103fdb;
   outline-offset: 5px;
 }
 .page :global(section[id]) {
@@ -102,11 +102,11 @@
   font-size: 0.875rem;
 }
 .page :global(.btn-dark) {
-  background: #124e3d;
+  background: #103fdb;
   color: white;
 }
 .page :global(.btn-dark:hover) {
-  background: #0b362a;
+  background: #092998;
 }
 .page :global(.btn-light) {
   background: white;
@@ -121,7 +121,7 @@
   color: var(--ink);
 }
 .page :global(.btn-invert:hover) {
-  background: #e0ff86;
+  background: #c7d6fe;
 }
 .page :global(.hero) {
   display: grid;
@@ -144,7 +144,7 @@
 }
 .page :global(.hero h1) {
   font-size: clamp(3.25rem, 6.6vw, 6.1rem);
-  font-weight: 600;
+  font-weight: 720;
   line-height: 1.03;
   letter-spacing: -0.065em;
   margin: 0 0 28px;
@@ -282,7 +282,7 @@
   font-size: 2rem;
   letter-spacing: -0.06em;
   margin-bottom: 28px;
-  color: #737b6e;
+  color: #535c69;
 }
 .page :global(.step .n::before) {
   content: "0";
@@ -299,7 +299,7 @@
   max-width: 350px;
 }
 .page :global(#produits) {
-  background: #f0f2eb;
+  background: #f3f5f9;
 }
 .page :global(.products) {
   display: grid;
@@ -316,7 +316,7 @@
 .page :global(.product .media) {
   overflow: hidden;
   aspect-ratio: 4/5;
-  background: #e5e8e0;
+  background: #e3e9f0;
   border-radius: 18px;
 }
 .page :global(.product .media img) {
@@ -336,7 +336,7 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 3px;
-  background: #e5e8e0;
+  background: #e3e9f0;
 }
 .page :global(.product .name) {
   font-size: 1rem;
@@ -395,7 +395,7 @@
 }
 .page :global(.table .remise) {
   text-align: right;
-  color: #476000;
+  color: #123eb8;
   font-variant-numeric: tabular-nums;
 }
 .page :global(#faq) {
@@ -616,8 +616,8 @@
     width: 100%;
   }
   .page :global(.pod-header .btn) {
-    font-size: 0.8125rem;
-    padding-inline: 12px;
+    font-size: 0.75rem;
+    padding-inline: 11px;
   }
   .page :global(.visual-tag) {
     padding: 8px;
@@ -641,19 +641,19 @@
 
 .page :global(.hero h1 > span) {
   background: none;
-  color: #124e3d;
+  color: #103fdb;
   padding: 0;
   margin: 0;
 }
 .page :global(.visual-tag) {
-  background: #dce9d8;
+  background: #e7eeff;
   color: #004d99;
   border-radius: 999px;
 }
 .page :global(.btn-invert) {
-  background: #124e3d;
+  background: #103fdb;
   color: white;
 }
 .page :global(.btn-invert:hover) {
-  background: #0b362a;
+  background: #092998;
 }

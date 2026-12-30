@@ -22,13 +22,13 @@ const copy = {
     detailHint: "Couleurs, tailles, emplacement du logo, date souhaitée…",
     file: "Votre logo ou visuel (facultatif)",
     upload: "Choisir un fichier",
-    submit: "Demander mon devis gratuit ↗",
+    submit: "Demander mon devis gratuit ↗︎",
     sending: "Envoi en cours…",
     done: "Votre demande est bien enregistrée.",
     doneSub:
       "Notre équipe vous recontactera pour préparer votre devis. Conservez votre référence :",
     again: "Faire une autre demande",
-    whatsapp: "Parler à l’équipe sur WhatsApp ↗",
+    whatsapp: "Parler à l’équipe sur WhatsApp ↗︎",
     consent: "J’accepte d’être recontacté(e) au sujet de cette demande.",
     free: "Devis & simulation gratuits",
     minimum: "À partir d’une seule pièce",
@@ -240,7 +240,7 @@ export default function DevisExpressClient({ model }: { model?: string }) {
                   {t.domain}
                   <select name="domaine" required defaultValue="entreprise">
                     <option value="entreprise">
-                      {lang === "fr" ? "Entreprise / équipe" : "شركة / فريق"}
+                      {lang === "fr" ? "Entreprise" : "شركة / فريق"}
                     </option>
                     <option value="marque">
                       {lang === "fr"

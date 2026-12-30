@@ -29,7 +29,9 @@ export default function ShirtExamples({ urls }: { urls: Record<string,string> })
       if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*2) move(dx<0 ? 1 : -1)
     }}>
     <div className={s.heroPhoto}>
-      <img key={current.id} alt={current.alt} src={'/images/studio/'+current.id+'.webp'} fetchPriority="high" width={1774} height={887} draggable={false}/>
+      {looks.map((item,i) => <img key={item.id} alt={item.alt} src={'/images/studio/'+item.id+'.webp'}
+        fetchPriority={i === 0 ? 'high' : 'low'} aria-hidden={i!==index}
+        width={1774} height={887} draggable={false}/>)}
     </div>
     <div className={s.heroInner}>
       <div className={s.copy}>

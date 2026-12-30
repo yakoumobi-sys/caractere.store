@@ -2,6 +2,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
 import { COME_CLOSER_ID, ONI_ROOT, ONI_PRODUCTS, oniPrice, type OniProduct } from '@/lib/oni-dragon'
 import styles from './collection.module.css'
 
@@ -19,11 +21,9 @@ const cardPhotos: Partial<Record<OniProduct['id'], OniProduct['photos'][number]>
 }
 
 export default function CaractereCollectionPage() {
-  return <main className={styles.page}>
-    <header className={styles.header}>
-      <Link className={styles.brand} href="/">Caractère <span>Collection</span></Link>
-      <Link href="/">Accueil <span aria-hidden="true">↗</span></Link>
-    </header>
+  return <>
+    <Navbar/>
+    <main className={styles.page}>
     <section className={styles.catalogue} aria-labelledby="closer-title">
       <p className={styles.eyebrow}>Caractère Collection / Hoodie</p>
       <h1 id="closer-title">COME CLOSER<span>.</span></h1>
@@ -40,14 +40,16 @@ export default function CaractereCollectionPage() {
         {ONI_PRODUCTS.filter(p => p.id !== COME_CLOSER_ID).map(p => <ProductCard key={p.id} p={p} />)}
       </div>
     </section>
-    <footer className={styles.footer}><span>© Caractère Collection</span><Link href="/">Retour à Caractère</Link></footer>
-  </main>
+    </main>
+    <Footer compact/>
+  </>
+
 }
 
 function ProductCard({ p }: { p: OniProduct }) {
   const photo = cardPhotos[p.id] ?? p.photos[0]
   return <Link href={ONI_ROOT + '/' + p.id} className={styles.productCard}>
-    <Image {...photo} sizes="(max-width: 640px) 48vw, (max-width: 1250px) 25vw, 300px" priority={p.id === COME_CLOSER_ID} />
+    <Image {...photo} alt={photo.alt} sizes="(max-width: 640px) 48vw, (max-width: 1250px) 25vw, 300px" priority={p.id === COME_CLOSER_ID} />
     <div className={styles.cardCopy}>
       <h2>{p.name}</h2>
       <p>{p.price === null ? 'Prix sur demande' : oniPrice(p.price)}</p>

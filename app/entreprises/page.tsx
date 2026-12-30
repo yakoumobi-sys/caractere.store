@@ -307,7 +307,7 @@ export default function EntreprisesPage() {
               devis.
             </p>
 
-            <div className="overflow-x-auto mb-10">
+            <div role="region" aria-label="Tarifs des vêtements professionnels" tabIndex={0} className="overflow-x-auto mb-10 focus-visible:outline-blue-700">
               <table className="w-full text-left border-collapse min-w-[520px]">
                 <caption className="sr-only">
                   Prix unitaires des textiles personnalisables pour entreprises

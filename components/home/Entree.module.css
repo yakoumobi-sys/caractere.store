@@ -5,10 +5,10 @@
 .skip:focus{transform:none}
 .wrap,.heroInner{margin-inline:auto;max-width:1800px;padding-inline:var(--pad)}
 .hero{position:relative;isolation:isolate;background:#e9ebee;overflow:hidden;touch-action:pan-y pinch-zoom}
-.heroPhoto{position:absolute;inset:0;z-index:-1}
-.heroPhoto img{position:absolute;right:0;width:auto;max-width:none;height:100%;min-width:88%;object-fit:cover;object-position:85% 46%;animation:arrive .45s ease-out}
+.heroPhoto{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.heroPhoto img{position:absolute;right:0;width:auto;max-width:none;height:100%;min-width:88%;object-fit:cover;object-position:85% 46%;opacity:1;transition:opacity .4s ease,transform .5s ease}
 .heroPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#eceef1 0%,#e9ebeeea 16%,#e4e7edc9 31%,transparent 51%)}
-@keyframes arrive{from{opacity:.65;transform:scale(1.014)}to{opacity:1;transform:scale(1)}}
+.heroPhoto img[aria-hidden=true]{opacity:0;transform:scale(1.012)}
 .heroInner{position:relative;display:flex;align-items:center;min-height:clamp(520px,44vw,806px);padding-block:50px}
 .copy{padding-left:1.25vw}
 .eyebrow{display:flex;align-items:center;gap:11px;font-size:clamp(11px,.82vw,14px);font-weight:670;letter-spacing:.135em;text-transform:uppercase}
@@ -28,8 +28,8 @@
 .controls{position:absolute;bottom:clamp(20px,2.35vw,48px);right:var(--pad);gap:10px}
 .controls button{height:44px;width:44px;justify-content:center;border-radius:50%;background:white;box-shadow:0 1px 6px #0001;transition:background .2s,color .2s}
 .controls button:hover{background:var(--ink);color:white}
-.counter{gap:12px;margin-right:14px;font-size:13px;font-weight:620;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 4px #0006}
-.counter span{width:80px;height:2px;background:#fff6}
+.counter{gap:12px;margin-right:14px;font-size:13px;font-weight:620;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 4px #0008}
+.counter span{width:80px;height:2px;background:#fff8}
 .counter i{display:block;width:33.333%;height:100%;background:currentColor;transition:transform .3s}
 .trust{border-bottom:1px solid #e4e6ea}
 .trust ul{display:grid;grid-template-columns:repeat(4,1fr);padding-block:clamp(24px,2.25vw,40px)}
@@ -100,8 +100,8 @@
   .page{--pad:20px}
   .hero{display:flex;flex-direction:column;background:#eef0f4}
   .heroPhoto{position:relative;aspect-ratio:1.25;max-height:445px;overflow:hidden;z-index:auto}
-  .heroPhoto img{right:auto;position:static;width:100%;min-width:0;object-position:88% 50%}
-  .heroPhoto:after{background:linear-gradient(transparent 77%,#0002)}
+  .heroPhoto img{inset:0;position:absolute;width:100%;min-width:0;object-position:88% 50%}
+  .heroPhoto:after{background:linear-gradient(transparent 72%,#0005)}
   .heroInner{min-height:0;width:100%;padding-block:28px 34px}
   .copy{width:100%}.copy h1{font-size:clamp(48px,12.65vw,74px);line-height:1;margin:15px 0}.description{max-width:430px;font-size:16px;min-height:3em;line-height:1.42}
   .eyebrow{font-size:10px;gap:9px}.eyebrow:before{height:2px;width:23px}

@@ -19,7 +19,13 @@
 .garment[data-product=tote-bag]{width:55%}
 .print{position:absolute;top:33%;left:50%;width:25%;height:17%;transform:translate(-50%,-50%);object-fit:contain}
 .print[data-placement=heart]{left:63%;width:12%;height:11%}
-.garment[data-product=hoodie] .print{top:42%}
+ .garment[data-product=hoodie] .print{top:42%}
+.garment[data-product=polo] .print[data-placement=center]{top:46%}
+.extras{max-width:1360px;margin:auto;padding:0 clamp(22px,5vw,76px) 30px}
+.extras summary{color:var(--blue);font-weight:580;font-size:14px;cursor:pointer}
+.extras div{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:18px}
+.extras img{width:100%;aspect-ratio:1.4;background:#f1f3f6;border-radius:14px;object-fit:contain}
+@media(max-width:820px){.extras{max-width:570px;padding:0 20px 22px}}
 .garment[data-product=casquette] .print{top:41%}
 .garment[data-product=tote-bag] .print{top:68%;width:44%;height:24%}
 .fields{min-width:0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}

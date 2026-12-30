@@ -68,24 +68,38 @@
 
 .productPhotos figure{margin:0}
 
-/* Même grammaire typographique que la maison, dédiée au vestiaire casual. */
-.page{--paper:#f6f5ef;--ink:#17231e;--line:#45584c;--accent:#dce9d8}
-.brand{font-family:var(--font-display),Impact,sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.035em}
-.brand span{font-family:var(--font-inter),sans-serif;font-size:.85rem;letter-spacing:0}
-.header,.footer{font-size:.9rem}
-.catalogue{max-width:96rem}
-.productCard{background:#20352a}
-.productCard:hover{border-color:#dce9d8}
-.cardCopy{padding:1rem}
-.cardCopy h2{font-size:1.2rem}
-.orderPanel{background:#24372b}
-
+/* Vestiaire de la marque. */
+.page{--paper:#141519;--ink:#fff;--line:#dde1e8;--accent:#103fdb;color-scheme:light;min-height:auto}
+.page .catalogue{max-width:1440px}
+.page .intro,.page .eyebrow,.page figcaption,.cardCopy p,.page .orderInfo,.page .orderPrivacy{color:#505967}
+.page .catalogue h1,.page .catalogue>h2,.page .editions h2{font-family:var(--font-inter),sans-serif;font-size:clamp(36px,5.35vw,82px);letter-spacing:-.06em;line-height:1.02;font-weight:720}
+.page .editions h2{font-size:clamp(28px,3.2vw,46px)}
+.page .editions{scroll-margin-top:74px}
+.page .productCard,.orderPanel{border-radius:14px;overflow:hidden;background:#f5f6f8}
+.productCard:hover{border-color:var(--accent)}
+.productPhotos img{border-radius:15px;background:#f3f5f8}
+.page .cardCopy{padding:clamp(12px,1.2vw,22px)}
+.page .cardCopy h2{font-size:clamp(16px,1.3vw,22px);letter-spacing:-.035em;overflow-wrap:anywhere}
+.page .cardCopy>span{color:var(--accent)}
+.page .button{background:var(--accent);border-radius:80px;padding:14px 22px;color:white}
+.page .button:hover{background:#0a2da2}
+.orderFields input,.orderFields select{border:1px solid #c4cad6;border-radius:10px;background:white}
+.orderError{color:#9e202a}
+.back{display:block;max-width:1440px;margin:auto;padding:25px 5% 0;font-size:14px;font-weight:600}
+.back:hover{color:var(--accent)}
 .catalogue[aria-labelledby="closer-title"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:1rem clamp(2rem,6vw,7rem);min-height:620px;padding-block:clamp(2rem,5vw,5rem)}
 .catalogue[aria-labelledby="closer-title"]>.eyebrow{grid-column:1;align-self:end;margin:0}
-.catalogue[aria-labelledby="closer-title"]>h1{grid-column:1;font-size:clamp(4rem,9vw,9rem);align-self:center}
+.catalogue[aria-labelledby="closer-title"]>h1{grid-column:1;font-size:clamp(4rem,8.3vw,8.5rem);align-self:center}
 .catalogue[aria-labelledby="closer-title"]>.intro{grid-column:1;align-self:start;margin:0;font-size:1.12rem}
 .catalogue[aria-labelledby="closer-title"]>.productGrid{grid-column:2;grid-row:1 / 4;grid-template-columns:1fr;max-width:520px;width:100%;justify-self:end}
 .catalogue[aria-labelledby="closer-title"] .productCard img{aspect-ratio:4/4.25;object-fit:cover}
 .catalogue[aria-labelledby="closer-title"] .cardCopy{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem}
-.catalogue[aria-labelledby="closer-title"] .cardCopy span{grid-column:1/-1;color:#dce9d8}
-@media(max-width:760px){.catalogue[aria-labelledby="closer-title"]{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:2rem}.catalogue[aria-labelledby="closer-title"]>h1{font-size:clamp(3.3rem,13vw,6rem)}.catalogue[aria-labelledby="closer-title"]>.productGrid{max-width:none}.catalogue[aria-labelledby="closer-title"]>.intro{font-size:1rem}}
+.catalogue[aria-labelledby="closer-title"] .cardCopy span{grid-column:1/-1;color:var(--accent)}
+@media(max-width:760px){.catalogue[aria-labelledby="closer-title"]{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:2rem}.catalogue[aria-labelledby="closer-title"]>h1{font-size:clamp(2.55rem,10vw,5.5rem);align-self:start}.catalogue[aria-labelledby="closer-title"]>.productGrid{max-width:none}.catalogue[aria-labelledby="closer-title"]>.intro{font-size:1rem}}
+
+@media(max-width:760px){
+ .catalogue[aria-labelledby="closer-title"]>.eyebrow{align-self:start}
+ .catalogue[aria-labelledby="closer-title"]>.productGrid{width:100%}
+ .catalogue[aria-labelledby="closer-title"] .productCard img{aspect-ratio:1.16}
+ .catalogue[aria-labelledby="closer-title"] .cardCopy{grid-template-columns:1fr auto}
+}
