@@ -12,7 +12,9 @@ const contacts = [
 export default function WhatsAppContact() {
   const [open, setOpen] = useState(false)
   const path = usePathname()
-  if (['/', '/one-piece', '/simulation', '/produits', '/devis-express','/entreprises'].includes(path)) return null
+  // These pages already expose direct contact links alongside the content.
+  if (['/', '/one-piece', '/simulation', '/produits', '/devis-express', '/entreprises', '/print-on-demand', '/caractere-collection'].includes(path)
+    || path.startsWith('/caractere-collection/')) return null
   return (
     <div className="fixed bottom-5 right-5 z-[90] flex flex-col items-end gap-3">
       {open && (

@@ -166,7 +166,7 @@ export default function PrintOnDemandClient() {
             </p>
             <div className="cta-row">
               <Link href="/simulation" className="btn btn-dark">
-                Obtenir une simulation <span aria-hidden="true">↗</span>
+                Obtenir une simulation <span aria-hidden="true">↗︎</span>
               </Link>
               <a
                 href={WA}
@@ -296,7 +296,7 @@ export default function PrintOnDemandClient() {
                 rel="noopener noreferrer"
                 className="text-link"
               >
-                Parlons de ton projet ↗
+                Parlons de ton projet ↗︎
               </a>
             </div>
             <div
