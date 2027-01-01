@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import ConversionPopup from './ConversionPopup'
 import { ONI_HOME_PHOTO, ONI_ROOT } from '@/lib/oni-dragon'
 import { CARACTERISE_PRODUCTS } from '@/lib/caracterise'
 import Navbar from '@/components/layout/Navbar'
@@ -81,5 +82,6 @@ export default function CaracteriseHome({ simulation }: { simulation: string }) 
       </section>
     </main>
     <Footer compact/>
+    <ConversionPopup urls={Object.fromEntries(['tshirt','polo','hoodie','gilet'].map(id => [id, simulationFor(id)]))}/>
   </div>
 }
